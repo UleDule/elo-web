@@ -202,7 +202,7 @@ export const en: SiteContent = {
     },
     fromCalculator: 'Want to keep a whole list? Try the mini leaderboard',
     ui: {
-      loading: 'Loading the list …',
+      loading: 'Loading the list…',
       unnamed: 'Untitled',
       emptyTitle: 'Start a list',
       emptyBody: 'Add at least two players, then log the first match. Everyone starts at 1000.',

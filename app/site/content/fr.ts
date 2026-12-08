@@ -228,7 +228,7 @@ const text: SiteContent = {
     },
     fromCalculator: 'Tu veux tenir toute une liste ? Essaie le mini-classement',
     ui: {
-      loading: 'Chargement de la liste …',
+      loading: 'Chargement de la liste…',
       unnamed: 'Sans nom',
       emptyTitle: 'Commencer une liste',
       emptyBody: 'Ajoute au moins deux joueurs, puis enregistre le premier match. Tout le monde commence à 1000.',
