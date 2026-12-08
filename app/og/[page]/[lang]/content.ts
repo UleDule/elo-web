@@ -16,6 +16,7 @@ export function ogHeadline(locale: Locale, page: string): Headline | undefined {
   const content = contentFor(locale.lang)
   if (!content) return undefined
   if (page === 'elo-rating') return content.elo.headline
+  if (page === 'leaderboard') return content.leaderboard.headline
   if (isSportSlug(page)) return content.sports.pages[page].headline
   return undefined
 }

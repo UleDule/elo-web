@@ -9,7 +9,7 @@ import {
 import { LOCALES, SPORTS, type Locale } from '@/app/site/config'
 
 // Open Graph-bildene til innholdssidene: /og/<side>/<språk>, der side er home,
-// elo-rating eller en idrett, og språk er leddet i adressen (en for engelsk).
+// elo-rating, leaderboard eller en idrett, og språk er leddet i adressen (en for engelsk).
 // Samme uttrykk som butikkbildene: liten hvit linje og ett stort farget ord.
 // Bildene lages én gang når siden bygges.
 //
@@ -25,6 +25,7 @@ export function generateStaticParams() {
   for (const l of LOCALES) params.push({ page: 'home', lang: l.path === '' ? 'en' : l.path })
   for (const lang of CONTENT_LOCALES_PATHS) {
     params.push({ page: 'elo-rating', lang })
+    params.push({ page: 'leaderboard', lang })
     for (const s of SPORTS) params.push({ page: s.slug, lang })
   }
   return params

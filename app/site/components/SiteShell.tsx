@@ -75,6 +75,9 @@ function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) {
               <Link href={href(locale, 'elo-rating')} className={`hidden md:inline-flex ${navLink}`}>
                 {content.common.nav.eloRating}
               </Link>
+              <Link href={href(locale, 'leaderboard')} className={`hidden md:inline-flex ${navLink}`}>
+                {content.leaderboard.navName}
+              </Link>
               <Menu label={content.common.nav.sports} className="hidden md:block">
                 {SPORTS.map((s) => (
                   <MenuLink key={s.slug} href={href(locale, s.slug)} current={page === s.slug}>
@@ -86,6 +89,9 @@ function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) {
               <Menu label={<MenuIcon />} ariaLabel={SITE_NAME} className="md:hidden" caret={false}>
                 <MenuLink href={href(locale, 'elo-rating')} current={page === 'elo-rating'}>
                   {content.common.nav.eloRating}
+                </MenuLink>
+                <MenuLink href={href(locale, 'leaderboard')} current={page === 'leaderboard'}>
+                  {content.leaderboard.navName}
                 </MenuLink>
                 {SPORTS.map((s) => (
                   <MenuLink key={s.slug} href={href(locale, s.slug)} current={page === s.slug}>
@@ -218,6 +224,11 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               <li>
                 <Link href={href(locale, 'elo-rating')} className={linkClass}>
                   {content.common.learn.eloTitle}
+                </Link>
+              </li>
+              <li>
+                <Link href={href(locale, 'leaderboard')} className={linkClass}>
+                  {content.leaderboard.navName}
                 </Link>
               </li>
               {SPORTS.map((s) => (

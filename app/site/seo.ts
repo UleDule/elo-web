@@ -16,7 +16,7 @@ import {
 import { CONTENT_LOCALES, contentFor } from '@/app/site/content'
 import { HOME } from '@/app/site/content/home.generated'
 
-export type PageKey = '' | 'elo-rating' | SportSlug
+export type PageKey = '' | 'elo-rating' | 'leaderboard' | SportSlug
 
 /** Språkene en side finnes på. Forsiden finnes på alle, resten der teksten er skrevet. */
 export function localesFor(page: PageKey): Locale[] {
@@ -202,6 +202,7 @@ export function contentJsonLd({
   description,
   crumbs,
   faq,
+  extra = [],
 }: {
   locale: Locale
   page: PageKey
@@ -209,6 +210,8 @@ export function contentJsonLd({
   description: string
   crumbs: { name: string; path: string }[]
   faq: { q: string; a: string }[]
+  /** Ekstra oppføringer, som verktøyet på /leaderboard */
+  extra?: object[]
 }) {
   return {
     '@context': 'https://schema.org',
@@ -219,6 +222,7 @@ export function contentJsonLd({
       webPage(locale, page, title, description),
       breadcrumbs(crumbs),
       faqPage(faq),
+      ...extra,
     ],
   }
 }

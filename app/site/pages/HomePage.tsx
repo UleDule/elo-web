@@ -104,6 +104,19 @@ export function HomePage({ locale }: { locale: Locale }) {
                 </ul>
               </div>
             </div>
+            <Link
+              href={href(locale, 'leaderboard')}
+              className="group mt-4 flex items-center justify-between gap-5 rounded-2xl p-7 bg-card transition hover:brightness-125"
+              style={{ border: '1px solid rgba(255,159,46,0.30)' }}
+            >
+              <span>
+                <span className="block text-xl font-bold text-white">{content.leaderboard.card.title}</span>
+                <span className="mt-2 block text-text/85 leading-relaxed">{content.leaderboard.card.body}</span>
+              </span>
+              <span className="shrink-0 inline-flex items-center gap-1.5 text-sm font-semibold text-[#FFD08A]">
+                <span className="hidden sm:inline">{content.leaderboard.card.link}</span> <Arrow />
+              </span>
+            </Link>
           </div>
         </section>
       )}

@@ -75,7 +75,7 @@ export function isSportSlug(s: string): s is SportSlug {
 }
 
 /** Stien til en side på et språk: href(locale, 'elo-rating') -> /de/elo-rating */
-export function href(locale: Locale, page: '' | 'elo-rating' | SportSlug = ''): string {
+export function href(locale: Locale, page: '' | 'elo-rating' | 'leaderboard' | SportSlug = ''): string {
   const deler = [locale.path, page].filter(Boolean)
   return '/' + deler.join('/')
 }

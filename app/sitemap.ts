@@ -13,6 +13,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { page: PageKey; priority: number }[] = [
     { page: '', priority: 1 },
     { page: 'elo-rating', priority: 0.9 },
+    { page: 'leaderboard', priority: 0.8 },
     ...SPORTS.map((s) => ({ page: s.slug as PageKey, priority: s.slug === 'table-tennis' ? 0.8 : 0.7 })),
   ]
 

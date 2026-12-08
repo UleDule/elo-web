@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { colon, href, type Locale } from '@/app/site/config'
 import { contentFor } from '@/app/site/content'
@@ -174,6 +175,15 @@ export function EloPage({ locale }: { locale: Locale }) {
             <PlainHeadline className="mb-4">{t.calculator.h2}</PlainHeadline>
             <p className="mb-6 text-lg leading-relaxed text-text/90">{t.calculator.intro}</p>
             <Calculator labels={t.calculator} numberLocale={locale.htmlLang} />
+            <Link
+              href={href(locale, 'leaderboard')}
+              className="mt-5 inline-flex items-center gap-2 text-base font-semibold text-[#D9B3FF] hover:text-white transition-colors"
+            >
+              {content.leaderboard.fromCalculator}
+              <svg className="w-4 h-4 rtl:rotate-180 shrink-0" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path d="M11.3 4.3a1 1 0 0 1 1.4 0l5 5a1 1 0 0 1 0 1.4l-5 5a1 1 0 0 1-1.4-1.4l3.3-3.3H3a1 1 0 1 1 0-2h11.6l-3.3-3.3a1 1 0 0 1 0-1.4z" />
+              </svg>
+            </Link>
           </section>
 
           {t.more.map((section) => (
