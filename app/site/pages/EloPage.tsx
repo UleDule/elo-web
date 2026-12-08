@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation'
-import { href, type Locale } from '@/app/site/config'
+import { colon, href, type Locale } from '@/app/site/config'
 import { contentFor } from '@/app/site/content'
 import { Breadcrumbs, DownloadBand, FaqList, TextSection } from '@/app/site/components/Blocks'
 import { Calculator } from '@/app/site/components/Calculator'
@@ -161,7 +161,10 @@ export function EloPage({ locale }: { locale: Locale }) {
             <ul className="mt-4 flex flex-col gap-2 text-base text-text/85 sm:hidden">
               {t.kFactor.rows.map((row) => (
                 <li key={row.k}>
-                  <span className="font-semibold text-white">{row.name}:</span> {fitsLead} {row.fits}
+                  <span className="font-semibold text-white">
+                    {row.name}
+                    {colon(locale.htmlLang)}
+                  </span> {fitsLead} {row.fits}
                 </li>
               ))}
             </ul>

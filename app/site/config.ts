@@ -80,6 +80,11 @@ export function href(locale: Locale, page: '' | 'elo-rating' | SportSlug = ''): 
   return '/' + deler.join('/')
 }
 
+/** Kolon slik språket skriver det: fransk har et hardt mellomrom foran. */
+export function colon(htmlLang: string): string {
+  return htmlLang === 'fr' ? `${String.fromCharCode(160)}:` : ':'
+}
+
 export function absolute(path: string): string {
   return SITE_URL + (path === '/' ? '' : path)
 }

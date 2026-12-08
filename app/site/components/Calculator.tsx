@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { colon } from '@/app/site/config'
 import type { EloContent } from '@/app/site/content/types'
 import {
   DEFAULT_K,
@@ -54,8 +55,8 @@ export function Calculator({ labels, numberLocale }: { labels: Labels; numberLoc
       }}
     >
       <div className="grid gap-4 sm:grid-cols-2">
-        <RatingField id="calc-a" label={`${labels.playerA}: ${labels.rating}`} value={a} onChange={setA} valid={ratingA !== null} />
-        <RatingField id="calc-b" label={`${labels.playerB}: ${labels.rating}`} value={b} onChange={setB} valid={ratingB !== null} />
+        <RatingField id="calc-a" label={`${labels.playerA}${colon(numberLocale)} ${labels.rating}`} value={a} onChange={setA} valid={ratingA !== null} />
+        <RatingField id="calc-b" label={`${labels.playerB}${colon(numberLocale)} ${labels.rating}`} value={b} onChange={setB} valid={ratingB !== null} />
       </div>
 
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
@@ -77,6 +78,7 @@ export function Calculator({ labels, numberLocale }: { labels: Labels; numberLoc
         <ResultCard
           name={labels.playerA}
           labels={labels}
+          colon={colon(numberLocale)}
           chance={result ? percent.format(result.expectedA) : null}
           change={result ? result.changeA : null}
           newRating={result ? result.newA : null}
@@ -84,6 +86,7 @@ export function Calculator({ labels, numberLocale }: { labels: Labels; numberLoc
         <ResultCard
           name={labels.playerB}
           labels={labels}
+          colon={colon(numberLocale)}
           chance={result ? percent.format(result.expectedB) : null}
           change={result ? result.changeB : null}
           newRating={result ? result.newB : null}
@@ -169,12 +172,14 @@ function Choice<T extends string | number>({
 function ResultCard({
   name,
   labels,
+  colon: colonSign,
   chance,
   change,
   newRating,
 }: {
   name: string
   labels: Labels
+  colon: string
   chance: string | null
   change: number | null
   newRating: number | null
@@ -197,7 +202,10 @@ function ResultCard({
           </dd>
         </div>
         <div className="col-span-2 flex gap-1.5 text-sm text-muted">
-          <dt>{labels.winChance}:</dt>
+          <dt>
+            {labels.winChance}
+            {colonSign}
+          </dt>
           <dd className="text-text font-semibold tabular-nums" data-testid="calc-chance">
             {chance ?? '?'}
           </dd>

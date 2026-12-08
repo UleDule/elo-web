@@ -1,4 +1,4 @@
-// NORSK ER MASTER for de nye innholdssidene. Endre her først, speil til en.ts og de.ts.
+// NORSK ER MASTER for de nye innholdssidene. Endre her først, speil til en.ts, de.ts og fr.ts.
 // Terminologi som i appen: scoreboard, kamp, ELO med store bokstaver, K-faktor Treg/Normal/Rask.
 import type { SiteContent } from './types'
 

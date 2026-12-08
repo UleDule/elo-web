@@ -1,0 +1,480 @@
+// Fransk speiling av nb.ts (master). Terminologi som i appen (lib/l10n/app_fr.arb) og
+// butikkteksten: classement (scoreboard og rangering), match, ELO om selve tallet
+// ("ton ELO", "ELO de départ"), facteur K Lent/Normal/Rapide, simple og double,
+// match nul, joueur invité, affiche QR, l'app, tu-form (vous om gruppa).
+// Søkeordene i titlene: "classement ELO" er det franske navnet på systemet, og
+// "ping-pong" er hverdagsordet for tennis de table.
+import type { SiteContent } from './types'
+
+// Fransk har mellomrom foran ? ! : ; og %. Her gjøres det om til hardt mellomrom, så
+// tegnet aldri havner alene først på en linje. Teksten under skrives med vanlig mellomrom.
+const HARD_SPACE = String.fromCharCode(160)
+
+function hardSpaces<T>(value: T): T {
+  if (typeof value === 'string') return value.replace(/ ([?!:;%])/g, `${HARD_SPACE}$1`) as T
+  if (typeof value === 'function') {
+    const fn = value as unknown as (...args: unknown[]) => unknown
+    return ((...args: unknown[]) => hardSpaces(fn(...args))) as unknown as T
+  }
+  if (Array.isArray(value)) return value.map((v) => hardSpaces(v)) as unknown as T
+  if (value !== null && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, hardSpaces(v)])) as T
+  }
+  return value
+}
+
+const text: SiteContent = {
+  common: {
+    nav: {
+      eloRating: 'Système ELO',
+      sports: 'Sports',
+      support: 'Support',
+      privacy: 'Confidentialité',
+      language: 'Langue',
+      home: 'Accueil',
+    },
+    sportNames: {
+      'table-tennis': 'Tennis de table',
+      foosball: 'Baby-foot',
+      darts: 'Fléchettes',
+      pool: 'Billard',
+    },
+    download: {
+      heading: 'Télécharger ELO Rankings',
+      body: 'Utilisation gratuite, sans pub. Pour iPhone et Android.',
+      scan: 'Scanne pour télécharger',
+    },
+    learn: {
+      heading: 'En savoir plus',
+      eloTitle: 'Comment fonctionne le classement ELO',
+      eloBody: "Une explication avec un exemple chiffré, le facteur K et un calculateur qui calcule comme l'app.",
+      sportsHeading: 'ELO Rankings pour ton sport',
+    },
+    footer: {
+      tagline: 'Règle le débat',
+      explore: 'Explorer',
+      help: 'Aide',
+    },
+  },
+
+  home: {
+    title: 'ELO Rankings : classement ELO pour ping-pong et fléchettes',
+    description:
+      'Crée un classement ELO pour ton club, ton bureau ou tes potes. Enregistre les matchs de tennis de table, échecs, fléchettes, baby-foot et billard. Gratuit.',
+  },
+
+  elo: {
+    meta: {
+      title: 'Classement ELO expliqué, avec calculateur',
+      description:
+        "Ce qu'est le classement ELO, comment les points bougent après chaque match, le rôle du facteur K, et un calculateur avec la même formule que l'app.",
+    },
+    headline: { pre: 'Le classement ELO', big: 'expliqué', post: '' },
+    lead: "ELO est un système qui classe les joueurs d'après leurs résultats. Le gagnant prend des points au perdant, et il en prend d'autant plus que son adversaire est mieux classé.",
+    toCalculator: 'Aller au calculateur',
+    how: {
+      h2: 'Comment fonctionne ELO',
+      body: [
+        'Chaque joueur a un nombre, son ELO. Dans ELO Rankings, tout le monde commence à 1000. Après chaque match, des points passent du perdant au gagnant, si bien que le total du groupe reste le même.',
+        "Le nombre de points échangés dépend de la surprise que représente le résultat. Si le favori bat un joueur moins bien classé, peu de points changent de main. Si c'est le moins bien classé qui gagne, beaucoup de points changent de main.",
+        "C'est pour ça que ce qui compte, c'est qui tu bats, et pas seulement combien de fois tu gagnes. Celui qui joue dix matchs contre des débutants ne dépasse pas celui qui bat les meilleurs.",
+      ],
+    },
+    example: {
+      h2: 'Un exemple chiffré',
+      intro:
+        "Emma a un ELO de 1100 et Lucas de 1000. Ils jouent avec un facteur K de 32. D'après ces ELO, le système s'attend à ce qu'Emma gagne environ deux matchs sur trois.",
+      playerA: 'Emma',
+      playerB: 'Lucas',
+      colPlayer: 'Joueur',
+      colBefore: 'Avant le match',
+      colChance: 'Chances de victoire',
+      ifAWins: (a) => `${a} gagne`,
+      ifBWins: (b) => `${b} gagne`,
+      ifDraw: 'Match nul',
+      outro:
+        "La favorite gagne peu de points en faisant ce qui était attendu. Le moins bien classé en gagne beaucoup s'il crée la surprise. En cas de match nul, quelques points vont au moins bien classé des deux.",
+    },
+    formula: {
+      h2: 'La formule',
+      intro:
+        "On calcule d'abord le résultat attendu à partir de l'écart d'ELO. Ensuite, l'ELO est ajusté selon ce qui s'est réellement passé.",
+      expectedLabel: 'Résultat attendu',
+      expected: "E = 1 / (1 + 10^((ELO de l'adversaire − ton ELO) / 400))",
+      newLabel: 'Nouvel ELO',
+      updated: 'nouvel ELO = ancien ELO + K × (résultat − E)',
+      legend: [
+        'Le résultat vaut 1 pour une victoire, 0,5 pour un match nul et 0 pour une défaite.',
+        'E est un nombre entre 0 et 1. Un E de 0,64 veut dire que tu devrais prendre 64 % des points.',
+        'K est le facteur K. ELO Rankings arrondit la variation au point entier.',
+        "400 est une échelle fixe : avec 400 points d'écart, le meilleur devrait gagner environ dix matchs sur onze.",
+      ],
+    },
+    kFactor: {
+      h2: "Qu'est-ce que le facteur K ?",
+      body: [
+        "Le facteur K détermine de combien un seul match peut faire bouger l'ELO. Avec un K élevé, ça monte et ça descend vite. Avec un K faible, le classement est plus calme et il faut plus de matchs pour qu'il change.",
+        'Dans ELO Rankings, tu choisis le facteur K pour chaque classement, et tu peux le modifier plus tard.',
+      ],
+      colName: "Nom dans l'app",
+      colK: 'K',
+      colEqual: 'Points pour une victoire contre un joueur de même niveau',
+      colFits: 'Convient quand',
+      rows: [
+        { name: 'Lent', k: 16, fits: 'le groupe joue beaucoup et le classement doit rester stable' },
+        { name: 'Normal', k: 32, fits: "tu hésites. C'est le réglage par défaut" },
+        { name: 'Rapide', k: 64, fits: 'vous jouez rarement, ou vous voulez que chaque match se fasse sentir' },
+      ],
+    },
+    more: [
+      {
+        h2: 'ELO de départ',
+        body: [
+          "Tous les nouveaux joueurs d'un classement commencent à 1000. Le nombre en lui-même ne veut rien dire. C'est l'écart entre les joueurs qui compte.",
+          'Un nouveau joueur qui est fort grimpe vite, car les victoires contre des joueurs mieux classés rapportent beaucoup de points. Avec Premium, tu peux choisir un autre ELO de départ pour le classement, entre 100 et 3000.',
+        ],
+      },
+      {
+        h2: 'Match nul',
+        body: [
+          "Un match nul compte comme une demi-victoire pour chacun. Si les deux joueurs ont le même ELO, aucun point ne change de main. Si l'un est mieux classé, quelques points vont à l'autre.",
+          'Tu choisis toi-même si le classement autorise les matchs nuls. Au tennis de table et aux fléchettes, ça a rarement du sens. Aux échecs et au baby-foot, ça peut convenir.',
+        ],
+      },
+      {
+        h2: 'Double',
+        body: [
+          "En double, on fait la moyenne des ELO de chaque équipe, et les deux moyennes s'affrontent comme s'il s'agissait de deux joueurs. Les deux joueurs d'une même équipe gagnent ou perdent le même nombre de points.",
+          "Chaque joueur garde son propre ELO, même en double. Vous pouvez donc changer de partenaire d'un match à l'autre et obtenir quand même un classement individuel.",
+        ],
+      },
+      {
+        h2: "D'où vient ELO ?",
+        body: [
+          "Le système a été créé pour les échecs par Arpad Elo, professeur de physique. La fédération américaine des échecs l'a adopté en 1960 et la Fédération internationale des échecs en 1970.",
+          "Aujourd'hui, le même principe est utilisé dans de nombreux sports et jeux, du tennis de table à l'e-sport. Le nom vient donc d'une personne et n'est pas un sigle, même s'il est souvent écrit en majuscules.",
+        ],
+      },
+    ],
+    calculator: {
+      h2: 'Calculateur ELO',
+      intro: "Saisis deux ELO et choisis le résultat. Le calculateur utilise la même formule et le même arrondi que l'app.",
+      playerA: 'Joueur A',
+      playerB: 'Joueur B',
+      rating: 'ELO',
+      result: 'Résultat',
+      aWins: 'A gagne',
+      draw: 'Match nul',
+      bWins: 'B gagne',
+      kFactor: 'Facteur K',
+      kNames: { 16: 'Lent', 32: 'Normal', 64: 'Rapide' },
+      winChance: 'Chances de victoire',
+      newRating: 'Nouvel ELO',
+      change: 'Variation',
+      note: 'Les chances de victoire correspondent au résultat attendu de la formule ci-dessus. En double, utilise la moyenne des ELO de chaque équipe.',
+    },
+    faq: {
+      h2: 'Questions fréquentes',
+      items: [
+        {
+          q: "Qu'est-ce qu'un bon ELO ?",
+          a: "Ça dépend du groupe. L'ELO n'a de sens que par rapport aux autres joueurs du même classement. Si tu es au-dessus de l'ELO de départ de 1000, tu as gagné plus que prévu.",
+        },
+        {
+          q: 'Est-ce que je peux perdre des points en gagnant ?',
+          a: 'Non. Une victoire ne fait jamais perdre de points. Contre un joueur beaucoup moins bien classé, elle peut rapporter 0 ou 1 point.',
+        },
+        {
+          q: 'Faut-il que tout le monde joue le même nombre de matchs ?',
+          a: "Non. Les points dépendent de l'adversaire et du résultat, pas du nombre de matchs joués. C'est pour ça qu'ELO fonctionne bien dans les groupes où certains jouent plus souvent que d'autres.",
+        },
+        {
+          q: 'Quel facteur K choisir ?',
+          a: 'Normal (32) convient à la plupart des groupes. Choisis Rapide (64) si vous jouez rarement, et Lent (16) si vous jouez beaucoup et voulez un classement stable.',
+        },
+        {
+          q: 'ELO fonctionne-t-il pour le double et les équipes ?',
+          a: "Oui. ELO Rankings utilise la moyenne des ELO de chaque équipe, et les deux joueurs de l'équipe reçoivent la même variation.",
+        },
+        {
+          q: "ELO, est-ce la même chose qu'un classement aux victoires ?",
+          a: "Non. Un classement aux victoires compte les matchs gagnés. ELO tient compte de l'adversaire battu : une victoire contre le meilleur compte plus que plusieurs victoires contre les moins bien classés.",
+        },
+      ],
+    },
+    cta: {
+      h2: 'Essaie avec ton propre groupe',
+      body: 'ELO Rankings calcule tout pour toi. Crée un classement, invite les joueurs avec un QR code et enregistre les matchs en quelques gestes.',
+    },
+  },
+
+  sports: {
+    labels: {
+      stepsEyebrow: 'Premiers pas',
+      faqHeading: 'Questions fréquentes',
+      eloLinkTitle: 'Comment fonctionne le classement ELO',
+      eloLinkBody: 'Explication, exemple chiffré et calculateur.',
+      otherSports: 'Autres sports',
+      breadcrumbHome: 'Accueil',
+    },
+    pages: {
+      'table-tennis': {
+        meta: {
+          title: 'Classement de ping-pong au club et au bureau',
+          description:
+            'Crée un classement ELO de tennis de table pour ton club, ton bureau ou tes amis. Enregistre les matchs en quelques secondes, en simple comme en double.',
+        },
+        headline: { pre: 'Classement de', big: 'tennis de table', post: '' },
+        lead: "Avec ELO Rankings, vous savez toujours qui est le meilleur à la table. Vous jouez comme d'habitude, vous enregistrez le gagnant, et le classement se met à jour tout de suite.",
+        why: {
+          h2: 'Pourquoi ELO convient au tennis de table',
+          items: [
+            {
+              title: 'Beaucoup de matchs courts',
+              body: "Une soirée de tennis de table donne beaucoup de résultats. ELO se sert de chacun d'eux, donc le classement devient vite fiable.",
+            },
+            {
+              title: 'Présence irrégulière, pas de souci',
+              body: "Certains jouent chaque semaine, d'autres une fois par mois. Les points dépendent de l'adversaire, pas du nombre de fois où tu viens.",
+            },
+            {
+              title: 'Défier les meilleurs, ça paie',
+              body: "Une victoire contre quelqu'un de mieux classé rapporte le plus. Résultat : plus de matchs serrés, et moins de discussions pour savoir qui est vraiment le meilleur.",
+            },
+          ],
+        },
+        steps: {
+          h2: 'Comment démarrer',
+          items: [
+            {
+              title: 'Crée un classement',
+              body: "Choisis Tennis de table et donne-lui un nom. Tu peux ajouter les joueurs toi-même comme invités, sans qu'ils aient besoin d'un compte.",
+            },
+            {
+              title: 'Invite les joueurs',
+              body: "Partage un lien ou un QR code. Tu peux aussi imprimer une affiche QR et l'accrocher près de la table.",
+            },
+            {
+              title: 'Enregistre les matchs',
+              body: 'Choisis les deux joueurs et appuie sur le gagnant. Le classement se met à jour tout de suite, et chacun le voit sur son téléphone.',
+            },
+          ],
+        },
+        sections: [
+          {
+            h2: 'Au club',
+            body: [
+              "Un classement interne donne un fil conducteur aux soirées d'entraînement. Les joueurs voient qui défier, et les nouveaux membres trouvent vite leur niveau.",
+              'Tu décides qui peut enregistrer des matchs : tous les membres, ou seulement ceux qui gèrent le classement. À la fin de la saison, tu peux la terminer, annoncer le top 3 dans le chat et repartir de zéro.',
+            ],
+          },
+          {
+            h2: 'Au bureau',
+            body: [
+              "Accroche l'affiche QR près de la table, et les collègues rejoignent le classement sans que personne ait à tenir une liste. Un match à la pause déjeuner prend cinq minutes, et l'enregistrer prend cinq secondes.",
+              "Chaque classement a son propre chat, et tu peux recevoir une notification quand quelqu'un te dépasse.",
+            ],
+          },
+          {
+            h2: 'Simple et double',
+            body: [
+              "L'app gère le simple et le double dans le même classement. En double, les moyennes des ELO des deux équipes s'affrontent, et les deux joueurs d'une équipe reçoivent la même variation.",
+              'Chaque joueur a son propre ELO, donc vous pouvez changer de partenaire librement.',
+            ],
+          },
+        ],
+        faq: [
+          {
+            q: "Est-ce que c'est payant ?",
+            a: "L'app est gratuite à utiliser, sans pub. Tu peux enregistrer autant de matchs que tu veux, avoir un classement en ligne à toi et en rejoindre autant d'autres que tu veux. Premium est facultatif et ajoute entre autres le graphique de ton ELO et les stats contre chaque adversaire.",
+          },
+          {
+            q: "Est-ce que tout le monde doit télécharger l'app ?",
+            a: 'Non. La personne qui gère le classement peut ajouter des joueurs comme invités et enregistrer leurs matchs à leur place. Ceux qui le souhaitent peuvent ensuite récupérer leur place et garder leur ELO et leur historique.',
+          },
+          {
+            q: "L'app enregistre-t-elle les sets et les points ?",
+            a: "Non. Vous enregistrez qui a gagné le match. ELO n'a besoin que du résultat, et c'est ce qui rend l'enregistrement aussi rapide.",
+          },
+          {
+            q: 'Combien de joueurs peuvent participer ?',
+            a: 'Un classement peut accueillir tout un club. La plupart des groupes comptent entre huit et trente joueurs.',
+          },
+        ],
+      },
+
+      foosball: {
+        meta: {
+          title: 'Classement de baby-foot au bureau et au club',
+          description:
+            'Crée un classement ELO de baby-foot. Enregistre les matchs en quelques secondes, en simple ou en double avec changement de partenaire, et vois qui gagne.',
+        },
+        headline: { pre: 'Classement de', big: 'baby-foot', post: '' },
+        lead: 'Le baby-foot se joue surtout à deux contre deux, avec un partenaire différent à chaque fois. ELO Rankings donne quand même à chaque joueur son propre ELO.',
+        why: {
+          h2: 'Pourquoi ELO convient au baby-foot',
+          items: [
+            {
+              title: 'Du double avec un ELO par joueur',
+              body: "Les moyennes des ELO des deux équipes s'affrontent, et les deux joueurs d'une équipe reçoivent la même variation. Changez de partenaire aussi souvent que vous voulez.",
+            },
+            {
+              title: 'Équitable à tous les niveaux',
+              body: 'Si tu bats une équipe plus forte, tu gagnes beaucoup de points. Si tu bats une équipe plus faible, tu en gagnes peu. Ça ne sert à rien de choisir des matchs faciles.',
+            },
+            {
+              title: 'Assez rapide pour la pause',
+              body: "Choisis les joueurs et appuie sur l'équipe gagnante. Ça prend quelques secondes, donc ça se fait vraiment.",
+            },
+          ],
+        },
+        steps: {
+          h2: 'Comment démarrer',
+          items: [
+            { title: 'Crée un classement', body: 'Choisis Baby-foot comme sport et active le double. Ajoute les joueurs comme invités, ou invite-les.' },
+            { title: 'Accroche le QR code', body: "Imprime l'affiche QR et accroche-la près de la table, pour que les nouveaux joueurs rejoignent directement le classement." },
+            { title: 'Enregistre les matchs', body: "Choisis les quatre joueurs et appuie sur l'équipe qui a gagné. Le classement se met à jour tout de suite." },
+          ],
+        },
+        sections: [
+          {
+            h2: 'Au bureau',
+            body: [
+              "Avec un classement, la table devient plus qu'un passe-temps. Le chat du classement sert à organiser les matchs, et tu peux recevoir une notification quand quelqu'un te dépasse.",
+            ],
+          },
+        ],
+        faq: [
+          {
+            q: 'Peut-on jouer en simple et en double ?',
+            a: "Oui. Les deux s'enregistrent dans le même classement, et tous les matchs comptent pour l'ELO de chaque joueur.",
+          },
+          {
+            q: "L'app enregistre-t-elle les buts ?",
+            a: "Non. Vous enregistrez quelle équipe a gagné. ELO n'a besoin que du résultat.",
+          },
+          {
+            q: "Est-ce que c'est payant ?",
+            a: "L'app est gratuite à utiliser, sans pub. Premium est facultatif et ajoute entre autres le graphique de ton ELO et des rapports.",
+          },
+        ],
+      },
+
+      darts: {
+        meta: {
+          title: 'Classement de fléchettes pour club et amis',
+          description:
+            'Crée un classement ELO de fléchettes pour ton club, ton bar ou la maison. Enregistre le gagnant en quelques secondes et suis le classement toute la saison.',
+        },
+        headline: { pre: 'Classement de', big: 'fléchettes', post: '' },
+        lead: "Avec ELO Rankings, ton groupe de fléchettes a un classement qui se met à jour après chaque match. Vous jouez comme d'habitude et vous enregistrez le gagnant.",
+        why: {
+          h2: 'Pourquoi ELO convient aux fléchettes',
+          items: [
+            {
+              title: "Ce qui compte, c'est qui tu bats",
+              body: "Une victoire contre le meilleur du club rapporte plus qu'une victoire contre un débutant. Le classement montre le niveau, pas seulement le nombre de victoires.",
+            },
+            {
+              title: 'Pas besoin que tout le monde soit là',
+              body: "Tout le monde n'est pas là chaque soir. ELO fonctionne même si les joueurs n'ont pas joué le même nombre de matchs.",
+            },
+            {
+              title: 'En complément du compteur',
+              body: "L'app n'est pas un compteur de fléchettes. Utilisez celui que vous aimez pour la partie, et enregistrez seulement le gagnant dans ELO Rankings.",
+            },
+          ],
+        },
+        steps: {
+          h2: 'Comment démarrer',
+          items: [
+            { title: 'Crée un classement', body: 'Choisis Fléchettes et donne-lui un nom. Ajoute les joueurs comme invités, ou invite-les.' },
+            { title: 'Invite les joueurs', body: "Partage un lien ou un QR code, ou accroche l'affiche QR près de la cible." },
+            { title: 'Enregistre les matchs', body: 'Choisis les deux joueurs et appuie sur le gagnant. Le classement se met à jour tout de suite.' },
+          ],
+        },
+        sections: [
+          {
+            h2: 'Au fil de la saison',
+            body: [
+              "Tu peux terminer la saison quand tu veux, annoncer le top 3 dans le chat et repartir de zéro. Avec Premium, tu peux d'abord enregistrer un rapport en PDF, texte ou CSV.",
+            ],
+          },
+        ],
+        faq: [
+          {
+            q: "L'app compte-t-elle les points au 501 ou au cricket ?",
+            a: 'Non. ELO Rankings enregistre qui a gagné le match, pas les lancers.',
+          },
+          {
+            q: 'Peut-on jouer en double ?',
+            a: "Oui. Le double s'enregistre dans le même classement, et chaque joueur a son propre ELO.",
+          },
+          {
+            q: "Est-ce que c'est payant ?",
+            a: "L'app est gratuite à utiliser, sans pub. Premium est facultatif.",
+          },
+        ],
+      },
+
+      pool: {
+        meta: {
+          title: 'Classement de billard : 8-ball et snooker',
+          description:
+            'Crée un classement ELO de billard pour ton club, ton bar ou ton bureau. Enregistre le gagnant en quelques secondes et vois qui est le meilleur à la table.',
+        },
+        headline: { pre: 'Classement de', big: 'billard', post: '' },
+        lead: 'Avec ELO Rankings, ton groupe de billard a un classement qui se met à jour après chaque match, au 8-ball, au 9-ball comme au snooker.',
+        why: {
+          h2: 'Pourquoi ELO convient au billard',
+          items: [
+            {
+              title: "Ce qui compte, c'est qui tu bats",
+              body: 'Une victoire contre un joueur bien classé rapporte beaucoup de points. Une victoire contre un joueur mal classé en rapporte peu.',
+            },
+            {
+              title: 'Convient à toutes les variantes',
+              body: "ELO n'a besoin que d'un gagnant. Vous pouvez avoir un classement par variante, ou un seul pour tout.",
+            },
+            {
+              title: 'Pas besoin que tout le monde soit là',
+              body: "Certains jouent chaque semaine, d'autres rarement. Les points dépendent de l'adversaire, pas du nombre de matchs.",
+            },
+          ],
+        },
+        steps: {
+          h2: 'Comment démarrer',
+          items: [
+            { title: 'Crée un classement', body: 'Choisis Billard ou Pool comme sport et donne-lui un nom. Ajoute les joueurs comme invités, ou invite-les.' },
+            { title: 'Invite les joueurs', body: "Partage un lien ou un QR code, ou accroche l'affiche QR près de la table." },
+            { title: 'Enregistre les matchs', body: 'Choisis les deux joueurs et appuie sur le gagnant. Le classement se met à jour tout de suite.' },
+          ],
+        },
+        sections: [
+          {
+            h2: 'Au bar et au club',
+            body: [
+              "Chaque classement a son propre chat, donc c'est facile d'organiser le prochain match. Tu peux recevoir une notification quand quelqu'un te dépasse.",
+            ],
+          },
+        ],
+        faq: [
+          {
+            q: 'Peut-on jouer en double ?',
+            a: "Oui. Le double s'enregistre dans le même classement, et chaque joueur a son propre ELO.",
+          },
+          {
+            q: "L'app enregistre-t-elle les manches ou les points ?",
+            a: "Non. Vous enregistrez qui a gagné le match. Le nombre de manches d'un match, c'est vous qui le décidez.",
+          },
+          {
+            q: "Est-ce que c'est payant ?",
+            a: "L'app est gratuite à utiliser, sans pub. Premium est facultatif.",
+          },
+        ],
+      },
+    },
+  },
+}
+
+export const fr: SiteContent = hardSpaces(text)
