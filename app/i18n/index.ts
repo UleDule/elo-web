@@ -55,5 +55,13 @@ export async function getDictionary(searchLang?: string): Promise<{
   return { lang, t: dictionaries[lang] }
 }
 
+/**
+ * Ordboken for et kjent språk, uten å lese forespørselen. Brukes av de statiske
+ * innholdssidene (app/site), der språket står i adressen.
+ */
+export function dictionaryFor(lang: LangCode): Dictionary {
+  return dictionaries[lang]
+}
+
 export { SUPPORTED_LANGS, DEFAULT_LANG, isSupportedLang } from './types'
 export type { Dictionary, LangCode } from './types'
