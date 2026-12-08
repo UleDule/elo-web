@@ -6,12 +6,16 @@
 // "ping-pong" er hverdagsordet for tennis de table.
 import type { SiteContent } from './types'
 
-// Fransk har mellomrom foran ? ! : ; og %. Her gjøres det om til hardt mellomrom, så
+// Fransk har mellomrom foran ? ! : ; % og innenfor « ». Her gjøres det om til hardt mellomrom, så
 // tegnet aldri havner alene først på en linje. Teksten under skrives med vanlig mellomrom.
 const HARD_SPACE = String.fromCharCode(160)
 
 function hardSpaces<T>(value: T): T {
-  if (typeof value === 'string') return value.replace(/ ([?!:;%])/g, `${HARD_SPACE}$1`) as T
+  if (typeof value === 'string') {
+    return value
+      .replace(/ ([?!:;%»])/g, `${HARD_SPACE}$1`)
+      .replace(/« /g, `«${HARD_SPACE}`) as T
+  }
   if (typeof value === 'function') {
     const fn = value as unknown as (...args: unknown[]) => unknown
     return ((...args: unknown[]) => hardSpaces(fn(...args))) as unknown as T
@@ -205,6 +209,131 @@ const text: SiteContent = {
     cta: {
       h2: 'Essaie avec ton propre groupe',
       body: 'ELO Rankings calcule tout pour toi. Crée un classement, invite les joueurs avec un QR code et enregistre les matchs en quelques gestes.',
+    },
+  },
+
+  leaderboard: {
+    meta: {
+      title: 'Créer un classement ELO dans le navigateur',
+      description:
+        'Tiens un petit classement ELO dans ton navigateur. Ajoute des joueurs, enregistre les matchs et vois le tableau. La liste reste sur ton appareil.',
+    },
+    headline: { pre: 'Crée ton', big: 'classement', post: '' },
+    lead: "Ajoute les joueurs et enregistre qui a gagné. Le classement est calculé avec la même formule ELO que l'app. La liste reste dans ce navigateur.",
+    navName: 'Mini-classement',
+    card: {
+      title: 'Tiens une liste dans ton navigateur',
+      body: 'Un petit classement sans compte. Ajoute des joueurs, enregistre les matchs et vois le tableau.',
+      link: 'Ouvrir le mini-classement',
+    },
+    fromCalculator: 'Tu veux tenir toute une liste ? Essaie le mini-classement',
+    ui: {
+      loading: 'Chargement de la liste …',
+      unnamed: 'Sans nom',
+      emptyTitle: 'Commencer une liste',
+      emptyBody: 'Ajoute au moins deux joueurs, puis enregistre le premier match. Tout le monde commence à 1000.',
+      tryExample: 'Essayer avec un exemple',
+      exampleName: 'Exemple : tennis de table',
+      exampleBadge: 'Exemple',
+      exampleNote: 'Ce sont des données d\'exemple. Vide la liste quand tu veux commencer la tienne.',
+      settings: 'Réglages',
+      listName: 'Nom de la liste',
+      listNamePlaceholder: 'Tennis de table au bureau',
+      kFactor: 'Facteur K',
+      kNames: { 16: 'Lent', 32: 'Normal', 64: 'Rapide' },
+      kHint: 'Vaut pour les matchs que tu enregistres à partir de maintenant. Les matchs déjà enregistrés gardent leur facteur K.',
+      allowDraw: 'Autoriser les matchs nuls',
+      players: 'Joueurs',
+      playerCount: '{count} sur {max}',
+      addPlaceholder: 'Nom du joueur',
+      add: 'Ajouter',
+      rename: 'Renommer',
+      save: 'Enregistrer',
+      cancel: 'Annuler',
+      remove: 'Retirer',
+      removeBlocked: 'A des matchs et ne peut pas être retiré',
+      errEmpty: 'Saisis un nom.',
+      errTooLong: 'Le nom peut avoir 30 caractères au maximum.',
+      errDuplicate: 'Un joueur porte déjà ce nom.',
+      errFull: 'La liste peut contenir 100 joueurs.',
+      registerMatch: 'Enregistrer un match',
+      playerA: 'Joueur A',
+      playerB: 'Joueur B',
+      choosePlayer: 'Choisir un joueur',
+      result: 'Qui a gagné ?',
+      won: '{name} a gagné',
+      draw: 'Match nul',
+      confirmMatch: 'Enregistrer le match',
+      needTwoPlayers: 'Ajoute au moins deux joueurs pour enregistrer un match.',
+      pickTwo: 'Choisis deux joueurs et le gagnant. Tu vois la variation avant de confirmer.',
+      matchesFull: 'La liste peut contenir 2000 matchs.',
+      doublesNote: "Ici, tu enregistres des matchs en simple. Le double est dans l'app.",
+      standings: 'Tableau',
+      colRank: 'N°',
+      colPlayer: 'Joueur',
+      colRating: 'ELO',
+      colRecord: 'V-D',
+      colRecordDraw: 'V-N-D',
+      colLast: 'Dernier',
+      history: 'Historique des matchs',
+      historyShowing: 'Les {shown} derniers matchs sur {total}.',
+      beat: '{winner} a battu {loser}',
+      drew: '{a} et {b} ont fait match nul',
+      undo: 'Annuler le dernier match',
+      noMatches: 'Pas encore de matchs.',
+      data: 'Déplacer ou vider la liste',
+      dataHint: 'L\'export est un fichier de données. Importe-le ici, dans le même navigateur ou dans un autre, pour retrouver la liste.',
+      exportFile: 'Exporter',
+      importFile: 'Importer',
+      clear: 'Vider la liste',
+      clearConfirm: 'Supprimer tous les joueurs et tous les matchs ? Cette action est définitive.',
+      yesClear: 'Oui, vider la liste',
+      importConfirm: 'Remplacer ta liste actuelle par « {name} » ({players} joueurs, {matches} matchs) ?',
+      yesReplace: 'Oui, remplacer',
+      importErrors: {
+        notJson: "Le fichier n'a pas pu être lu. Choisis un fichier exporté depuis cette page.",
+        tooLarge: 'Le fichier est trop gros pour être une liste de cette page.',
+        wrongFormat: "Ce fichier n'est pas une liste du mini-classement.",
+        wrongVersion: 'Le fichier vient d\'une autre version et ne peut pas être lu ici.',
+        tooMany: 'Le fichier contient plus de joueurs ou de matchs que la liste ne peut en contenir.',
+        invalid: "Le fichier contient des données incorrectes et n'a pas été importé.",
+      },
+    },
+    local: {
+      h2: 'La liste reste ici',
+      body: "Tout est enregistré dans ce navigateur, sur cet appareil. Rien n'est envoyé nulle part, et personne d'autre ne voit la liste. Si tu effaces les données du navigateur, elle disparaît. Exporte la liste si tu veux la garder ou la déplacer.",
+    },
+    app: {
+      h2: "L'app t'apporte le reste",
+      body: 'Le mini-classement est lié à un seul navigateur, et tu es le seul à enregistrer. Dans ELO Rankings, chacun a la liste sur son téléphone.',
+      points: [
+        'Chacun enregistre ses matchs, et le classement se met à jour chez tout le monde',
+        'Invite les joueurs avec un QR code ou un lien',
+        "Un chat pour la liste, et une notification quand quelqu'un te dépasse",
+        'Le double, où chaque joueur a son propre ELO',
+        "Plusieurs classements, et tu peux rejoindre ceux des autres",
+      ],
+    },
+    faq: {
+      h2: 'Questions fréquentes',
+      items: [
+        {
+          q: 'Où la liste est-elle enregistrée ?',
+          a: "Dans ton navigateur, sur l'appareil que tu utilises maintenant. Elle n'est envoyée ni à nous ni à personne d'autre. C'est pour ça que tu ne la vois pas sur un autre appareil tant que tu ne l'as pas exportée puis importée.",
+        },
+        {
+          q: 'Est-ce que je peux partager la liste ?',
+          a: "Tu peux exporter la liste dans un fichier et l'envoyer. La personne qui le reçoit l'importe ici et obtient une copie. Les copies ne sont plus liées ensuite. Si vous êtes plusieurs à tenir la même liste, c'est l'app qu'il vous faut.",
+        },
+        {
+          q: "Le calcul est-il le même que dans l'app ?",
+          a: 'Oui. La même formule, le même arrondi et les trois mêmes facteurs K. Tout le monde commence à 1000.',
+        },
+        {
+          q: "Quelle est la différence avec l'app ?",
+          a: "Ici, il y a une seule liste, seulement du simple, et tu es le seul à enregistrer. L'app a les invitations, le chat, le double, plusieurs classements et une liste que chacun voit sur son téléphone.",
+        },
+      ],
     },
   },
 
