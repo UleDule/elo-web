@@ -1,0 +1,286 @@
+import Image from 'next/image'
+import Link from 'next/link'
+import { dictionaryFor } from '@/app/i18n'
+import {
+  APP_STORE_URL,
+  DEFAULT_LOCALE,
+  PLAY_STORE_URL,
+  SITE_NAME,
+  SPORTS,
+  href,
+  type Locale,
+} from '@/app/site/config'
+import { contentFor } from '@/app/site/content'
+import { HOME } from '@/app/site/content/home.generated'
+import { localesFor, type PageKey } from '@/app/site/seo'
+
+/**
+ * Rammen rundt innholdssidene: bakgrunn, topp med meny og språkvelger, og bunn med
+ * lenker. Støtte og personvern finnes bare på engelsk, så de lenkene går dit.
+ */
+export function SiteShell({
+  locale,
+  page,
+  children,
+}: {
+  locale: Locale
+  page: PageKey
+  children: React.ReactNode
+}) {
+  return (
+    <div
+      className="min-h-screen flex flex-col relative overflow-x-clip"
+      style={{
+        background:
+          'radial-gradient(ellipse 90% 55% at 50% 0%, #2D1B69 0%, rgba(45,27,105,0) 70%), linear-gradient(180deg, #181622 0%, #1A1428 100%)',
+      }}
+    >
+      <SiteHeader locale={locale} page={page} />
+      <main className="flex-1 w-full">{children}</main>
+      <SiteFooter locale={locale} />
+    </div>
+  )
+}
+
+function Logo({ locale }: { locale: Locale }) {
+  return (
+    <Link href={href(locale)} className="flex items-center gap-2.5 shrink-0">
+      <Image
+        src="/logo/trofe-96.png"
+        alt=""
+        width={40}
+        height={40}
+        unoptimized
+        className="drop-shadow-[0_0_14px_rgba(184,90,255,0.75)]"
+      />
+      <span className="text-lg font-extrabold tracking-tight text-white">{SITE_NAME}</span>
+    </Link>
+  )
+}
+
+function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) {
+  const content = contentFor(locale.lang)
+  const t = dictionaryFor(locale.lang)
+  const languages = localesFor(page)
+  const navLink =
+    'rounded-lg px-3 py-2 text-sm font-medium text-text/85 hover:text-white hover:bg-white/5 transition-colors'
+
+  return (
+    <header className="relative z-30 w-full px-4 sm:px-6">
+      <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 h-16">
+        <Logo locale={locale} />
+        <nav className="flex items-center gap-1" aria-label={SITE_NAME}>
+          {content && (
+            <>
+              <Link href={href(locale, 'elo-rating')} className={`hidden md:inline-flex ${navLink}`}>
+                {content.common.nav.eloRating}
+              </Link>
+              <Menu label={content.common.nav.sports} className="hidden md:block">
+                {SPORTS.map((s) => (
+                  <MenuLink key={s.slug} href={href(locale, s.slug)} current={page === s.slug}>
+                    {content.common.sportNames[s.slug]}
+                  </MenuLink>
+                ))}
+              </Menu>
+              {/* Smale skjermer: alt i én meny */}
+              <Menu label={<MenuIcon />} ariaLabel={SITE_NAME} className="md:hidden" caret={false}>
+                <MenuLink href={href(locale, 'elo-rating')} current={page === 'elo-rating'}>
+                  {content.common.nav.eloRating}
+                </MenuLink>
+                {SPORTS.map((s) => (
+                  <MenuLink key={s.slug} href={href(locale, s.slug)} current={page === s.slug}>
+                    {content.common.sportNames[s.slug]}
+                  </MenuLink>
+                ))}
+                <MenuLink href="/support">{content.common.nav.support}</MenuLink>
+              </Menu>
+            </>
+          )}
+          <Menu
+            label={
+              <>
+                <GlobeIcon />
+                <span>{locale.name}</span>
+              </>
+            }
+            ariaLabel={t.language}
+          >
+            {languages.map((l) => (
+              <MenuLink
+                key={l.lang}
+                href={href(l, page)}
+                current={l.lang === locale.lang}
+                lang={l.htmlLang}
+                dir={l.dir}
+              >
+                {l.name}
+              </MenuLink>
+            ))}
+          </Menu>
+        </nav>
+      </div>
+    </header>
+  )
+}
+
+/** Nedtrekksmeny uten JavaScript. name gjør at bare én meny er åpen om gangen. */
+function Menu({
+  label,
+  ariaLabel,
+  children,
+  className = '',
+  caret = true,
+}: {
+  label: React.ReactNode
+  ariaLabel?: string
+  children: React.ReactNode
+  className?: string
+  caret?: boolean
+}) {
+  return (
+    <details name="site-menu" className={`site-menu relative ${className}`}>
+      <summary
+        aria-label={ariaLabel}
+        className="flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium text-text/85 hover:text-white hover:bg-white/5 transition-colors select-none"
+      >
+        {label}
+        {caret && (
+          <svg
+            className="site-menu-caret w-3.5 h-3.5 opacity-70 transition-transform"
+            viewBox="0 0 20 20"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z" />
+          </svg>
+        )}
+      </summary>
+      <div
+        className="absolute end-0 top-full mt-2 min-w-48 max-h-[70vh] overflow-y-auto rounded-xl p-1.5 shadow-2xl"
+        style={{ background: '#211D33', border: '1px solid rgba(184,90,255,0.22)' }}
+      >
+        {children}
+      </div>
+    </details>
+  )
+}
+
+function MenuLink({
+  href: to,
+  current = false,
+  children,
+  lang,
+  dir,
+}: {
+  href: string
+  current?: boolean
+  children: React.ReactNode
+  lang?: string
+  dir?: 'ltr' | 'rtl'
+}) {
+  return (
+    <Link
+      href={to}
+      prefetch={false}
+      lang={lang}
+      dir={dir}
+      aria-current={current ? 'page' : undefined}
+      className={`block rounded-lg px-3 py-2 text-sm whitespace-nowrap transition-colors ${
+        current ? 'bg-primary/15 text-white font-semibold' : 'text-text/85 hover:bg-white/5 hover:text-white'
+      }`}
+    >
+      {children}
+    </Link>
+  )
+}
+
+export function SiteFooter({ locale }: { locale: Locale }) {
+  // Språk uten egne tekster til menyen får de engelske lenkenavnene til støtte og
+  // personvern (sidene er på engelsk uansett).
+  const content = contentFor(locale.lang)
+  const english = contentFor(DEFAULT_LOCALE.lang)!
+  const tagline = HOME[locale.lang].subtitle
+  const linkClass = 'text-sm text-muted hover:text-white transition-colors'
+  const heading = 'text-xs font-semibold uppercase tracking-wider text-text/60 mb-3'
+
+  return (
+    <footer className="relative w-full mt-24 px-4 sm:px-6" style={{ borderTop: '1px solid rgba(184,90,255,0.14)' }}>
+      <div className="max-w-6xl mx-auto py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+        <div>
+          <Logo locale={locale} />
+          <p className="mt-3 text-sm text-muted">{tagline}</p>
+        </div>
+
+        {content && (
+          <div>
+            <p className={heading}>{content.common.footer.explore}</p>
+            <ul className="flex flex-col gap-2">
+              <li>
+                <Link href={href(locale, 'elo-rating')} className={linkClass}>
+                  {content.common.learn.eloTitle}
+                </Link>
+              </li>
+              {SPORTS.map((s) => (
+                <li key={s.slug}>
+                  <Link href={href(locale, s.slug)} className={linkClass}>
+                    {content.common.sportNames[s.slug]}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
+
+        <div>
+          <p className={heading}>{(content ?? english).common.footer.help}</p>
+          <ul className="flex flex-col gap-2">
+            <li>
+              <Link href="/support" className={linkClass} hrefLang="en">
+                {(content ?? english).common.nav.support}
+              </Link>
+            </li>
+            <li>
+              <Link href="/privacy" className={linkClass} hrefLang="en">
+                {(content ?? english).common.nav.privacy}
+              </Link>
+            </li>
+          </ul>
+        </div>
+
+        <div>
+          <p className={heading}>{dictionaryFor(locale.lang).download}</p>
+          <ul className="flex flex-col gap-2">
+            <li>
+              <a href={APP_STORE_URL} className={linkClass}>
+                App Store
+              </a>
+            </li>
+            <li>
+              <a href={PLAY_STORE_URL} className={linkClass}>
+                Google Play
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div className="max-w-6xl mx-auto pb-8 text-xs text-muted/70">&copy; {SITE_NAME}</div>
+    </footer>
+  )
+}
+
+function GlobeIcon() {
+  return (
+    <svg className="w-4 h-4 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+      <circle cx="12" cy="12" r="9" />
+      <path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" />
+    </svg>
+  )
+}
+
+function MenuIcon() {
+  return (
+    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+      <path d="M4 7h16M4 12h16M4 17h16" />
+    </svg>
+  )
+}

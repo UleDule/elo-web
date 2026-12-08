@@ -1,8 +1,12 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { SiteFooter } from '@/app/site/components/SiteShell'
+import { DEFAULT_LOCALE } from '@/app/site/config'
 
 export const metadata: Metadata = {
-  title: 'Support — ELO Rankings',
+  title: 'Support | ELO Rankings',
   description: 'Get help with ELO Rankings. FAQ, contact information, and privacy policy.',
+  alternates: { canonical: 'https://elorankings.com/support' },
 }
 
 export default function SupportPage() {
@@ -30,7 +34,7 @@ export default function SupportPage() {
         />
 
         <div className="relative max-w-3xl mx-auto text-center">
-          <a href="/" className="inline-flex items-center gap-3 mb-8 group">
+          <Link href="/" className="inline-flex items-center gap-3 mb-8 group">
             <img
               src="/logo/TrofeTransparens.png"
               alt="ELO Rankings"
@@ -48,7 +52,7 @@ export default function SupportPage() {
             >
               ELO Rankings
             </span>
-          </a>
+          </Link>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
             Support
           </h1>
@@ -66,15 +70,23 @@ export default function SupportPage() {
         <div className="flex flex-col gap-4">
           <FaqCard
             question="How does the ELO system work?"
-            answer="The ELO system calculates fair ratings based on match results. When a lower-rated player beats a higher-rated player, they gain more points. This means rankings reflect true skill, not just how many games you've played."
+            answer={
+              <>
+                The ELO system calculates fair ratings based on match results. When a lower-rated player beats a higher-rated player, they gain more points. This means rankings reflect true skill, not just how many games you&apos;ve played.{' '}
+                <Link href="/elo-rating" className="text-[#B85AFF] hover:underline">
+                  Read the full explanation and try the calculator
+                </Link>
+                .
+              </>
+            }
           />
           <FaqCard
             question="Does the app support doubles (2v2)?"
-            answer="Yes. You can register 2v2 matches and each team gets its own ELO rating, separate from singles ratings on the same scoreboard."
+            answer="Yes. Turn on doubles for the scoreboard and you can register 2v2 matches. The average rating of each team is used, and both players on a team get the same change to their own rating. Singles and doubles count toward the same rating."
           />
           <FaqCard
             question="Can I have multiple scoreboards?"
-            answer="Yes. You can create as many scoreboards as you like for different games or groups. Offline scoreboards are unlimited and stay on your device. Online scoreboards sync across devices and let you invite other people."
+            answer="Yes. Offline scoreboards are unlimited and stay on your device. Online scoreboards sync across devices and let you invite other people: you can have one online scoreboard of your own and join as many others as you want. With Premium you can create as many online scoreboards as you like."
           />
           <FaqCard
             question="How do I invite people to my scoreboard?"
@@ -180,7 +192,7 @@ export default function SupportPage() {
           <p className="text-[#9B95A8] mb-4">
             Read about how we handle your data.
           </p>
-          <a
+          <Link
             href="/privacy"
             className="inline-flex items-center gap-2 rounded-xl py-3 px-6 text-sm font-semibold text-white transition hover:brightness-125"
             style={{
@@ -189,22 +201,12 @@ export default function SupportPage() {
             }}
           >
             View Privacy Policy
-          </a>
+          </Link>
         </div>
       </section>
 
       {/* Footer */}
-      <footer
-        className="w-full mt-auto px-4 py-8"
-        style={{ borderTop: '1px solid rgba(184,90,255,0.12)' }}
-      >
-        <div className="max-w-3xl mx-auto flex items-center justify-between text-sm text-[#9B95A8]">
-          <a href="/" className="hover:text-white transition-colors">
-            &larr; Back to home
-          </a>
-          <span>&copy; ELO Rankings</span>
-        </div>
-      </footer>
+      <SiteFooter locale={DEFAULT_LOCALE} />
     </div>
   )
 }

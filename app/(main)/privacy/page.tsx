@@ -1,7 +1,11 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { SiteFooter } from '@/app/site/components/SiteShell'
+import { DEFAULT_LOCALE } from '@/app/site/config'
 
 export const metadata: Metadata = {
-  title: 'Privacy Policy — ELO Rankings',
+  title: 'Privacy Policy | ELO Rankings',
+  alternates: { canonical: 'https://elorankings.com/privacy' },
   description: 'Privacy policy for ELO Rankings. How we collect, use, and protect your data.',
 }
 
@@ -30,7 +34,7 @@ export default function PrivacyPage() {
         />
 
         <div className="relative max-w-3xl mx-auto text-center">
-          <a href="/" className="inline-flex items-center gap-3 mb-8 group">
+          <Link href="/" className="inline-flex items-center gap-3 mb-8 group">
             <img
               src="/logo/TrofeTransparens.png"
               alt="ELO Rankings"
@@ -48,7 +52,7 @@ export default function PrivacyPage() {
             >
               ELO Rankings
             </span>
-          </a>
+          </Link>
           <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
             Privacy Policy
           </h1>
@@ -177,17 +181,7 @@ export default function PrivacyPage() {
       </section>
 
       {/* Footer */}
-      <footer
-        className="w-full mt-auto px-4 py-8"
-        style={{ borderTop: '1px solid rgba(184,90,255,0.12)' }}
-      >
-        <div className="max-w-3xl mx-auto flex items-center justify-between text-sm text-[#9B95A8]">
-          <a href="/support" className="hover:text-white transition-colors">
-            &larr; Support
-          </a>
-          <span>&copy; ELO Rankings</span>
-        </div>
-      </footer>
+      <SiteFooter locale={DEFAULT_LOCALE} />
     </div>
   )
 }
