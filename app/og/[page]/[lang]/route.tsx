@@ -47,6 +47,32 @@ function fit(text: string, max: number, glyphWidth: number): number {
   return Math.round(Math.min(max, TEXT_WIDTH / (longest * glyphWidth)))
 }
 
+// Det store ordet kan være flere ord ("table tennis", "tennis de table"). Det står på
+// én linje når det får plass i brukbar størrelse. Ellers deles det på to linjer, og da
+// er størrelsen begrenset slik at to linjer får plass i høyden.
+const BIG_MAX = 210
+const BIG_MIN_ONE_LINE = 100
+const BIG_MAX_TWO_LINES = 132
+
+function layoutBig(text: string, glyphWidth: number): { lines: string[]; size: number } {
+  const words = text.split(/\s+/).filter(Boolean)
+  const sizeFor = (chars: number) => TEXT_WIDTH / (Math.max(chars, 1) * glyphWidth)
+  const oneLine = Math.min(BIG_MAX, sizeFor(text.length))
+  if (words.length < 2 || oneLine >= BIG_MIN_ONE_LINE) return { lines: [text], size: Math.round(oneLine) }
+  let lines = [text]
+  let longest = Infinity
+  for (let i = 1; i < words.length; i++) {
+    const first = words.slice(0, i).join(' ')
+    const second = words.slice(i).join(' ')
+    const length = Math.max(first.length, second.length)
+    if (length < longest) {
+      longest = length
+      lines = [first, second]
+    }
+  }
+  return { lines, size: Math.round(Math.min(BIG_MAX_TWO_LINES, sizeFor(longest))) }
+}
+
 export async function GET(_req: Request, { params }: { params: Promise<{ page: string; lang: string }> }) {
   const { page, lang } = await params
   const locale = ogLocale(lang)
@@ -61,10 +87,13 @@ export async function GET(_req: Request, { params }: { params: Promise<{ page: s
   const logoSrc = `data:image/png;base64,${logo.toString('base64')}`
 
   const upper = (s: string) => s.toLocaleUpperCase(locale.htmlLang)
-  const small = upper([headline.pre, headline.post].filter(Boolean).join(' '))
-  const big = upper(headline.big)
+  // Et rent skilletegn etter det store ordet ("më i miri" + "?") hører til det store ordet
+  const postIsPunctuation = /^[?!.。？！]+$/.test(headline.post)
+  const small = upper([headline.pre, postIsPunctuation ? '' : headline.post].filter(Boolean).join(' '))
+  const big = upper(headline.big + (postIsPunctuation ? headline.post : ''))
   const rtl = locale.dir === 'rtl'
-  const bigSize = fit(big, 210, font.glyphWidth)
+  const bigLayout = layoutBig(big, font.glyphWidth)
+  const bigSize = bigLayout.size
   const smallSize = Math.min(fit(small, 84, font.glyphWidth * 0.5), Math.round(bigSize * 0.6), 84)
   // Den lille linjen står over det store ordet, bortsett fra når bildeoverskriften
   // har den etter (som "Chat with your crew").
@@ -120,13 +149,18 @@ export async function GET(_req: Request, { params }: { params: Promise<{ page: s
           <div
             style={{
               display: 'flex',
+              flexDirection: 'column',
+              alignItems: rtl ? 'flex-end' : 'flex-start',
               fontSize: bigSize,
               lineHeight: locale.display === 'bebas' ? 0.98 : 1.15,
               color: '#C084FC',
-              textAlign: rtl ? 'right' : 'left',
             }}
           >
-            {big}
+            {bigLayout.lines.map((line) => (
+              <div key={line} style={{ display: 'flex', whiteSpace: 'nowrap' }}>
+                {line}
+              </div>
+            ))}
           </div>
           {!smallFirst && smallLine}
           <div
