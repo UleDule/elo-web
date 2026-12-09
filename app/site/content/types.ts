@@ -91,6 +91,55 @@ export type EloContent = {
   }
   faq: { h2: string; items: { q: string; a: string }[] }
   cta: { h2: string; body: string }
+  /** Tekstene i figurene. Tallene regnes ut i koden (elo.ts), ikke her. */
+  figures: {
+    /** Foran en endring: "Seier gir +12" */
+    win: string
+    loss: string
+    chance: string
+    /** Duellen øverst på siden */
+    duel: {
+      eyebrow: string
+      prompt: string
+      again: string
+      kLabel: string
+      asExpected: string
+      upset: string
+      even: string
+      reset: string
+    }
+    /** Søylene som viser at det teller hvem du slår */
+    beats: { title: string; caption: string; axis: string }
+    /** Kurven fra ratingforskjell til vinnersjanse, og tabellen under */
+    curve: {
+      title: string
+      caption: string
+      slider: string
+      /** {n} */
+      above: string
+      /** {n} */
+      below: string
+      equal: string
+      tableCaption: string
+      colDiff: string
+      colChance: string
+      colFavorite: string
+      colUnderdog: string
+    }
+    /** De samme ti kampene med tre K-faktorer */
+    kChart: { title: string; caption: string; axis: string; start: string }
+    doubles: {
+      title: string
+      caption: string
+      teamA: string
+      teamB: string
+      average: string
+      aWins: string
+      bWins: string
+    }
+    /** Tidslinja under "Hvor kommer ELO fra?" */
+    origin: { year: string; text: string }[]
+  }
 }
 
 export type SportContent = {
@@ -111,10 +160,8 @@ export type LeaderboardLabels = {
   // Tom tilstand
   emptyTitle: string
   emptyBody: string
-  tryExample: string
-  exampleName: string
-  exampleBadge: string
-  exampleNote: string
+  /** Overskriften på feltet der lista endres */
+  editHeading: string
   // Innstillinger
   settings: string
   listName: string
@@ -139,6 +186,8 @@ export type LeaderboardLabels = {
   errDuplicate: string
   errFull: string
   // Registrer kamp
+  /** Navnet på fanen i redigeringsfeltet */
+  newMatch: string
   registerMatch: string
   playerA: string
   playerB: string
@@ -198,7 +247,7 @@ export type LeaderboardContent = {
   /** Navnet i menyen, brødsmulene og bunnen */
   navName: string
   /** Kortet under "Lær mer" på forsiden */
-  card: { title: string; body: string; link: string }
+  card: { title: string; body: string }
   /** Lenken under kalkulatoren på ELO-siden */
   fromCalculator: string
   ui: LeaderboardLabels

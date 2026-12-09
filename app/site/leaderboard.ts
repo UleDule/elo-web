@@ -1,14 +1,14 @@
-// Mini-rangeringen (/leaderboard): én liten liste som bare ligger i nettleseren.
+// Rankinglista (/leaderboard): én liste som bare ligger i nettleseren.
 //
 // Kampene er fasiten. Ratingen lagres aldri: den regnes ut hver gang ved å spille
 // kampene på nytt med singles() fra elo.ts, som regner likt som appen. Hver kamp
 // lagrer K-faktoren som gjaldt da den ble registrert, slik appen gjør.
 //
 // Fila har bare ren logikk og importerer bare elo.ts (med filendelse), så Node kan
-// lese den direkte i kontrollen: node scripts/mini-kontroll.mjs
+// lese den direkte i kontrollen: node scripts/liste-kontroll.mjs
 import { DEFAULT_K, DEFAULT_START, K_FACTORS, singles, type KFactor, type Outcome } from './elo.ts'
 
-export const FORMAT = 'elo-rankings-mini'
+export const FORMAT = 'elo-rankings-list'
 export const VERSION = 1
 export const MAX_PLAYERS = 100
 export const MAX_MATCHES = 2000
@@ -19,9 +19,9 @@ export const MAX_FILE_BYTES = 512 * 1024
 /** Så mange kamper historikken viser. Resten lagres, for de trengs til utregningen. */
 export const HISTORY_SHOWN = 25
 
-export type MiniPlayer = { id: number; name: string }
+export type ListPlayer = { id: number; name: string }
 
-export type MiniMatch = {
+export type ListMatch = {
   /** Spiller A og B (id) */
   a: number
   b: number
@@ -32,27 +32,24 @@ export type MiniMatch = {
   at: number
 }
 
-export type MiniList = {
+export type SavedList = {
   format: typeof FORMAT
   version: typeof VERSION
   name: string
   /** K-faktoren for nye kamper */
   k: KFactor
   allowDraw: boolean
-  /** Sant for eksempellista, til den tømmes */
-  example: boolean
-  players: MiniPlayer[]
-  matches: MiniMatch[]
+  players: ListPlayer[]
+  matches: ListMatch[]
 }
 
-export function emptyList(): MiniList {
+export function emptyList(): SavedList {
   return {
     format: FORMAT,
     version: VERSION,
     name: '',
     k: DEFAULT_K,
     allowDraw: false,
-    example: false,
     players: [],
     matches: [],
   }
@@ -75,7 +72,7 @@ export type Standing = {
   lastChange: number | null
 }
 
-export type PlayedMatch = MiniMatch & {
+export type PlayedMatch = ListMatch & {
   /** Plassen i list.matches */
   index: number
   changeA: number
@@ -83,7 +80,7 @@ export type PlayedMatch = MiniMatch & {
 }
 
 /** Spiller alle kampene på nytt fra start. Gir tabellen og endringen i hver kamp. */
-export function replay(list: MiniList): { standings: Standing[]; played: PlayedMatch[] } {
+export function replay(list: SavedList): { standings: Standing[]; played: PlayedMatch[] } {
   const rows = new Map<number, Standing>()
   for (const p of list.players) {
     rows.set(p.id, {
@@ -133,7 +130,7 @@ export function replay(list: MiniList): { standings: Standing[]; played: PlayedM
 }
 
 /** Ratingen til én spiller nå. */
-export function ratingOf(list: MiniList, id: number): number {
+export function ratingOf(list: SavedList, id: number): number {
   return replay(list).standings.find((s) => s.id === id)?.rating ?? DEFAULT_START
 }
 
@@ -144,7 +141,7 @@ export function ratingOf(list: MiniList, id: number): number {
 export type PlayerError = 'empty' | 'tooLong' | 'duplicate' | 'full' | 'unknown' | 'hasMatches'
 export type MatchError = 'samePlayer' | 'unknownPlayer' | 'drawNotAllowed' | 'full'
 
-type Result<E> = { ok: true; list: MiniList } | { ok: false; error: E }
+type Result<E> = { ok: true; list: SavedList } | { ok: false; error: E }
 
 /** Navn slik det lagres: uten mellomrom i endene og uten doble mellomrom. */
 export function cleanName(name: string): string {
@@ -155,7 +152,7 @@ function nameKey(name: string): string {
   return cleanName(name).toLowerCase()
 }
 
-function checkPlayerName(list: MiniList, name: string, ownId?: number): PlayerError | null {
+function checkPlayerName(list: SavedList, name: string, ownId?: number): PlayerError | null {
   const cleaned = cleanName(name)
   if (cleaned === '') return 'empty'
   if (cleaned.length > MAX_PLAYER_NAME) return 'tooLong'
@@ -163,7 +160,7 @@ function checkPlayerName(list: MiniList, name: string, ownId?: number): PlayerEr
   return null
 }
 
-export function addPlayer(list: MiniList, name: string): Result<PlayerError> {
+export function addPlayer(list: SavedList, name: string): Result<PlayerError> {
   if (list.players.length >= MAX_PLAYERS) return { ok: false, error: 'full' }
   const error = checkPlayerName(list, name)
   if (error) return { ok: false, error }
@@ -171,7 +168,7 @@ export function addPlayer(list: MiniList, name: string): Result<PlayerError> {
   return { ok: true, list: { ...list, players: [...list.players, { id, name: cleanName(name) }] } }
 }
 
-export function renamePlayer(list: MiniList, id: number, name: string): Result<PlayerError> {
+export function renamePlayer(list: SavedList, id: number, name: string): Result<PlayerError> {
   if (!list.players.some((p) => p.id === id)) return { ok: false, error: 'unknown' }
   const error = checkPlayerName(list, name, id)
   if (error) return { ok: false, error }
@@ -181,19 +178,19 @@ export function renamePlayer(list: MiniList, id: number, name: string): Result<P
   }
 }
 
-export function hasMatches(list: MiniList, id: number): boolean {
+export function hasMatches(list: SavedList, id: number): boolean {
   return list.matches.some((m) => m.a === id || m.b === id)
 }
 
 /** En spiller kan bare fjernes når spilleren ikke har kamper. Ellers ville de andres rating endret seg. */
-export function removePlayer(list: MiniList, id: number): Result<PlayerError> {
+export function removePlayer(list: SavedList, id: number): Result<PlayerError> {
   if (!list.players.some((p) => p.id === id)) return { ok: false, error: 'unknown' }
   if (hasMatches(list, id)) return { ok: false, error: 'hasMatches' }
   return { ok: true, list: { ...list, players: list.players.filter((p) => p.id !== id) } }
 }
 
 /** Registrerer en kamp med K-faktoren lista har akkurat nå. */
-export function addMatch(list: MiniList, a: number, b: number, result: Outcome, at: number): Result<MatchError> {
+export function addMatch(list: SavedList, a: number, b: number, result: Outcome, at: number): Result<MatchError> {
   if (a === b) return { ok: false, error: 'samePlayer' }
   const ids = new Set(list.players.map((p) => p.id))
   if (!ids.has(a) || !ids.has(b)) return { ok: false, error: 'unknownPlayer' }
@@ -203,21 +200,21 @@ export function addMatch(list: MiniList, a: number, b: number, result: Outcome, 
 }
 
 /** Angrer siste kamp. Lista er som før kampen ble registrert. */
-export function undoLastMatch(list: MiniList): MiniList {
+export function undoLastMatch(list: SavedList): SavedList {
   if (list.matches.length === 0) return list
   return { ...list, matches: list.matches.slice(0, -1) }
 }
 
-export function setListName(list: MiniList, name: string): MiniList {
+export function setListName(list: SavedList, name: string): SavedList {
   return { ...list, name: name.slice(0, MAX_LIST_NAME) }
 }
 
 /** Ny K-faktor gjelder kampene som registreres etterpå. Gamle kamper beholder sin. */
-export function setKFactor(list: MiniList, k: KFactor): MiniList {
+export function setKFactor(list: SavedList, k: KFactor): SavedList {
   return { ...list, k }
 }
 
-export function setAllowDraw(list: MiniList, allowDraw: boolean): MiniList {
+export function setAllowDraw(list: SavedList, allowDraw: boolean): SavedList {
   return { ...list, allowDraw }
 }
 
@@ -226,7 +223,7 @@ export function setAllowDraw(list: MiniList, allowDraw: boolean): MiniList {
 // ---------------------------------------------------------------------------
 
 /** Teksten som lagres i nettleseren og i eksportfila. En datafil, ikke en rapport. */
-export function serialize(list: MiniList): string {
+export function serialize(list: SavedList): string {
   return JSON.stringify(list)
 }
 
@@ -239,7 +236,6 @@ export type ImportError =
   | 'badName'
   | 'badK'
   | 'badAllowDraw'
-  | 'badExample'
   | 'badPlayers'
   | 'tooManyPlayers'
   | 'badPlayer'
@@ -249,7 +245,7 @@ export type ImportError =
   | 'badMatch'
   | 'matchUnknownPlayer'
 
-export type ImportResult = { ok: true; list: MiniList } | { ok: false; error: ImportError }
+export type ImportResult = { ok: true; list: SavedList } | { ok: false; error: ImportError }
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value)
@@ -289,11 +285,10 @@ export function parseList(text: string): ImportResult {
   }
   if (!isKFactor(data.k)) return { ok: false, error: 'badK' }
   if (typeof data.allowDraw !== 'boolean') return { ok: false, error: 'badAllowDraw' }
-  if (typeof data.example !== 'boolean') return { ok: false, error: 'badExample' }
 
   if (!Array.isArray(data.players)) return { ok: false, error: 'badPlayers' }
   if (data.players.length > MAX_PLAYERS) return { ok: false, error: 'tooManyPlayers' }
-  const players: MiniPlayer[] = []
+  const players: ListPlayer[] = []
   const ids = new Set<number>()
   const names = new Set<string>()
   for (const p of data.players as unknown[]) {
@@ -319,7 +314,7 @@ export function parseList(text: string): ImportResult {
 
   if (!Array.isArray(data.matches)) return { ok: false, error: 'badMatches' }
   if (data.matches.length > MAX_MATCHES) return { ok: false, error: 'tooManyMatches' }
-  const matches: MiniMatch[] = []
+  const matches: ListMatch[] = []
   for (const m of data.matches as unknown[]) {
     if (!isRecord(m)) return { ok: false, error: 'badMatch' }
     const { a, b, result, k, at } = m
@@ -341,46 +336,8 @@ export function parseList(text: string): ImportResult {
       name: data.name,
       k: data.k,
       allowDraw: data.allowDraw,
-      example: data.example,
       players,
       matches,
     },
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Eksempel
-// ---------------------------------------------------------------------------
-
-/** Fire spillere og noen få kamper, til "Prøv med et eksempel". Navnene er de i appbildene. */
-export function exampleList(name: string, now: number): MiniList {
-  const players: MiniPlayer[] = [
-    { id: 1, name: 'Lucas' },
-    { id: 2, name: 'Chen' },
-    { id: 3, name: 'Emma' },
-    { id: 4, name: 'James' },
-  ]
-  const results: [number, number, Outcome][] = [
-    [1, 2, 'a'],
-    [3, 4, 'a'],
-    [1, 3, 'a'],
-    [2, 4, 'a'],
-    [2, 3, 'b'],
-    [1, 4, 'a'],
-    [2, 1, 'a'],
-  ]
-  const minute = 60_000
-  return {
-    ...emptyList(),
-    name: name.slice(0, MAX_LIST_NAME),
-    example: true,
-    players,
-    matches: results.map(([a, b, result], i) => ({
-      a,
-      b,
-      result,
-      k: DEFAULT_K,
-      at: now - (results.length - i) * 20 * minute,
-    })),
   }
 }

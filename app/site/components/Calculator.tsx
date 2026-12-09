@@ -47,19 +47,13 @@ export function Calculator({ labels, numberLocale }: { labels: Labels; numberLoc
   ]
 
   return (
-    <div
-      className="rounded-3xl p-5 sm:p-8"
-      style={{
-        background: 'linear-gradient(160deg, rgba(184,90,255,0.16) 0%, rgba(30,27,46,0.9) 55%)',
-        border: '1px solid rgba(184,90,255,0.30)',
-      }}
-    >
+    <div className="fig site-card">
       <div className="grid gap-4 sm:grid-cols-2">
         <RatingField id="calc-a" label={`${labels.playerA}${colon(numberLocale)} ${labels.rating}`} value={a} onChange={setA} valid={ratingA !== null} />
         <RatingField id="calc-b" label={`${labels.playerB}${colon(numberLocale)} ${labels.rating}`} value={b} onChange={setB} valid={ratingB !== null} />
       </div>
 
-      <div className="mt-6 grid gap-6 sm:grid-cols-2">
+      <div className="mt-6 grid gap-6 md:grid-cols-2">
         <Choice
           legend={labels.result}
           options={outcomes}
@@ -113,7 +107,7 @@ function RatingField({
 }) {
   return (
     <div>
-      <label htmlFor={id} className="block text-sm font-semibold text-text/90 mb-2">
+      <label htmlFor={id} className="site-label">
         {label}
       </label>
       <input
@@ -126,8 +120,8 @@ function RatingField({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         aria-invalid={!valid}
-        className="calc-input w-full rounded-xl px-4 py-3 text-2xl font-bold text-white bg-black/30 outline-none transition-shadow focus:ring-2 focus:ring-primary"
-        style={{ border: `1px solid ${valid ? 'rgba(184,90,255,0.30)' : 'rgba(248,113,113,0.8)'}` }}
+        className="calc-input site-input tabular-nums"
+        style={{ fontSize: '1.5rem', fontWeight: 700 }}
       />
     </div>
   )
@@ -146,24 +140,18 @@ function Choice<T extends string | number>({
 }) {
   return (
     <fieldset>
-      <legend className="text-sm font-semibold text-text/90 mb-2">{legend}</legend>
-      <div className="flex gap-1.5 rounded-xl p-1.5 bg-black/30">
-        {options.map((option) => {
-          const active = option.value === value
-          return (
-            <button
-              key={String(option.value)}
-              type="button"
-              aria-pressed={active}
-              onClick={() => onChange(option.value)}
-              className={`flex-1 rounded-lg px-2 py-2.5 text-[13px] sm:text-sm font-semibold whitespace-nowrap transition-colors ${
-                active ? 'bg-primary text-white' : 'text-text/80 hover:bg-white/5'
-              }`}
-            >
-              {option.label}
-            </button>
-          )
-        })}
+      <legend className="site-label">{legend}</legend>
+      <div className="seg seg-fit">
+        {options.map((option) => (
+          <button
+            key={String(option.value)}
+            type="button"
+            aria-pressed={option.value === value}
+            onClick={() => onChange(option.value)}
+          >
+            {option.label}
+          </button>
+        ))}
       </div>
     </fieldset>
   )
@@ -186,7 +174,7 @@ function ResultCard({
 }) {
   const tone = change === null || change === 0 ? '#E8E4F0' : change > 0 ? '#4ADE80' : '#F87171'
   return (
-    <div className="rounded-2xl p-5 bg-black/25" style={{ border: '1px solid rgba(255,255,255,0.06)' }}>
+    <div className="rounded-2xl p-5" style={{ background: 'rgba(0,0,0,0.22)', border: '1px solid rgba(255,255,255,0.06)' }}>
       <p className="text-sm font-semibold text-white">{name}</p>
       <dl className="mt-3 grid grid-cols-[1fr_auto] items-end gap-x-4 gap-y-3">
         <div>

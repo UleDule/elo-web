@@ -4,6 +4,7 @@ import type { Locale } from '@/app/site/config'
 import { contentFor } from '@/app/site/content'
 import { HOME } from '@/app/site/content/home.generated'
 import { Headline, PlainHeadline } from './Headline'
+import { Arrow } from './SportTiles'
 import { DownloadQr, StoreButtons } from './StoreButtons'
 
 /** Brødsmulesti øverst på ELO-siden og idrettssidene. Samme lenker som i JSON-LD. */
@@ -44,7 +45,7 @@ export function FaqList({ heading, items }: { heading: string; items: { q: strin
       <PlainHeadline className="mb-6">{heading}</PlainHeadline>
       <div className="flex flex-col gap-3">
         {items.map((item) => (
-          <div key={item.q} className="rounded-2xl p-6 bg-card" style={{ border: '1px solid rgba(184,90,255,0.14)' }}>
+          <div key={item.q} className="site-card p-6">
             <h3 className="text-white font-semibold text-lg">{item.q}</h3>
             <p className="mt-2 text-text/85 leading-relaxed">{item.a}</p>
           </div>
@@ -93,14 +94,7 @@ export function DownloadBand({
   const t = dictionaryFor(locale.lang)
   const store = HOME[locale.lang]
   return (
-    <section
-      className="rounded-3xl px-6 py-12 sm:px-12 sm:py-14 flex flex-col items-center text-center"
-      style={{
-        background:
-          'radial-gradient(ellipse 80% 90% at 50% 0%, rgba(184,90,255,0.22) 0%, rgba(184,90,255,0) 70%), #1E1B2E',
-        border: '1px solid rgba(184,90,255,0.18)',
-      }}
-    >
+    <section className="download-band px-6 py-12 sm:px-12 sm:py-14 flex flex-col items-center text-center">
       {heading ? (
         <PlainHeadline>{heading}</PlainHeadline>
       ) : (
@@ -114,5 +108,20 @@ export function DownloadBand({
         <DownloadQr label={content?.common.download.scan ?? t.download} />
       </div>
     </section>
+  )
+}
+
+/** Kort som lenker videre til en annen side, med pil. */
+export function LinkCard({ to, title, body }: { to: string; title: string; body: string }) {
+  return (
+    <Link href={to} className="site-card link-card flex items-center justify-between gap-5 p-6 sm:p-7">
+      <span>
+        <span className="block text-xl font-bold text-white">{title}</span>
+        <span className="mt-1.5 block text-text/85 leading-relaxed">{body}</span>
+      </span>
+      <span className="link-arrow" aria-hidden="true">
+        <Arrow />
+      </span>
+    </Link>
   )
 }

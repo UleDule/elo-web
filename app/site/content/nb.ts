@@ -39,7 +39,7 @@ export const nb: SiteContent = {
   home: {
     title: 'ELO Rankings: rangering for bordtennis, dart, sjakk og mer',
     description:
-      'Lag en ELO-rangering for klubben, kontoret eller kompisgjengen. Registrer kamper i bordtennis, sjakk, dart, bordfotball og biljard. Gratis for iPhone og Android.',
+      'Lag en ELO-rangering for klubben, kontoret eller gjengen. Registrer kamper i bordtennis, sjakk, dart, bordfotball og biljard. Gratis på iPhone og Android.',
   },
 
   elo: {
@@ -56,7 +56,7 @@ export const nb: SiteContent = {
       body: [
         'Alle spillere har et tall, ratingen. I ELO Rankings starter alle på 1000. Etter hver kamp flyttes poeng fra taperen til vinneren, så summen i gruppa er den samme.',
         'Hvor mange poeng som flyttes, kommer an på hvor overraskende resultatet var. Slår favoritten en lavere ranket spiller, flyttes få poeng. Vinner den lavest rankede, flyttes mange.',
-        'Derfor teller det hvem du slår, ikke bare hvor ofte du vinner. Den som spiller ti kamper mot nybegynnere, går ikke forbi den som slår de beste.',
+        'Derfor teller det hvem du slår, ikke bare hvor ofte du vinner. Den som vinner ti kamper mot nybegynnere, går ikke forbi den som slår de beste.',
       ],
     },
     example: {
@@ -83,7 +83,7 @@ export const nb: SiteContent = {
       updated: 'ny rating = gammel rating + K × (resultat − E)',
       legend: [
         'Resultat er 1 for seier, 0,5 for uavgjort og 0 for tap.',
-        'E er et tall mellom 0 og 1. 0,64 betyr at du er ventet å ta 64 prosent av poengene.',
+        'E er et tall mellom 0 og 1. Er E 0,64, er du ventet å ta 64 prosent av poengene.',
         'K er K-faktoren. ELO Rankings runder endringen til hele poeng.',
         '400 er en fast skala: 400 poeng i forskjell betyr at den beste er ventet å vinne rundt ti av elleve kamper.',
       ],
@@ -184,32 +184,83 @@ export const nb: SiteContent = {
       h2: 'Prøv det med din egen gjeng',
       body: 'ELO Rankings regner ut alt for deg. Lag et scoreboard, inviter spillerne med en QR-kode, og registrer kamper med noen få trykk.',
     },
+    figures: {
+      win: 'Seier gir',
+      loss: 'Tap gir',
+      chance: 'Vinnersjanse',
+      duel: {
+        eyebrow: 'Prøv selv',
+        prompt: 'Hvem vinner? Trykk på en av dem.',
+        again: 'Trykk flere ganger og se sjansene flytte seg.',
+        kLabel: 'K-faktor 32',
+        asExpected: 'Som ventet. Få poeng flyttes.',
+        upset: 'En overraskelse. Mange poeng flyttes.',
+        even: 'Jevnt på forhånd. Rundt halve K-faktoren flyttes.',
+        reset: 'Start på nytt',
+      },
+      beats: {
+        title: 'Det teller hvem du slår',
+        caption:
+          'Du har 1000 i rating og spiller med K-faktor 32. Jo høyere motstanderen er ranket, jo mer får du for å vinne og jo mindre mister du på å tape.',
+        axis: 'Motstanderens rating',
+      },
+      curve: {
+        title: 'Fra ratingforskjell til vinnersjanse',
+        caption: 'Dra i glidebryteren og se hva formelen gir. Poengene er regnet med K-faktor 32.',
+        slider: 'Forskjell i rating',
+        above: 'Du har {n} poeng mer enn motstanderen',
+        below: 'Du har {n} poeng mindre enn motstanderen',
+        equal: 'Dere har lik rating',
+        tableCaption: 'Tommelfingerregler med K-faktor 32',
+        colDiff: 'Forskjell i rating',
+        colChance: 'Favorittens vinnersjanse',
+        colFavorite: 'Favoritten vinner',
+        colUnderdog: 'Utfordreren vinner',
+      },
+      kChart: {
+        title: 'Samme ti kamper, tre K-faktorer',
+        caption:
+          'En spiller starter på 1000 og møter motstandere på 1000. Sju seire og tre tap gir tre ulike kurver: jo høyere K, jo større svingninger.',
+        axis: 'Kamp',
+        start: 'Start',
+      },
+      doubles: {
+        title: 'En doubleskamp, regnet ut',
+        caption: 'Snittene møtes som to spillere. Begge på laget får samme endring på sin egen rating.',
+        teamA: 'Lag A',
+        teamB: 'Lag B',
+        average: 'Snitt',
+        aWins: 'Lag A vinner',
+        bWins: 'Lag B vinner',
+      },
+      origin: [
+        { year: '1960', text: 'Det amerikanske sjakkforbundet tar i bruk systemet til Arpad Elo.' },
+        { year: '1970', text: 'Det internasjonale sjakkforbundet følger etter.' },
+        { year: 'I dag', text: 'Samme prinsipp brukes i idretter og spill, fra bordtennis til e-sport.' },
+      ],
+    },
   },
 
   leaderboard: {
     meta: {
-      title: 'Lag en ELO-rangering rett i nettleseren',
+      title: 'Lag en rankingliste med ELO i nettleseren',
       description:
-        'Før en liten ELO-rangering i nettleseren. Legg til spillere, registrer kamper og se tabellen. Lista lagres bare hos deg og kan eksporteres og importeres.',
+        'Lag en rankingliste rett i nettleseren. Legg til spillere, registrer kamper og se tabellen regnet ut med ELO. Uten konto, og lista lagres bare hos deg.',
     },
-    headline: { pre: 'Lag din egen', big: 'rangering', post: '' },
-    lead: 'Legg til spillerne og registrer hvem som vant. Tabellen regnes ut med samme ELO-formel som appen. Lista ligger bare i denne nettleseren.',
-    navName: 'Mini-rangering',
+    headline: { pre: 'Lag din egen', big: 'rankingliste', post: '' },
+    lead: 'Legg til spillerne og registrer hvem som vant. Tabellen regnes ut med samme ELO-formel som appen.',
+    navName: 'Rankingliste',
     card: {
-      title: 'Før en liste i nettleseren',
-      body: 'En liten rangering uten konto. Legg til spillere, registrer kamper og se tabellen.',
-      link: 'Åpne mini-rangeringen',
+      title: 'Lag en rankingliste i nettleseren',
+      body: 'Uten konto og uten nedlasting. Legg til spillere, registrer kamper og se tabellen.',
     },
-    fromCalculator: 'Vil du føre en hel liste? Prøv mini-rangeringen',
+    fromCalculator: 'Vil du føre en hel liste? Lag en rankingliste',
     ui: {
       loading: 'Henter lista …',
       unnamed: 'Uten navn',
       emptyTitle: 'Start en liste',
       emptyBody: 'Legg til minst to spillere, så kan du registrere den første kampen. Alle starter på 1000.',
-      tryExample: 'Prøv med et eksempel',
-      exampleName: 'Eksempel: bordtennis',
-      exampleBadge: 'Eksempel',
-      exampleNote: 'Dette er eksempeldata. Tøm lista når du vil starte din egen.',
+      editHeading: 'Rediger lista',
       settings: 'Innstillinger',
       listName: 'Navn på lista',
       listNamePlaceholder: 'Bordtennis på jobben',
@@ -230,6 +281,7 @@ export const nb: SiteContent = {
       errTooLong: 'Navnet kan ha høyst 30 tegn.',
       errDuplicate: 'Det finnes allerede en spiller med det navnet.',
       errFull: 'Lista har plass til 100 spillere.',
+      newMatch: 'Ny kamp',
       registerMatch: 'Registrer kamp',
       playerA: 'Spiller A',
       playerB: 'Spiller B',
@@ -267,25 +319,25 @@ export const nb: SiteContent = {
       importErrors: {
         notJson: 'Fila kunne ikke leses. Velg en fil som er eksportert herfra.',
         tooLarge: 'Fila er for stor til å være en liste herfra.',
-        wrongFormat: 'Dette er ikke en liste fra mini-rangeringen.',
+        wrongFormat: 'Dette er ikke en liste som er eksportert herfra.',
         wrongVersion: 'Fila er laget med en annen versjon og kan ikke leses her.',
         tooMany: 'Fila har flere spillere eller kamper enn lista har plass til.',
         invalid: 'Fila inneholder data som ikke stemmer, og ble ikke importert.',
       },
     },
     local: {
-      h2: 'Lista ligger bare her',
-      body: 'Alt lagres i denne nettleseren, på denne enheten. Ingenting sendes noe sted, og ingen andre ser lista. Sletter du nettleserdata, forsvinner den. Eksporter lista hvis du vil ta vare på den eller flytte den.',
+      h2: 'Lista ligger bare i nettleseren din',
+      body: 'Alt lagres på denne enheten. Ingenting sendes noe sted, og ingen andre ser lista. Sletter du nettleserdata, forsvinner den. Eksporter lista hvis du vil ta vare på den eller flytte den.',
     },
     app: {
       h2: 'I appen får du resten',
-      body: 'Mini-rangeringen er låst til én nettleser, og bare du registrerer. I ELO Rankings har alle lista på sin egen telefon.',
+      body: 'Her er lista låst til én nettleser, og bare du registrerer. I ELO Rankings har alle lista på sin egen telefon.',
       points: [
         'Alle registrerer sine egne kamper, og tabellen oppdateres hos alle',
         'Inviter spillerne med en QR-kode eller en lenke',
         'Egen chat for lista, og varsel når noen går forbi deg',
         'Doubles, der hver spiller har sin egen rating',
-        'Flere scoreboards, og du kan bli med i andres',
+        'Du kan bli med i så mange andre scoreboards du vil',
       ],
     },
     faq: {
@@ -305,7 +357,7 @@ export const nb: SiteContent = {
         },
         {
           q: 'Hva er forskjellen fra appen?',
-          a: 'Her er det én liste, bare singles, og bare du som registrerer. Appen har invitasjoner, chat, doubles, flere scoreboards og en liste som alle ser på sin egen telefon.',
+          a: 'Her er det én liste, bare singles, og bare du som registrerer. Appen har invitasjoner, chat, doubles og en liste som alle ser på sin egen telefon.',
         },
       ],
     },
@@ -368,7 +420,7 @@ export const nb: SiteContent = {
             h2: 'I klubben',
             body: [
               'En intern rangering gir treningskveldene en rød tråd. Spillerne ser hvem de bør utfordre, og nye medlemmer finner raskt sitt nivå.',
-              'Du bestemmer selv hvem som får registrere kamper: alle medlemmene, eller bare de som styrer scoreboardet. Når sesongen er over, kan du avslutte den, kunngjøre de tre beste i chatten og starte på nytt.',
+              'Du bestemmer selv hvem som får registrere kamper: alle medlemmene, eller bare de som styrer scoreboardet. Når sesongen er slutt, kunngjør du de tre beste i chatten og starter på nytt.',
             ],
           },
           {
@@ -567,8 +619,8 @@ export const nb: SiteContent = {
             a: 'Ja. Doubles kan registreres på samme scoreboard, og hver spiller har sin egen rating.',
           },
           {
-            q: 'Registrerer appen rammer eller poeng?',
-            a: 'Nei. Dere registrerer hvem som vant kampen. Hvor mange rammer en kamp er, bestemmer dere selv.',
+            q: 'Registrerer appen partier eller poeng?',
+            a: 'Nei. Dere registrerer hvem som vant kampen. Hvor mange partier en kamp går over, bestemmer dere selv.',
           },
           {
             q: 'Koster det noe?',

@@ -1,0 +1,2371 @@
+/* ===========================================================================
+   Innholdssidene (forside, ELO-siden, idrettssidene, rankinglista).
+   Fargene er butikkbildenes: mørk lilla scene og lys i fargeflytens seks farger.
+   Hentes inn av SiteShell. Invitasjonssidene bruker ikke denne fila.
+   =========================================================================== */
+
+.site {
+  --site-base: #120a24;
+  --site-line: rgba(196, 160, 255, 0.16);
+  --site-line-strong: rgba(196, 160, 255, 0.32);
+  --ok: #4ade80;
+  --bad: #f87171;
+  /* Tonen på siden. Sidene setter --tone og --tone-2 selv (se colors.ts). */
+  --tone: #9b6bff;
+  --tone-2: #c25cf2;
+  position: relative;
+  isolation: isolate;
+  background-color: var(--site-base);
+  /* Scenen fra butikkbildene: lysere lilla øverst, så dyp lilla */
+  background-image: linear-gradient(180deg, #24143f 0, #180e30 520px, var(--site-base) 1180px);
+  background-repeat: no-repeat;
+}
+
+/* ---------------------------------------------------------------------------
+   Rolig bevegelse i bakgrunnen: tre store lys i fargeflytens farger som driver
+   sakte bak toppen av siden. Bare transform animeres.
+   --------------------------------------------------------------------------- */
+.aurora {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 1180px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.aurora span {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+.aurora-a {
+  width: min(78vw, 1040px);
+  aspect-ratio: 1;
+  left: -14%;
+  top: -420px;
+  background: radial-gradient(closest-side, rgba(155, 107, 255, 0.5), rgba(155, 107, 255, 0));
+  animation: aurora-a 28s ease-in-out infinite alternate;
+}
+.aurora-b {
+  width: min(64vw, 860px);
+  aspect-ratio: 1;
+  right: -12%;
+  top: -260px;
+  background: radial-gradient(closest-side, rgba(236, 92, 190, 0.3), rgba(236, 92, 190, 0));
+  animation: aurora-b 36s ease-in-out infinite alternate;
+}
+.aurora-c {
+  width: min(56vw, 720px);
+  aspect-ratio: 1;
+  left: 22%;
+  top: 260px;
+  background: radial-gradient(closest-side, rgba(255, 138, 82, 0.13), rgba(255, 138, 82, 0));
+  animation: aurora-c 44s ease-in-out infinite alternate;
+}
+@keyframes aurora-a {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(12%, 9%, 0) scale(1.14); }
+}
+@keyframes aurora-b {
+  from { transform: translate3d(0, 0, 0) scale(1.08); }
+  to { transform: translate3d(-16%, 12%, 0) scale(0.94); }
+}
+@keyframes aurora-c {
+  from { transform: translate3d(-10%, 0, 0) scale(0.92); }
+  to { transform: translate3d(16%, -14%, 0) scale(1.12); }
+}
+
+/* ---------------------------------------------------------------------------
+   Kort og småting
+   --------------------------------------------------------------------------- */
+.site-card {
+  border-radius: 1.25rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.028) 100%);
+  border: 1px solid var(--site-line);
+}
+a.site-card,
+.site-card-link {
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+}
+a.site-card:hover,
+.site-card-link:hover {
+  border-color: var(--site-line-strong);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+/* Liten merkelapp over en overskrift, i sidens tone */
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--tone-2);
+}
+
+/* Sentrerte overskrifter: det store ordet er bare så bredt som ordet (se globals.css) */
+.text-center .headline-big {
+  margin-inline: auto;
+}
+
+/* ---------------------------------------------------------------------------
+   Telefonene fra butikkbildene, uten bakgrunn. Rammen (.phone) har telefonens
+   form. Bildet er større enn rammen: det som stikker ut av telefonen og skyggen
+   under den ligger utenfor.
+   --------------------------------------------------------------------------- */
+.phone {
+  position: relative;
+  flex-shrink: 0;
+}
+.phone-img {
+  position: absolute;
+  max-width: none;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+/* Lyset bak telefonen, i bildets farge fra fargeflyten */
+.phone-light {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 250%;
+  height: 124%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: breathe 11s ease-in-out infinite alternate;
+}
+@keyframes breathe {
+  from { opacity: 0.72; transform: translate(-50%, -50%) scale(0.93); }
+  to { opacity: 1; transform: translate(-50%, -50%) scale(1.07); }
+}
+
+/* ---------------------------------------------------------------------------
+   Innhold som kommer mykt inn når det rulles fram (Reveal.tsx). Uten JavaScript
+   skjules ingenting.
+   --------------------------------------------------------------------------- */
+.reveal-wait {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+}
+.reveal-in {
+  transition: opacity 0.7s ease, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aurora span,
+  .phone-light {
+    animation: none;
+  }
+  .reveal-wait {
+    opacity: 1;
+    transform: none;
+  }
+  .reveal-in {
+    transition: none;
+  }
+}
+
+/* ===========================================================================
+   Tegnede app-skjermer (app/site/mock). Alt er tegnet i em, der 1em er 10 piksler
+   i appen på en 390 piksler bred skjerm. Boksen rundt (.mock) bestemmer bredden,
+   og skriftstørrelsen regnes ut fra den, så skjermen skalerer som et bilde.
+   Farger og mål er appens (lib/core/ui_components.dart, player_card.dart).
+   =========================================================================== */
+.mock {
+  position: relative;
+  container-type: inline-size;
+}
+.mock-phone {
+  position: relative;
+  /* Skjermen er 39em bred, og rammen 0,936em på hver side (2,4 %, som i butikkbildene) */
+  font-size: calc(100cqw / 40.872);
+  font-family: var(--font-app), var(--font-inter), system-ui, sans-serif;
+  line-height: 1.2;
+  padding: 0.936em;
+  border-radius: 6.16em;
+  background: #07060b;
+  box-shadow: 0 0 0 0.24em var(--ring, #9b6bff), 0 1.8em 3.6em rgba(3, 1, 12, 0.55);
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+.mock-screen {
+  position: relative;
+  height: 84.4em;
+  border-radius: 5.22em;
+  overflow: hidden;
+  background: #181622;
+  isolation: isolate;
+}
+.mock-island {
+  position: absolute;
+  left: 50%;
+  top: 2.1em;
+  width: 11.7em;
+  height: 3.43em;
+  margin-left: -5.85em;
+  border-radius: 99em;
+  background: #000;
+  z-index: 30;
+}
+
+/* Toppen av scoreboardet: banneret ligger bak appens lilla lag, som i appen */
+.app-header {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 12.85em;
+  background: linear-gradient(180deg, #b85aff, #6e4bd7);
+  overflow: hidden;
+  z-index: 2;
+}
+.app-banner {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.app-banner-tint {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0) 40%),
+    linear-gradient(180deg, rgba(184, 90, 255, 0.28), rgba(110, 75, 215, 0.24));
+}
+.app-header-icon {
+  position: absolute;
+  bottom: 2.35em;
+  width: 2.9em;
+  height: 2.9em;
+  fill: #fff;
+}
+.app-title-box {
+  position: absolute;
+  left: 5.6em;
+  right: 5.6em;
+  bottom: 1.6em;
+  text-align: center;
+  white-space: nowrap;
+}
+.app-title {
+  font-family: var(--font-headline), var(--font-inter), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #fdd0ff;
+  text-shadow: 0 0.03em 0.3em rgba(0, 0, 0, 0.6), 0 0.03em 0.06em rgba(0, 0, 0, 0.4);
+}
+
+/* Raden til en spiller (PlayerCard i appen) */
+.app-row {
+  position: absolute;
+  top: 0;
+  height: 6.35em;
+  display: flex;
+  align-items: center;
+  border-radius: 1.2em;
+  background: #26243a;
+  box-shadow: inset 0 0 0 0.1em rgba(85, 84, 118, 0.5);
+  overflow: hidden;
+  transition: transform 0.75s cubic-bezier(0.3, 0.9, 0.3, 1);
+  will-change: transform;
+}
+.app-row-in {
+  left: 1.2em;
+  right: 1.2em;
+}
+/* Radene som stikker ut av telefonen, som i butikkbildene */
+.app-row-pop {
+  left: 50%;
+  width: 36.6em;
+  transform-origin: 50% 0;
+  box-shadow: 0 1.3em 2.8em rgba(6, 3, 20, 0.6), 0 0 0 0.12em rgba(255, 255, 255, 0.14);
+}
+.app-rank-box {
+  flex: 0 0 5em;
+  text-align: center;
+}
+.app-rank {
+  font-size: 3em;
+  font-weight: 700;
+  line-height: 1;
+  background-image: linear-gradient(180deg, var(--r1) 0%, var(--r2) 38%, var(--r3) 72%, var(--r4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--r2);
+}
+.app-name-box {
+  flex: 1 1 auto;
+  min-width: 0;
+  padding-inline-start: 2.2em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.app-name {
+  font-size: 1.75em;
+  font-weight: 500;
+}
+.app-elo-box {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.7em;
+  padding-inline-end: 1.6em;
+}
+.app-elo {
+  font-size: 1.75em;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  color: rgba(255, 255, 255, 0.94);
+}
+.app-photo {
+  flex: 0 0 6.5em;
+  width: 6.5em;
+  height: 6.35em;
+  object-fit: cover;
+}
+/* Merket som viser endringen etter en kamp (eloChangeIndicator i appen) */
+.app-change {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.4em;
+  padding: 0.2em 0.6em;
+  opacity: 0;
+  transform: translate3d(0.8em, 0, 0);
+  transition: opacity 0.35s ease, transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.app-change span {
+  font-size: 1.15em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.app-change[data-on='true'] {
+  opacity: 1;
+  transform: none;
+}
+.app-change[data-up='true'] {
+  background: rgba(74, 222, 128, 0.2);
+  color: #4ade80;
+}
+.app-change[data-up='false'] {
+  background: rgba(248, 113, 113, 0.2);
+  color: #f87171;
+}
+
+/* Bunnen av skjermen: menyen med VS-knappen */
+.app-nav {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 11.5em;
+  background: #6e4bd7;
+  z-index: 3;
+}
+.app-nav-icon {
+  position: absolute;
+  top: 3.1em;
+  width: 3em;
+  height: 3em;
+  margin-left: -1.5em;
+  fill: #fff;
+}
+.app-vs {
+  position: absolute;
+  left: 50%;
+  top: 0.35em;
+  width: 8.2em;
+  height: 8.2em;
+  margin-left: -4.1em;
+}
+
+/* Lappen ved siden av telefonen: banneret er en Premium-funksjon */
+.mock-note {
+  position: absolute;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 999px;
+  padding: 0.4rem 0.5rem 0.4rem 0.85rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  color: #fff;
+  background: #1d1238;
+  border: 1px solid rgba(255, 210, 63, 0.55);
+  box-shadow: 0 10px 24px rgba(3, 1, 12, 0.5);
+}
+.mock-note b {
+  border-radius: 999px;
+  padding: 0.28rem 0.5rem;
+  font-size: 0.625rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1a1206;
+  background: linear-gradient(180deg, #ffe58a, #ffc02e);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-row,
+  .app-change {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Idrettssidene har et banner bak toppen, slik et scoreboard med eget
+   bannerbilde har i appen: bildet ligger bak et lilla lag og glir ned i siden.
+   Bildet driver svært sakte, så toppen ikke står helt stille.
+   --------------------------------------------------------------------------- */
+.sport-band {
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: clamp(34rem, 62vw, 50rem);
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 100%);
+  mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 100%);
+}
+.sport-band img {
+  position: absolute;
+  inset: -4%;
+  width: 108%;
+  height: 108%;
+  max-width: none;
+  object-fit: cover;
+  animation: band-drift 46s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.sport-band::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(18, 10, 36, 0.94) 0%, rgba(18, 10, 36, 0.74) 36%, rgba(18, 10, 36, 0.2) 68%, rgba(18, 10, 36, 0.42) 100%),
+    linear-gradient(180deg, rgba(184, 90, 255, 0.3), rgba(110, 75, 215, 0.26));
+}
+@keyframes band-drift {
+  from { transform: translate3d(-1.2%, -0.6%, 0) scale(1); }
+  to { transform: translate3d(1.2%, 0.8%, 0) scale(1.05); }
+}
+@media (max-width: 767px) {
+  .sport-band {
+    height: 30rem;
+  }
+  .sport-band::after {
+    background:
+      linear-gradient(180deg, rgba(18, 10, 36, 0.5) 0%, rgba(18, 10, 36, 0.82) 100%),
+      linear-gradient(180deg, rgba(184, 90, 255, 0.3), rgba(110, 75, 215, 0.26));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sport-band img {
+    animation: none;
+  }
+}
+
+/* ===========================================================================
+   De tre stegene på idrettssidene (app/site/mock/StepMocks.tsx): appens dialoger,
+   tegnet på samme måte som telefonen. 1em er 10 piksler i appen, og kortet er
+   30em bredt.
+   =========================================================================== */
+.step-stage {
+  position: relative;
+  padding: 1.5rem 1.5rem 1.6rem;
+  background-color: rgba(8, 4, 20, 0.35);
+  background-image: radial-gradient(120% 82% at 50% 0%, color-mix(in srgb, var(--tone) 30%, transparent), transparent 72%);
+  border-bottom: 1px solid var(--site-line);
+}
+.step-stage .mock {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: 19rem;
+  margin-inline: auto;
+  aspect-ratio: 30 / 36;
+}
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.7rem;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: #140b26;
+  background: linear-gradient(135deg, var(--tone-2), var(--tone));
+}
+.mock-ui {
+  position: relative;
+  width: 100%;
+  font-size: calc(100cqw / 30);
+  font-family: var(--font-app), var(--font-inter), system-ui, sans-serif;
+  line-height: 1.2;
+  color: #fff;
+  -webkit-font-smoothing: antialiased;
+}
+.app-panel {
+  position: relative;
+  border-radius: 2.2em;
+  background: #26243a;
+  box-shadow: inset 0 0 0 0.1em rgba(124, 121, 168, 0.6), 0 1.4em 3em rgba(3, 1, 12, 0.5);
+}
+
+/* Steg 1: dialogen for nytt scoreboard */
+.app-dialog {
+  padding: 2.2em 2em 2em;
+}
+.app-dialog-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9em;
+}
+.app-dialog-head svg {
+  flex: none;
+  width: 2.7em;
+  height: 2.7em;
+  fill: #b85aff;
+}
+.app-dialog-title {
+  font-size: 2em;
+  font-weight: 600;
+}
+.app-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 5.4em;
+  margin-top: 2em;
+  padding: 0 1.4em;
+  border-radius: 1.2em;
+  box-shadow: inset 0 0 0 0.12em #555476;
+}
+.app-field[data-focus='true'] {
+  box-shadow: inset 0 0 0 0.2em #b85aff;
+}
+.app-field-label {
+  position: absolute;
+  inset-inline-start: 1em;
+  top: -0.8em;
+  padding: 0 0.5em;
+  line-height: 1.6;
+  background: #26243a;
+}
+.app-field-label span {
+  font-size: 1.2em;
+  color: #a8a4c4;
+}
+.app-field[data-focus='true'] .app-field-label span {
+  color: #cf9bff;
+}
+.app-field-value {
+  font-size: 1.7em;
+  white-space: nowrap;
+}
+.app-caret {
+  display: inline-block;
+  width: 0.09em;
+  height: 1.15em;
+  margin-inline-start: 0.12em;
+  vertical-align: -0.2em;
+  background: #cf9bff;
+  animation: app-caret 1.1s steps(1) infinite;
+}
+@keyframes app-caret {
+  50% { opacity: 0; }
+}
+.app-field-arrow {
+  position: absolute;
+  inset-inline-end: 1em;
+  top: 50%;
+  width: 2.4em;
+  height: 2.4em;
+  margin-top: -1.2em;
+  fill: #a8a4c4;
+}
+.app-toggle {
+  display: flex;
+  align-items: center;
+  margin-top: 1.7em;
+}
+.app-toggle-label {
+  flex: 1;
+  font-size: 1.6em;
+  font-weight: 500;
+}
+.app-toggle-state {
+  font-size: 1.3em;
+  color: #a8a4c4;
+  margin-inline-end: 0.8em;
+}
+.app-switch {
+  position: relative;
+  flex: none;
+  width: 5em;
+  height: 3em;
+  border-radius: 99em;
+  background: #b85aff;
+}
+.app-switch::after {
+  content: '';
+  position: absolute;
+  top: 0.4em;
+  inset-inline-end: 0.4em;
+  width: 2.2em;
+  height: 2.2em;
+  border-radius: 50%;
+  background: #fff;
+}
+.app-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8em;
+  height: 5.2em;
+  margin-top: 1.9em;
+  border-radius: 1.4em;
+  background: linear-gradient(135deg, #b85aff, #6e4bd7);
+}
+.app-button span {
+  font-size: 1.65em;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.app-button svg {
+  flex: none;
+  width: 2.2em;
+  height: 2.2em;
+  fill: #fff;
+}
+
+/* Steg 2: arket med QR-koden */
+.app-sheet {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.2em 2em 2em;
+  border-radius: 2.8em 2.8em 2.2em 2.2em;
+}
+.app-sheet-handle {
+  width: 4.2em;
+  height: 0.45em;
+  border-radius: 99em;
+  background: rgba(255, 255, 255, 0.28);
+}
+.app-sheet-title-box {
+  margin-top: 1.5em;
+  text-align: center;
+  text-wrap: balance;
+}
+.app-sheet-title {
+  display: block;
+  font-family: var(--font-headline), var(--font-inter), sans-serif;
+  font-size: 2.5em;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1.05;
+  text-transform: uppercase;
+  color: #fdd0ff;
+}
+.app-qr {
+  width: 13.6em;
+  margin-top: 1.4em;
+  padding: 1.2em;
+  border-radius: 1.6em;
+  background: #fff;
+}
+.app-qr svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.app-sheet-note {
+  margin-top: 1.2em;
+  text-align: center;
+}
+.app-sheet-note span {
+  font-size: 1.25em;
+  color: #a8a4c4;
+}
+.app-sheet .app-button {
+  align-self: stretch;
+  margin-top: 1.5em;
+}
+
+/* Steg 3: registrer kamp */
+.app-match {
+  padding-bottom: 1.8em;
+  background: #181622;
+  overflow: hidden;
+}
+.app-match-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 5.6em;
+  background: linear-gradient(180deg, #b85aff, #6e4bd7);
+}
+.app-match-title {
+  font-family: var(--font-headline), var(--font-inter), sans-serif;
+  font-size: 2.7em;
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #fdd0ff;
+}
+.app-seg {
+  display: flex;
+  gap: 0.4em;
+  margin: 1.6em 1.6em 0;
+  padding: 0.4em;
+  border-radius: 1.2em;
+  background: #26243a;
+}
+.app-seg > span {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 3.4em;
+  border-radius: 0.9em;
+}
+.app-seg > span[data-on='true'] {
+  background: #b85aff;
+}
+.app-seg b {
+  font-size: 1.4em;
+  font-weight: 600;
+}
+.app-seg > span[data-on='false'] b {
+  color: #a8a4c4;
+}
+.app-match-q {
+  margin-top: 1.4em;
+  text-align: center;
+}
+.app-match-q span {
+  font-size: 1.5em;
+  font-weight: 500;
+  color: #d9d4ee;
+}
+.app-duel {
+  position: relative;
+  display: flex;
+  gap: 1.2em;
+  margin: 1.2em 1.6em 0;
+}
+.app-side {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1.3em 0.8em 1.2em;
+  border-radius: 1.6em;
+  background: #26243a;
+  box-shadow: inset 0 0 0 0.1em rgba(124, 121, 168, 0.6);
+}
+.app-side-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.24em #4ade80;
+  pointer-events: none;
+}
+.app-side-check {
+  position: absolute;
+  top: -0.8em;
+  inset-inline-end: -0.8em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.8em;
+  height: 2.8em;
+  border-radius: 50%;
+  background: #4ade80;
+  z-index: 3;
+}
+.app-side-check svg {
+  width: 1.9em;
+  height: 1.9em;
+  fill: #0c2a16;
+}
+.app-faces {
+  display: flex;
+  justify-content: center;
+}
+.app-faces img {
+  width: 7.6em;
+  height: 7.6em;
+  border-radius: 1.4em;
+  object-fit: cover;
+}
+.app-faces[data-two='true'] img {
+  width: 5.4em;
+  height: 5.4em;
+  border-radius: 1.1em;
+  box-shadow: 0 0 0 0.25em #26243a;
+}
+.app-faces[data-two='true'] img + img {
+  margin-inline-start: -0.9em;
+}
+.app-side-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6em;
+  max-width: 100%;
+  margin-top: 0.9em;
+}
+.app-side-line + .app-side-line {
+  margin-top: 0.5em;
+}
+.app-side-name {
+  min-width: 0;
+  font-size: 1.5em;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.app-side-elo {
+  font-size: 1.3em;
+  color: #a8a4c4;
+  font-variant-numeric: tabular-nums;
+}
+.app-delta {
+  flex: none;
+  border-radius: 0.4em;
+  padding: 0.2em 0.55em;
+}
+.app-delta b {
+  font-size: 1.15em;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.app-delta[data-up='true'] {
+  background: rgba(74, 222, 128, 0.2);
+  color: #4ade80;
+}
+.app-delta[data-up='false'] {
+  background: rgba(248, 113, 113, 0.2);
+  color: #f87171;
+}
+.app-duel-vs {
+  position: absolute;
+  left: 50%;
+  top: 2.8em;
+  width: 4.6em;
+  height: 4.6em;
+  margin-left: -2.3em;
+  z-index: 2;
+}
+/* Trykket på vinneren */
+.app-tap {
+  position: absolute;
+  left: 50%;
+  top: 5.1em;
+  width: 5em;
+  height: 5em;
+  margin: -2.5em 0 0 -2.5em;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.55);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Kampen registreres om og om igjen: et trykk, vinneren merkes, endringen kommer */
+.app-side-win {
+  animation: app-press 6.4s ease-in-out infinite;
+}
+.app-side-ring,
+.app-side-check {
+  animation: app-won 6.4s ease infinite;
+}
+.app-duel .app-delta {
+  animation: app-delta 6.4s ease infinite;
+}
+.app-tap {
+  animation: app-tap 6.4s ease-out infinite;
+}
+@keyframes app-press {
+  0%, 19%, 29%, 100% { transform: none; }
+  24% { transform: scale(0.965); }
+}
+@keyframes app-won {
+  0%, 24% { opacity: 0; }
+  30%, 90% { opacity: 1; }
+  97%, 100% { opacity: 0; }
+}
+@keyframes app-delta {
+  0%, 31% { opacity: 0; transform: translate3d(0, 0.5em, 0); }
+  39%, 90% { opacity: 1; transform: none; }
+  97%, 100% { opacity: 0; transform: none; }
+}
+@keyframes app-tap {
+  0%, 16% { opacity: 0; transform: scale(0.5); }
+  21% { opacity: 0.5; transform: scale(0.85); }
+  31%, 100% { opacity: 0; transform: scale(1.5); }
+}
+
+/* ---------------------------------------------------------------------------
+   Flis med idrettens banner og navnet oppå, som toppen av et scoreboard i appen.
+   Brukes i lenkene til idrettssidene.
+   --------------------------------------------------------------------------- */
+.sport-tile {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  height: 7.25rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  isolation: isolate;
+  border: 1px solid var(--site-line);
+  transition: border-color 0.2s ease;
+}
+.sport-tile img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -2;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.sport-tile::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(180deg, rgba(18, 10, 36, 0.05) 0%, rgba(18, 10, 36, 0.8) 100%),
+    linear-gradient(180deg, rgba(184, 90, 255, 0.28), rgba(110, 75, 215, 0.24));
+}
+.sport-tile:hover {
+  border-color: var(--site-line-strong);
+}
+.sport-tile:hover img {
+  transform: scale(1.07);
+}
+.sport-tile-name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.7rem 0.95rem;
+  font-family: var(--font-headline), var(--font-inter), sans-serif;
+  font-size: 1.55rem;
+  letter-spacing: 0.03em;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #fdd0ff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* Knappene til butikkene: hvite, så de er det tydeligste på siden */
+.store-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 0.875rem;
+  padding: 0.875rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #1a1030;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(3, 1, 12, 0.35);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+.store-button:hover {
+  transform: translate3d(0, -2px, 0);
+  background: #f1e8ff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-caret,
+  .app-side-win,
+  .app-side-ring,
+  .app-side-check,
+  .app-duel .app-delta,
+  .app-tap {
+    animation: none;
+  }
+  .sport-tile img,
+  .store-button {
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Feltet med nedlasting nederst på sidene, og kort som lenker videre
+   --------------------------------------------------------------------------- */
+.download-band {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.75rem;
+  border: 1px solid var(--site-line-strong);
+  background-color: rgba(255, 255, 255, 0.04);
+  background-image:
+    radial-gradient(70% 75% at 50% 0%, color-mix(in srgb, var(--tone) 30%, transparent), transparent 72%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
+}
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  color: var(--tone-2);
+  border: 1px solid var(--site-line-strong);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+a:hover > .link-arrow,
+a:hover .link-arrow {
+  color: #140b26;
+  background: var(--tone-2);
+  transform: translate3d(3px, 0, 0);
+}
+[dir='rtl'] a:hover .link-arrow {
+  transform: translate3d(-3px, 0, 0);
+}
+/* Kort streker i sidens tone over en tittel */
+.tone-mark {
+  display: block;
+  width: 2.25rem;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--tone), var(--tone-2));
+}
+@media (prefers-reduced-motion: reduce) {
+  .link-arrow {
+    transition: none;
+  }
+}
+
+/* ===========================================================================
+   Figurene på ELO-siden (app/site/components/elo). Farger: én serie er lilla,
+   to spillere er lilla og oransje, K-faktorene er tre trinn av samme lilla, og
+   endringer er grønne og røde som i appen. Fargene er kontrollert mot
+   bakgrunnen med fargekontrollen (lyshet, kontrast og fargeblindhet).
+   =========================================================================== */
+.fig {
+  --series-a: #9b6bff;
+  --series-b: #eb7a40;
+  --k-16: #7448e0;
+  --k-32: #a47bff;
+  --k-64: #d9c6ff;
+  --ink: #f4f1fb;
+  --ink-2: #aaa4be;
+  --grid: rgba(255, 255, 255, 0.08);
+  --axis: rgba(255, 255, 255, 0.26);
+  --fig-surface: #1c1430;
+  padding: 1.25rem;
+}
+@media (min-width: 640px) {
+  .fig {
+    padding: 1.75rem;
+  }
+}
+.fig-title {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #fff;
+}
+.fig-caption {
+  margin-top: 0.35rem;
+  max-width: 44rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.fig-body {
+  margin-top: 1.25rem;
+}
+.fig-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.1rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+.fig-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.fig-key i {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+}
+.fig-key i[data-line='true'] {
+  width: 1rem;
+  height: 2px;
+}
+
+/* Liten rute med tallene, som kommer fram når en søyle eller en kamp pekes på */
+.tip {
+  position: absolute;
+  z-index: 6;
+  min-width: max-content;
+  border-radius: 0.6rem;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  color: var(--ink-2);
+  background: #2a2145;
+  border: 1px solid var(--site-line-strong);
+  box-shadow: 0 10px 24px rgba(3, 1, 12, 0.5);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+.tip b {
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.tip-row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.tip-row i {
+  display: inline-block;
+  width: 0.8rem;
+  height: 2px;
+  border-radius: 2px;
+}
+
+/* Søylene: seier oppover, tap nedover */
+.beats {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.beats-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  outline: none;
+}
+.beats-up,
+.beats-down {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 6.4rem;
+}
+.beats-up {
+  justify-content: flex-end;
+  border-bottom: 1px solid var(--axis);
+}
+.beats-up i,
+.beats-down i {
+  display: block;
+  width: 22px;
+  transition: filter 0.15s ease;
+}
+.beats-up i {
+  border-radius: 4px 4px 0 0;
+  background: var(--ok);
+}
+.beats-down i {
+  border-radius: 0 0 4px 4px;
+  background: var(--bad);
+}
+.beats-val {
+  padding: 0.2rem 0;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.beats-x {
+  margin-top: 0.35rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+.beats-col[data-own='true'] .beats-x {
+  font-weight: 700;
+  color: var(--ink);
+}
+.beats-col .tip {
+  left: 50%;
+  top: 0.25rem;
+  transform: translate(-50%, 0);
+}
+.beats-col:hover i,
+.beats-col:focus-visible i {
+  filter: brightness(1.18);
+}
+.beats-col:hover .tip,
+.beats-col:focus-visible .tip {
+  opacity: 1;
+  visibility: visible;
+}
+.beats-axis {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+/* Linjediagram: linjene tegnes i en SVG som strekkes, og all tekst er vanlig
+   HTML oppå, så teksten har samme størrelse på alle skjermer */
+.plot-wrap {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  column-gap: 0.6rem;
+}
+.plot-yaxis {
+  position: relative;
+  width: 2.5rem;
+}
+.plot-yaxis span {
+  position: absolute;
+  inset-inline-end: 0;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.plot {
+  position: relative;
+  height: 13.5rem;
+  touch-action: pan-y;
+}
+.plot svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.plot-grid {
+  stroke: var(--grid);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.plot-base {
+  stroke: var(--axis);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+.plot-line {
+  fill: none;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+}
+.plot-dot {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin: -5px 0 0 -5px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px var(--fig-surface);
+  pointer-events: none;
+}
+.plot-xaxis {
+  position: relative;
+  grid-column: 2;
+  height: 1.4rem;
+  margin-top: 0.45rem;
+}
+.plot-xaxis span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-size: 0.75rem;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+/* På smale skjermer står "Start" til venstre for origo, så den ikke støter mot kamp 1 */
+@media (max-width: 639px) {
+  .plot-xaxis span[data-start] {
+    transform: translateX(-100%);
+    padding-inline-end: 0.15rem;
+  }
+}
+.plot-xtitle {
+  grid-column: 2;
+  text-align: center;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+.plot-ends {
+  position: relative;
+  width: 5.6rem;
+}
+.plot-ends span {
+  position: absolute;
+  inset-inline-start: 0;
+  transform: translateY(-50%);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink);
+  white-space: nowrap;
+}
+/* Én stripe per kamp: peker du på den, kommer streken og tallene fram */
+.plot-hit {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 10%;
+  margin-inline-start: -5%;
+  outline: none;
+}
+.plot-hit::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.4);
+  opacity: 0;
+}
+.plot-hit .tip {
+  top: 0.25rem;
+}
+.plot-hit .tip[data-side='right'] {
+  left: calc(50% + 0.6rem);
+}
+.plot-hit .tip[data-side='left'] {
+  right: calc(50% + 0.6rem);
+}
+.plot-hit:hover::before,
+.plot-hit:focus-visible::before,
+.plot-hit:hover .tip,
+.plot-hit:focus-visible .tip {
+  opacity: 1;
+  visibility: visible;
+}
+.plot-cross {
+  stroke: rgba(255, 255, 255, 0.4);
+  stroke-width: 1;
+  vector-effect: non-scaling-stroke;
+}
+/* Seier og tap under hver kamp */
+.plot-results {
+  position: relative;
+  grid-column: 2;
+  height: 0.9rem;
+  margin-top: 0.5rem;
+}
+.plot-results svg {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  margin-inline-start: -5px;
+}
+
+/* Glidebryteren og tallene under kurven */
+.fig-range {
+  width: 100%;
+  accent-color: var(--series-a);
+}
+.fig-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+.fig-stat {
+  border-radius: 0.9rem;
+  padding: 0.75rem 0.9rem;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.fig-stat dt {
+  font-size: 0.75rem;
+  color: var(--ink-2);
+}
+.fig-stat dd {
+  margin-top: 0.15rem;
+  font-size: 1.6rem;
+  font-weight: 800;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.fig-stat dd[data-sign='up'] {
+  color: var(--ok);
+}
+.fig-stat dd[data-sign='down'] {
+  color: var(--bad);
+}
+
+/* Vinnersjansen: to tall og en tynn todelt strek mellom dem */
+.chance-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+.chance-head b {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.chance-bar {
+  display: flex;
+  gap: 2px;
+  height: 8px;
+  margin-top: 0.4rem;
+}
+.chance-bar i {
+  flex: 1 1 0;
+  min-width: 4px;
+  border-radius: 99px;
+  transition: flex-grow 0.6s cubic-bezier(0.3, 0.9, 0.3, 1);
+}
+
+/* Endringen etter en kamp, som merket i appen */
+.delta {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 0.4rem;
+  padding: 0.1rem 0.45rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.delta[data-sign='up'] {
+  color: var(--ok);
+  background: rgba(74, 222, 128, 0.16);
+}
+.delta[data-sign='down'] {
+  color: var(--bad);
+  background: rgba(248, 113, 113, 0.16);
+}
+.delta[data-sign='none'] {
+  color: var(--ink-2);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* Duellen øverst på ELO-siden */
+.duel-sides {
+  font-family: var(--font-app), var(--font-inter), system-ui, sans-serif;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.6rem;
+}
+.duel-side {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 1.1rem 0.5rem 0.9rem;
+  border-radius: 1.1rem;
+  color: #fff;
+  background: #26243a;
+  border: 1px solid rgba(124, 121, 168, 0.6);
+  cursor: pointer;
+  transition: transform 0.15s ease, border-color 0.2s ease;
+}
+.duel-side:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  transform: translate3d(0, -2px, 0);
+}
+.duel-side:active {
+  transform: scale(0.97);
+}
+.duel-side:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+.duel-side[data-won='true'] {
+  border-color: var(--ok);
+  box-shadow: inset 0 0 0 1px var(--ok);
+}
+.duel-face {
+  width: 4.6rem;
+  height: 4.6rem;
+  border-radius: 0.95rem;
+  object-fit: cover;
+  box-shadow: 0 0 0 3px #26243a, 0 0 0 5px var(--c);
+}
+.duel-name {
+  margin-top: 0.8rem;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+.duel-elo {
+  font-size: 1.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.duel-delta {
+  display: flex;
+  align-items: center;
+  height: 1.5rem;
+  margin-top: 0.15rem;
+}
+.duel-vs {
+  width: 2.9rem;
+  height: 2.9rem;
+}
+.duel-check {
+  position: absolute;
+  top: -0.55rem;
+  inset-inline-end: -0.55rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: var(--ok);
+}
+.duel-check svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: #0c2a16;
+}
+.pop-in {
+  animation: pop-in 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+@keyframes pop-in {
+  from { opacity: 0; transform: translate3d(0, 0.35rem, 0) scale(0.85); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Lagene i figuren for doubles */
+.dbl-teams {
+  font-family: var(--font-app), var(--font-inter), system-ui, sans-serif;
+  display: grid;
+  gap: 0.6rem;
+  align-items: center;
+}
+@media (min-width: 640px) {
+  .dbl-teams {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+}
+.dbl-team {
+  position: relative;
+  border-radius: 1.1rem;
+  padding: 0.9rem 1rem;
+  background: #26243a;
+  border: 1px solid rgba(124, 121, 168, 0.6);
+  transition: border-color 0.2s ease;
+}
+.dbl-team[data-won='true'] {
+  border-color: var(--ok);
+  box-shadow: inset 0 0 0 1px var(--ok);
+}
+.dbl-team-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.dbl-team-name i {
+  display: inline-block;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+}
+.dbl-player {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+  color: #fff;
+}
+.dbl-player img {
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 0.55rem;
+  object-fit: cover;
+}
+.dbl-player-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.dbl-player-elo {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+.dbl-player-elo b {
+  font-weight: 700;
+  color: #fff;
+}
+.dbl-avg {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-top: 0.75rem;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+.dbl-avg b {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+.dbl-vs {
+  width: 2.6rem;
+  height: 2.6rem;
+  justify-self: center;
+}
+
+/* Valg mellom to eller tre ting (hvem som vinner, K-faktor) */
+.seg {
+  display: flex;
+  gap: 0.375rem;
+  border-radius: 0.8rem;
+  padding: 0.375rem;
+  background: rgba(0, 0, 0, 0.3);
+}
+.seg button {
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border-radius: 0.55rem;
+  padding: 0.6rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgba(232, 228, 240, 0.82);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.seg button:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.seg button[aria-pressed='true'] {
+  color: #140b26;
+  background: var(--tone-2);
+}
+.seg button:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+/* Valgene får bredde etter teksten, når de er ulike lange */
+.seg-fit button {
+  flex: 1 1 auto;
+}
+@media (max-width: 420px) {
+  .seg button {
+    padding-inline: 0.35rem;
+    font-size: 0.8125rem;
+  }
+}
+
+/* Tidslinja: hvor ELO kommer fra */
+.origin {
+  display: grid;
+  gap: 1.5rem;
+}
+.origin li {
+  position: relative;
+  padding-inline-start: 3.75rem;
+}
+.origin li::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: calc(1.375rem - 0.5px);
+  top: 2.75rem;
+  bottom: -1.5rem;
+  width: 1px;
+  background: var(--site-line-strong);
+}
+.origin li:last-child::before {
+  display: none;
+}
+.origin-icon {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: #140b26;
+  background: linear-gradient(135deg, var(--from), var(--to));
+}
+.origin-icon svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+.origin-year {
+  display: block;
+  font-size: 2rem;
+  line-height: 1;
+  padding-top: 0.35rem;
+}
+.origin p {
+  margin-top: 0.45rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: rgba(232, 228, 240, 0.85);
+}
+@media (min-width: 640px) {
+  .origin {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+  .origin li {
+    padding-inline-start: 0;
+    padding-top: 3.6rem;
+  }
+  .origin li::before {
+    inset-inline-start: 2.75rem;
+    inset-inline-end: -1.5rem;
+    top: calc(1.375rem - 0.5px);
+    bottom: auto;
+    width: auto;
+    height: 1px;
+  }
+  .origin-year {
+    padding-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chance-bar i,
+  .duel-side,
+  .beats-up i,
+  .beats-down i {
+    transition: none;
+  }
+  .pop-in {
+    animation: none;
+  }
+}
+
+/* ===========================================================================
+   Rankinglista (/leaderboard, RankingListTool). To ting som skal være lette å
+   skille: feltet der lista endres, som er et vanlig skjema, og selve lista, som
+   er tegnet som scoreboardet i appen.
+   =========================================================================== */
+.rl {
+  --ink: #f4f1fb;
+  --ink-2: #aaa4be;
+  display: grid;
+  gap: 1.5rem;
+  color-scheme: dark;
+}
+.rl-grid,
+.rl-view {
+  display: grid;
+  gap: 1.5rem;
+  min-width: 0;
+}
+@media (min-width: 1024px) {
+  .rl-grid {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 2rem;
+    align-items: start;
+  }
+  .rl-edit {
+    position: sticky;
+    top: 1.5rem;
+  }
+}
+.rl button:focus-visible,
+.rl select:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+/* Feltet der lista endres */
+.rl-edit {
+  padding: 1.25rem;
+}
+@media (min-width: 640px) {
+  .rl-edit {
+    padding: 1.5rem;
+  }
+}
+.rl-edit-title {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--tone-2);
+}
+.rl-edit-title svg {
+  width: 1.05rem;
+  height: 1.05rem;
+  fill: currentColor;
+}
+.rl-tabs {
+  display: flex;
+  gap: 0.25rem;
+  margin-top: 1rem;
+  padding: 0.3rem;
+  border-radius: 0.9rem;
+  background: rgba(0, 0, 0, 0.3);
+}
+.rl-tabs button {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.65rem;
+  padding: 0.6rem 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: rgba(232, 228, 240, 0.78);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.rl-tabs button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.06);
+}
+.rl-tabs button[aria-selected='true'] {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+.rl-tab-count {
+  min-width: 1.35rem;
+  border-radius: 99px;
+  padding: 0.05rem 0.35rem;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #140b26;
+  background: var(--tone-2);
+}
+.rl-panel {
+  margin-top: 1.25rem;
+}
+
+/* Skjemadelene */
+.site-label {
+  display: block;
+  margin-bottom: 0.45rem;
+  padding: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: rgba(232, 228, 240, 0.9);
+}
+.site-input {
+  width: 100%;
+  min-width: 0;
+  border-radius: 0.75rem;
+  padding: 0.7rem 0.9rem;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: #fff;
+  background-color: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--site-line-strong);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.site-input::placeholder {
+  color: rgba(170, 164, 190, 0.75);
+}
+.site-input:focus {
+  border-color: var(--tone-2);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--tone-2) 28%, transparent);
+}
+.site-input[aria-invalid='true'] {
+  border-color: var(--bad);
+}
+select.site-input {
+  appearance: none;
+  padding-inline-end: 2.3rem;
+  text-overflow: ellipsis;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='%23aaa4be'%3E%3Cpath d='M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  background-size: 1rem;
+}
+.site-input option {
+  color: #fff;
+  background: #1d1238;
+}
+.rl-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.8rem;
+  padding: 0.75rem 1.15rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #140b26;
+  background: var(--tone-2);
+  transition: filter 0.15s ease, transform 0.15s ease;
+}
+.rl-primary:hover:not(:disabled) {
+  filter: brightness(1.08);
+}
+.rl-primary:active:not(:disabled) {
+  transform: scale(0.98);
+}
+.rl-primary:disabled {
+  color: rgba(255, 255, 255, 0.4);
+  background: rgba(255, 255, 255, 0.09);
+  cursor: not-allowed;
+}
+.rl-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  border-radius: 0.75rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--site-line);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.rl-quiet:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: var(--site-line-strong);
+}
+.rl-quiet:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+.rl-quiet-small {
+  padding: 0.45rem 0.75rem;
+  font-size: 0.8125rem;
+}
+.rl-quiet svg {
+  width: 1rem;
+  height: 1rem;
+  fill: currentColor;
+}
+.rl-danger {
+  border-radius: 0.75rem;
+  padding: 0.65rem 1rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #2a0a0a;
+  background: var(--bad);
+}
+.rl-danger:hover {
+  filter: brightness(1.08);
+}
+.rl-icon-button {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 0.6rem;
+  color: var(--ink-2);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.rl-icon-button:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+.rl-icon-button svg {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
+}
+.rl-hint {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--ink-2);
+}
+.rl-note {
+  margin-top: 0.6rem;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+.rl-error {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--bad);
+}
+.rl-check {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-top: 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: rgba(232, 228, 240, 0.92);
+  cursor: pointer;
+}
+.rl-check input {
+  width: 1.25rem;
+  height: 1.25rem;
+  accent-color: var(--tone-2);
+}
+
+/* Ny kamp: to spillere med VS mellom, så hvem som vant */
+.rl-versus {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: end;
+  gap: 0.5rem;
+}
+.rl-vs {
+  width: 2.4rem;
+  height: 2.4rem;
+  margin-bottom: 0.3rem;
+}
+.rl-preview {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  background: rgba(0, 0, 0, 0.25);
+}
+.rl-preview-before {
+  color: var(--ink-2);
+}
+
+/* Spillerne i redigeringsfeltet */
+.rl-players {
+  max-height: 19rem;
+  margin-top: 1rem;
+  overflow-y: auto;
+}
+.rl-players li {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding: 0.15rem 0;
+}
+.rl-players li:first-child {
+  border-top: 0;
+}
+.rl-player-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #fff;
+}
+
+/* Lista: rammen, toppen og radene er appens (ui_components.dart, player_card.dart) */
+.rl-board {
+  font-family: var(--font-app), var(--font-inter), system-ui, sans-serif;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background: #181622;
+  box-shadow: 0 0 0 1px rgba(196, 160, 255, 0.3), 0 24px 60px rgba(3, 1, 12, 0.5);
+}
+.rl-board-head {
+  padding: 1.35rem 1.25rem 1.15rem;
+  text-align: center;
+  background: linear-gradient(180deg, #b85aff, #6e4bd7);
+}
+.rl-board-title {
+  font-family: var(--font-headline), var(--font-inter), sans-serif;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 1.35rem + 2.2vw, 2.6rem);
+  line-height: 1.02;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  color: #fdd0ff;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+}
+.rl-board-body {
+  padding: 0.6rem 0.6rem 0.75rem;
+}
+@media (min-width: 640px) {
+  .rl-board-body {
+    padding: 0.75rem 0.85rem 1rem;
+  }
+}
+.rl-table {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto auto auto;
+  row-gap: 0.4rem;
+  width: 100%;
+}
+.rl-table thead,
+.rl-table tbody {
+  display: contents;
+}
+.rl-table tr {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  align-items: center;
+}
+.rl-cols th {
+  padding: 0.3rem 0.5rem 0;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-align: end;
+  white-space: nowrap;
+  color: #8f8aa6;
+}
+.rl-cols th:nth-child(1) {
+  text-align: center;
+}
+.rl-cols th:nth-child(2) {
+  text-align: start;
+}
+.rl-row {
+  min-height: 3.25rem;
+  border-radius: 0.9rem;
+  overflow: hidden;
+  color: #fff;
+  background: #26243a;
+  box-shadow: inset 0 0 0 1px rgba(85, 84, 118, 0.5);
+}
+.rl-row > * {
+  padding: 0 0.5rem;
+}
+.rl-row .rl-rank {
+  min-width: 3rem;
+  padding-inline: 0.6rem 0.2rem;
+  text-align: center;
+}
+.rl-rank span {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  background-image: linear-gradient(180deg, var(--r1) 0%, var(--r2) 38%, var(--r3) 72%, var(--r4) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--r2);
+}
+.rl-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  text-align: start;
+}
+.rl-record {
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.7);
+}
+.rl-last {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 3.4rem;
+}
+.rl-rating {
+  font-size: 1.0625rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+/* Forbokstavene på farget rute helt til høyre, der appen har bildet */
+.rl-table .rl-avatar {
+  display: none;
+}
+@media (min-width: 480px) {
+  .rl-table .rl-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    align-self: stretch;
+    width: 3.25rem;
+    margin-inline-start: 0.4rem;
+    padding: 0;
+    font-size: 1rem;
+    font-weight: 600;
+    background: color-mix(in srgb, var(--c, transparent) 30%, transparent);
+  }
+  .rl-row > .rl-rating {
+    padding-inline-end: 0.3rem;
+  }
+}
+@media (max-width: 479px) {
+  .rl-row > .rl-rating,
+  .rl-cols th:nth-child(5) {
+    padding-inline-end: 0.85rem;
+  }
+}
+
+/* Tom liste: tre rader som venter, og hva som skal til */
+.rl-ghost {
+  display: grid;
+  gap: 0.4rem;
+}
+.rl-ghost .rl-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-inline-end: 1rem;
+}
+.rl-ghost .rl-row:nth-child(2) {
+  opacity: 0.6;
+}
+.rl-ghost .rl-row:nth-child(3) {
+  opacity: 0.3;
+}
+.rl-ghost i {
+  height: 0.6rem;
+  border-radius: 99px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.1);
+}
+.rl-ghost i:nth-of-type(1) {
+  flex: 0 1 38%;
+}
+.rl-ghost i:nth-of-type(2) {
+  flex: 0 0 2.6rem;
+  margin-inline-start: auto;
+}
+.rl-empty {
+  padding: 1.1rem 0.75rem 0.6rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  text-align: center;
+  color: #aaa4be;
+}
+.rl-empty-title {
+  margin-bottom: 0.25rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+/* Kampene under lista */
+.rl-history {
+  padding: 1.25rem;
+}
+@media (min-width: 640px) {
+  .rl-history {
+    padding: 1.5rem;
+  }
+}
+.rl-h {
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #fff;
+}
+.rl-matches {
+  margin-top: 0.6rem;
+}
+.rl-matches li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.65rem 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  color: rgba(232, 228, 240, 0.95);
+}
+.rl-matches li:first-child {
+  border-top: 0;
+}
+
+/* Nederst: hvor lista ligger, og flytt eller tøm */
+.rl-storage {
+  display: grid;
+  gap: 1.5rem;
+  padding: 1.25rem;
+}
+@media (min-width: 768px) {
+  .rl-storage {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 2.5rem;
+    padding: 1.75rem;
+  }
+}
+.rl-storage-title {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.25rem;
+}
+.rl-storage-icon {
+  display: flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 50%;
+  color: var(--tone-2);
+  border: 1px solid var(--site-line-strong);
+}
+.rl-storage-icon svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  fill: currentColor;
+}
+.rl-storage-body {
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgba(232, 228, 240, 0.82);
+}
+.rl-confirm {
+  margin-top: 1rem;
+  border-radius: 0.9rem;
+  padding: 1rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: #fff;
+  background: rgba(248, 113, 113, 0.08);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rl-primary,
+  .rl-quiet,
+  .rl-tabs button,
+  .rl-icon-button,
+  .site-input {
+    transition: none;
+  }
+}

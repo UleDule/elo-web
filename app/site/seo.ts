@@ -139,7 +139,7 @@ function softwareApplication(locale: Locale) {
     operatingSystem: 'iOS, Android',
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     installUrl: [APP_STORE_URL, PLAY_STORE_URL],
-    screenshot: absolute(`/shots/${locale.lang}/1.webp`),
+    screenshot: absolute(`/phones/${locale.lang}/skjermbilde.jpg`),
     image: absolute('/logo/trofe-512.png'),
     publisher: { '@id': ORGANIZATION_ID },
     inLanguage: LOCALES.map((l) => l.htmlLang),

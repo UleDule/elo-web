@@ -1,20 +1,12 @@
 import type { CSSProperties, ElementType } from 'react'
+import { FLOW_TEXT, TONE_INDEX, type Tone } from '@/app/site/colors'
 import type { Headline as HeadlineText } from '@/app/site/content/types'
 
-// Fargene til det store ordet, i samme rekkefølge som butikkbildene.
-export const TONES = {
-  purple: ['#E3BBFF', '#A855F7'],
-  lilac: ['#F5C2FF', '#C36BFF'],
-  pink: ['#FFA3D1', '#F0509B'],
-  coral: ['#FFB199', '#FF6B6B'],
-  orange: ['#FFD08A', '#FF9F2E'],
-  gold: ['#FFE98A', '#F5B800'],
-} as const
-
-export type Tone = keyof typeof TONES
+export type { Tone }
 
 /**
  * Overskrift som i butikkbildene: en liten hvit linje og ett stort farget ord.
+ * Det store ordet går fra én farge i fargeflyten til den neste, som i butikkbildene.
  * Teksten er vanlig HTML-tekst, så den kan leses av søkemotorer og skjermlesere.
  */
 export function Headline({
@@ -33,12 +25,12 @@ export function Headline({
   /** Tekst bare for søkemotorer og skjermlesere, foran overskriften */
   srPrefix?: string
 }) {
-  const [from, to] = TONES[tone]
+  const i = TONE_INDEX[tone]
   return (
     <Tag className={`headline headline-${size} ${className}`}>
       {srPrefix && <span className="sr-only">{srPrefix} </span>}
       {text.pre && <span className="headline-small">{text.pre} </span>}
-      <span className="headline-big" style={{ '--from': from, '--to': to } as CSSProperties}>
+      <span className="headline-big" style={{ '--from': FLOW_TEXT[i], '--to': FLOW_TEXT[i + 1] } as CSSProperties}>
         {text.big}
       </span>
       {text.post && <span className="headline-small"> {text.post}</span>}

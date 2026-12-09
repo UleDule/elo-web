@@ -10,6 +10,8 @@ import {
   href,
   type Locale,
 } from '@/app/site/config'
+import '@/app/site/site.css'
+import { FLOW, FLOW_TEXT, TONE_INDEX, type Tone } from '@/app/site/colors'
 import { contentFor } from '@/app/site/content'
 import { HOME } from '@/app/site/content/home.generated'
 import { localesFor, type PageKey } from '@/app/site/seo'
@@ -17,24 +19,31 @@ import { localesFor, type PageKey } from '@/app/site/seo'
 /**
  * Rammen rundt innholdssidene: bakgrunn, topp med meny og språkvelger, og bunn med
  * lenker. Støtte og personvern finnes bare på engelsk, så de lenkene går dit.
+ * tone er sidens farge i fargeflyten: den styrer lyset i bakgrunnen og småtekster.
  */
 export function SiteShell({
   locale,
   page,
+  tone = 'purple',
   children,
 }: {
   locale: Locale
   page: PageKey
+  tone?: Tone
   children: React.ReactNode
 }) {
+  const i = TONE_INDEX[tone]
   return (
     <div
-      className="min-h-screen flex flex-col relative overflow-x-clip"
-      style={{
-        background:
-          'radial-gradient(ellipse 90% 55% at 50% 0%, #2D1B69 0%, rgba(45,27,105,0) 70%), linear-gradient(180deg, #181622 0%, #1A1428 100%)',
-      }}
+      className="site min-h-screen flex flex-col overflow-x-clip"
+      style={{ '--tone': FLOW[i], '--tone-2': FLOW_TEXT[i + 1] } as React.CSSProperties}
     >
+      {/* Rolig bevegelse bak toppen av siden */}
+      <div className="aurora" aria-hidden="true">
+        <span className="aurora-a" />
+        <span className="aurora-b" />
+        <span className="aurora-c" />
+      </div>
       <SiteHeader locale={locale} page={page} />
       <main className="flex-1 w-full">{children}</main>
       <SiteFooter locale={locale} />
@@ -51,7 +60,7 @@ function Logo({ locale }: { locale: Locale }) {
         width={40}
         height={40}
         unoptimized
-        className="drop-shadow-[0_0_14px_rgba(184,90,255,0.75)]"
+        className="drop-shadow-[0_0_12px_rgba(184,90,255,0.6)]"
       />
       <span className="text-lg font-extrabold tracking-tight text-white">{SITE_NAME}</span>
     </Link>
@@ -163,7 +172,7 @@ function Menu({
       </summary>
       <div
         className="absolute end-0 top-full mt-2 min-w-48 max-h-[70vh] overflow-y-auto rounded-xl p-1.5 shadow-2xl"
-        style={{ background: '#211D33', border: '1px solid rgba(184,90,255,0.22)' }}
+        style={{ background: '#1D1238', border: '1px solid rgba(196,160,255,0.26)' }}
       >
         {children}
       </div>
@@ -210,7 +219,7 @@ export function SiteFooter({ locale }: { locale: Locale }) {
   const heading = 'text-xs font-semibold uppercase tracking-wider text-text/60 mb-3'
 
   return (
-    <footer className="relative w-full mt-24 px-4 sm:px-6" style={{ borderTop: '1px solid rgba(184,90,255,0.14)' }}>
+    <footer className="relative w-full mt-24 px-4 sm:px-6" style={{ borderTop: '1px solid var(--site-line)' }}>
       <div className="max-w-6xl mx-auto py-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div>
           <Logo locale={locale} />

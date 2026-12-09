@@ -54,9 +54,9 @@ export const en: SiteContent = {
     how: {
       h2: 'How ELO works',
       body: [
-        'Every player has a number, the rating. In ELO Rankings everyone starts at 1000. After each match, points move from the loser to the winner, so the total in the group stays the same.',
+        'Every player has a number, their rating. In ELO Rankings everyone starts at 1000. After each match, points move from the loser to the winner, so the total in the group stays the same.',
         'How many points move depends on how surprising the result was. When the favorite beats a lower-rated player, few points move. When the lower-rated player wins, many do.',
-        'That is why it matters who you beat, not just how often you win. Someone who plays ten matches against beginners will not pass the player who beats the best.',
+        'That is why it matters who you beat, not just how often you win. Someone who wins ten matches against beginners will not pass the player who beats the best.',
       ],
     },
     example: {
@@ -76,14 +76,14 @@ export const en: SiteContent = {
     },
     formula: {
       h2: 'The formula',
-      intro: 'First the expected result is worked out from the rating difference. Then the rating is adjusted by what actually happened.',
+      intro: 'First the expected result is worked out from the rating difference. Then the rating is adjusted based on what actually happened.',
       expectedLabel: 'Expected result',
       expected: 'E = 1 / (1 + 10^((opponent rating − your rating) / 400))',
       newLabel: 'New rating',
       updated: 'new rating = old rating + K × (result − E)',
       legend: [
         'Result is 1 for a win, 0.5 for a draw and 0 for a loss.',
-        'E is a number between 0 and 1. 0.64 means you are expected to take 64 percent of the points.',
+        'E is a number between 0 and 1. A value of 0.64 means you are expected to take 64 percent of the points.',
         'K is the K-factor. ELO Rankings rounds the change to whole points.',
         '400 is a fixed scale: a 400-point gap means the stronger player is expected to win about ten matches out of eleven.',
       ],
@@ -91,7 +91,7 @@ export const en: SiteContent = {
     kFactor: {
       h2: 'What is the K-factor?',
       body: [
-        'The K-factor decides how much a single match can move the rating. With a high K, ratings rise and fall quickly. With a low K, the ranking is calmer and takes more matches to change.',
+        'The K-factor decides how much a single match can move the rating. With a high K, ratings rise and fall quickly. With a low K, the ranking is steadier and takes more matches to change.',
         'In ELO Rankings you choose the K-factor per scoreboard, and you can change it later.',
       ],
       colName: 'Name in the app',
@@ -108,15 +108,15 @@ export const en: SiteContent = {
       {
         h2: 'Starting rating',
         body: [
-          'Every new player on a scoreboard starts at 1000. The number itself means nothing. What matters is the distance between players.',
-          'A strong new player climbs quickly, because wins against higher-rated players give many points. With Premium you can choose a different starting rating for the scoreboard, between 100 and 3000.',
+          'Every new player on a scoreboard starts at 1000. The number itself means nothing. What matters is the gap between players.',
+          'A strong new player climbs quickly, because wins against higher-rated players are worth a lot of points. With Premium you can choose a different starting rating for the scoreboard, between 100 and 3000.',
         ],
       },
       {
         h2: 'Draws',
         body: [
           'A draw counts as half a win for both players. If they are rated the same, no points move. If one is rated higher, a few points go to the other.',
-          'You decide whether the scoreboard allows draws. They rarely make sense in table tennis or darts, but can fit chess and foosball.',
+          'You decide whether the scoreboard allows draws. They rarely make sense in table tennis or darts, but they can in chess and foosball.',
         ],
       },
       {
@@ -160,7 +160,7 @@ export const en: SiteContent = {
         },
         {
           q: 'Can I lose points when I win?',
-          a: 'No. A win never costs you points. Against a player rated far below you, the win may give 0 or 1 point.',
+          a: 'No. A win never costs you points. Against a player rated far below you, the win may be worth 0 or 1 point.',
         },
         {
           q: 'Does everyone need to play the same number of matches?',
@@ -168,7 +168,7 @@ export const en: SiteContent = {
         },
         {
           q: 'Which K-factor should I choose?',
-          a: 'Normal (32) suits most groups. Choose Fast (64) if you play rarely, and Slow (16) if you play a lot and want a calm ranking.',
+          a: 'Normal (32) suits most groups. Choose Fast (64) if you play rarely, and Slow (16) if you play a lot and want a steady ranking.',
         },
         {
           q: 'Does ELO work for doubles and teams?',
@@ -184,32 +184,83 @@ export const en: SiteContent = {
       h2: 'Try it with your own group',
       body: 'ELO Rankings does the math for you. Create a scoreboard, invite the players with a QR code, and log matches in a few taps.',
     },
+    figures: {
+      win: 'If you win',
+      loss: 'If you lose',
+      chance: 'Win chance',
+      duel: {
+        eyebrow: 'Try it yourself',
+        prompt: 'Who wins? Tap one of them.',
+        again: 'Keep tapping and watch the chances shift.',
+        kLabel: 'K-factor 32',
+        asExpected: 'As expected. Few points move.',
+        upset: 'An upset. Many points move.',
+        even: 'Evenly matched. About half the K-factor moves.',
+        reset: 'Start over',
+      },
+      beats: {
+        title: 'It matters who you beat',
+        caption:
+          'You are rated 1000 and play with a K-factor of 32. The higher your opponent is rated, the more you gain for a win and the less you lose for a loss.',
+        axis: "Opponent's rating",
+      },
+      curve: {
+        title: 'From rating difference to win chance',
+        caption: 'Drag the slider to see what the formula gives. Points are calculated with a K-factor of 32.',
+        slider: 'Rating difference',
+        above: 'You are rated {n} points above your opponent',
+        below: 'You are rated {n} points below your opponent',
+        equal: 'You are rated the same',
+        tableCaption: 'Rules of thumb with a K-factor of 32',
+        colDiff: 'Rating difference',
+        colChance: "Favorite's win chance",
+        colFavorite: 'Favorite wins',
+        colUnderdog: 'Underdog wins',
+      },
+      kChart: {
+        title: 'The same ten matches, three K-factors',
+        caption:
+          'A player starts at 1000 and plays opponents rated 1000. Seven wins and three losses give three different curves: the higher the K, the bigger the swings.',
+        axis: 'Match',
+        start: 'Start',
+      },
+      doubles: {
+        title: 'A doubles match, worked out',
+        caption: 'The averages meet as if they were two players. Both players on a team get the same change to their own rating.',
+        teamA: 'Team A',
+        teamB: 'Team B',
+        average: 'Average',
+        aWins: 'Team A wins',
+        bWins: 'Team B wins',
+      },
+      origin: [
+        { year: '1960', text: 'The US Chess Federation adopts the system created by Arpad Elo.' },
+        { year: '1970', text: 'The international chess federation follows.' },
+        { year: 'Today', text: 'The same principle is used in sports and games, from table tennis to esports.' },
+      ],
+    },
   },
 
   leaderboard: {
     meta: {
       title: 'Free ELO Leaderboard Maker in Your Browser',
       description:
-        'Keep a small ELO leaderboard right in your browser. Add players, log matches and see the table. The list stays on your device, with export and import.',
+        'Make a leaderboard in your browser. Add players, log matches and see the table calculated with ELO. The list stays on your device, with export and import.',
     },
     headline: { pre: 'Make your own', big: 'leaderboard', post: '' },
-    lead: 'Add the players and log who won. The table is calculated with the same ELO formula as the app. The list stays in this browser only.',
-    navName: 'Mini leaderboard',
+    lead: 'Add the players and log who won. The table is calculated with the same ELO formula as the app.',
+    navName: 'Leaderboard',
     card: {
-      title: 'Keep a list in your browser',
-      body: 'A small leaderboard with no account. Add players, log matches and see the table.',
-      link: 'Open the mini leaderboard',
+      title: 'Make a leaderboard in your browser',
+      body: 'No account or download needed. Add players, log matches and see the table.',
     },
-    fromCalculator: 'Want to keep a whole list? Try the mini leaderboard',
+    fromCalculator: 'Want to keep a whole list? Make a leaderboard',
     ui: {
       loading: 'Loading the list…',
       unnamed: 'Untitled',
       emptyTitle: 'Start a list',
       emptyBody: 'Add at least two players, then log the first match. Everyone starts at 1000.',
-      tryExample: 'Try it with an example',
-      exampleName: 'Example: table tennis',
-      exampleBadge: 'Example',
-      exampleNote: 'This is example data. Clear the list when you want to start your own.',
+      editHeading: 'Edit the list',
       settings: 'Settings',
       listName: 'List name',
       listNamePlaceholder: 'Table tennis at work',
@@ -230,6 +281,7 @@ export const en: SiteContent = {
       errTooLong: 'The name can be at most 30 characters.',
       errDuplicate: 'There is already a player with that name.',
       errFull: 'The list has room for 100 players.',
+      newMatch: 'New match',
       registerMatch: 'Register match',
       playerA: 'Player A',
       playerB: 'Player B',
@@ -267,29 +319,29 @@ export const en: SiteContent = {
       importErrors: {
         notJson: 'The file could not be read. Choose a file that was exported from here.',
         tooLarge: 'The file is too large to be a list from here.',
-        wrongFormat: 'This is not a list from the mini leaderboard.',
+        wrongFormat: 'This is not a list that was exported from here.',
         wrongVersion: 'The file was made with a different version and cannot be read here.',
         tooMany: 'The file has more players or matches than the list has room for.',
         invalid: 'The file contains data that does not add up, and was not imported.',
       },
     },
     local: {
-      h2: 'The list stays here',
-      body: 'Everything is stored in this browser, on this device. Nothing is sent anywhere, and no one else can see the list. If you clear your browser data, it is gone. Export the list if you want to keep it or move it.',
+      h2: 'The list is only in your browser',
+      body: 'Everything is stored on this device. Nothing is sent anywhere, and no one else can see the list. If you clear your browser data, it is gone. Export the list if you want to keep it or move it.',
     },
     app: {
       h2: 'The app gives you the rest',
-      body: 'The mini leaderboard is tied to one browser, and only you log matches. In ELO Rankings, everyone has the list on their own phone.',
+      body: 'Here, the list is tied to one browser, and only you log matches. In ELO Rankings, everyone has the list on their own phone.',
       points: [
         'Everyone logs their own matches, and the table updates for all',
         'Invite players with a QR code or a link',
         'A chat for the list, and a notification when someone overtakes you',
         'Doubles, where each player has their own rating',
-        'Several scoreboards, and you can join other people\'s',
+        'Join as many other scoreboards as you like',
       ],
     },
     faq: {
-      h2: 'Common questions',
+      h2: 'Frequently asked questions',
       items: [
         {
           q: 'Where is the list stored?',
@@ -297,15 +349,15 @@ export const en: SiteContent = {
         },
         {
           q: 'Can I share the list with others?',
-          a: 'You can export the list as a file and send it. The recipient imports the file here and gets a copy. The copies are not connected afterwards. If several people are going to keep the same list, the app is the right tool.',
+          a: 'You can export the list as a file and send it. The recipient imports the file here and gets a copy. The copies are not connected afterward. If several people are going to keep the same list, the app is the right tool.',
         },
         {
-          q: 'Does it calculate like the app?',
+          q: 'Does it calculate the same way as the app?',
           a: 'Yes. The same formula, the same rounding and the same three K-factors. Everyone starts at 1000.',
         },
         {
           q: 'How is it different from the app?',
-          a: 'Here there is one list, singles only, and only you log matches. The app has invitations, chat, doubles, several scoreboards and a list everyone sees on their own phone.',
+          a: 'Here there is one list, singles only, and only you log matches. The app has invitations, chat, doubles and a list everyone sees on their own phone.',
         },
       ],
     },
@@ -325,7 +377,7 @@ export const en: SiteContent = {
         meta: {
           title: 'Table Tennis Ranking App for Clubs and Offices',
           description:
-            'Create an ELO ranking for table tennis at your club, office or among friends. Log matches in seconds, singles and doubles, and see who is the best.',
+            'Create an ELO ranking for table tennis at the club, at the office or among friends. Log matches in seconds, singles and doubles, and see who is best.',
         },
         headline: { pre: 'Rankings for', big: 'table tennis', post: '' },
         lead: 'ELO Rankings keeps track of who is best at the table. You play as usual, log the winner, and the ranking updates right away.',
@@ -341,8 +393,8 @@ export const en: SiteContent = {
               body: 'Some play every week, others once a month. Points depend on who you play, not on how often you show up.',
             },
             {
-              title: 'Challenging pays off',
-              body: 'Beating someone higher on the list gives the most. That means more close matches and less talk about who is really the best.',
+              title: 'It pays to challenge',
+              body: 'Beating someone higher on the list is worth the most. That means more close matches and less talk about who is really the best.',
             },
           ],
         },
@@ -351,7 +403,7 @@ export const en: SiteContent = {
           items: [
             {
               title: 'Create a scoreboard',
-              body: 'Pick table tennis and give it a name. You can add the players yourself as guests, with no account needed for them.',
+              body: 'Pick table tennis and give the scoreboard a name. You can add the players yourself as guests, so they do not need an account.',
             },
             {
               title: 'Invite the players',
@@ -367,21 +419,21 @@ export const en: SiteContent = {
           {
             h2: 'At the club',
             body: [
-              'An internal ranking gives club nights a thread to follow. Players see who they should challenge, and new members quickly find their level.',
-              'You decide who can log matches: all members, or only those who run the scoreboard. When the season is over you can end it, announce the top three in the chat and start again.',
+              'An internal ranking ties club nights together. Players see who they should challenge, and new members quickly find their level.',
+              'You decide who can log matches: all members, or only those who run the scoreboard. When the season ends, you announce the top three in the chat and start again.',
             ],
           },
           {
             h2: 'At the office',
             body: [
-              'Hang the QR poster by the table and colleagues join without anyone having to manage a list. A match at lunch takes five minutes, and logging it takes five seconds.',
+              'Hang the QR poster by the table, and colleagues join without anyone having to manage a list. A match at lunch takes five minutes, and logging it takes five seconds.',
               'Every scoreboard has its own chat, and you can get notified when someone overtakes you in the rankings.',
             ],
           },
           {
             h2: 'Singles and doubles',
             body: [
-              'The app supports both singles and doubles on the same scoreboard. In doubles, the average ratings of the two teams meet, and both players on a team get the same change.',
+              'The app supports both singles and doubles on the same scoreboard. In doubles, it uses the average rating of each team, and both players on a team get the same change.',
               'Each player has an individual rating, so you can switch partners freely.',
             ],
           },
@@ -393,7 +445,7 @@ export const en: SiteContent = {
           },
           {
             q: 'Does everyone have to download the app?',
-            a: 'No. Whoever runs the scoreboard can add players as guests and log their matches for them. Anyone who wants to can later take over their own spot and keep the rating and history.',
+            a: 'No. Whoever runs the scoreboard can add players as guests and log their matches for them. Anyone who wants to can claim their spot later and keep their rating and history.',
           },
           {
             q: 'Does the app record sets and points?',
@@ -408,9 +460,9 @@ export const en: SiteContent = {
 
       foosball: {
         meta: {
-          title: 'Foosball Ranking App for the Office and Club',
+          title: 'Foosball Ranking App for Offices and Clubs',
           description:
-            'Create an ELO ranking for foosball. Log matches in seconds, singles and doubles with free partner switching, and see who is best at the table.',
+            'Create an ELO ranking for foosball. Log singles and doubles matches in seconds, switch partners freely, and see who is best at the table.',
         },
         headline: { pre: 'Rankings for', big: 'foosball', post: '' },
         lead: 'Foosball is mostly played two against two, with new partners every time. ELO Rankings still gives every player an individual rating.',
@@ -419,7 +471,7 @@ export const en: SiteContent = {
           items: [
             {
               title: 'Doubles with individual ratings',
-              body: 'The average ratings of the two teams meet, and both players on a team get the same change. Switch partners as often as you like.',
+              body: 'The app uses the average rating of each team, and both players on a team get the same change. Switch partners as often as you like.',
             },
             {
               title: 'Fair across skill levels',
@@ -450,10 +502,10 @@ export const en: SiteContent = {
         faq: [
           {
             q: 'Can we play both singles and doubles?',
-            a: 'Yes. Both can be logged on the same scoreboard, and every match counts toward the player\'s own rating.',
+            a: 'Yes. Both can be logged on the same scoreboard, and every match counts toward each player\'s own rating.',
           },
           {
-            q: 'Does the app record the goals?',
+            q: 'Does the app record goals?',
             a: 'No. You log which team won. ELO only needs the result.',
           },
           {
@@ -475,8 +527,8 @@ export const en: SiteContent = {
           h2: 'Why ELO fits darts',
           items: [
             {
-              title: 'It counts who you beat',
-              body: 'A win against the best player in the club gives more than a win against a beginner. The ranking shows strength, not just the number of wins.',
+              title: 'It matters who you beat',
+              body: 'A win against the best player in the club is worth more than a win against a beginner. The ranking shows strength, not just the number of wins.',
             },
             {
               title: 'Handles uneven attendance',
@@ -491,7 +543,7 @@ export const en: SiteContent = {
         steps: {
           h2: 'How to get started',
           items: [
-            { title: 'Create a scoreboard', body: 'Pick darts and give it a name. Add the players as guests, or invite them.' },
+            { title: 'Create a scoreboard', body: 'Pick darts and give the scoreboard a name. Add the players as guests, or invite them.' },
             { title: 'Invite the players', body: 'Share a link or a QR code, or hang the QR poster by the board.' },
             { title: 'Log matches', body: 'Pick the two players and tap the winner. The ranking updates right away.' },
           ],
@@ -532,8 +584,8 @@ export const en: SiteContent = {
           h2: 'Why ELO fits pool',
           items: [
             {
-              title: 'It counts who you beat',
-              body: 'A win against a highly rated player gives many points. A win against a low-rated one gives few.',
+              title: 'It matters who you beat',
+              body: 'A win against a highly rated player is worth a lot of points. A win against a low-rated one is worth few.',
             },
             {
               title: 'Works for every game type',
@@ -548,7 +600,7 @@ export const en: SiteContent = {
         steps: {
           h2: 'How to get started',
           items: [
-            { title: 'Create a scoreboard', body: 'Pick pool or billiards and give it a name. Add the players as guests, or invite them.' },
+            { title: 'Create a scoreboard', body: 'Pick pool or billiards and give the scoreboard a name. Add the players as guests, or invite them.' },
             { title: 'Invite the players', body: 'Share a link or a QR code, or hang the QR poster by the table.' },
             { title: 'Log matches', body: 'Pick the two players and tap the winner. The ranking updates right away.' },
           ],
@@ -567,8 +619,8 @@ export const en: SiteContent = {
             a: 'Yes. Doubles can be logged on the same scoreboard, and every player has an individual rating.',
           },
           {
-            q: 'Does the app record frames or points?',
-            a: 'No. You log who won the match. How many frames a match is, you decide yourselves.',
+            q: 'Does the app record frames, racks or points?',
+            a: 'No. You log who won the match. How many frames or racks make up a match is up to you.',
           },
           {
             q: 'Does it cost anything?',

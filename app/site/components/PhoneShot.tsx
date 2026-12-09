@@ -1,44 +1,63 @@
 import Image from 'next/image'
 import type { LangCode } from '@/app/i18n/types'
-import { HOME, SHOT_ORDER, SHOT_SIZES, type ShotName } from '@/app/site/content/home.generated'
+import { FLOW, light } from '@/app/site/colors'
+import { HOME, type ShotName } from '@/app/site/content/home.generated'
+import { PHONES } from '@/app/site/content/phones.generated'
+
+// Plassen i fargeflyten: samme rekkefølge som bildene står i butikkene.
+const FLOW_INDEX: Record<ShotName, number> = {
+  rangering: 0,
+  registrer: 1,
+  statistikk: 2,
+  chat: 3,
+  oversikt: 4,
+  inviter: 5,
+}
 
 /**
- * Telefonen fra et av de ferdige butikkbildene (public/shots/<språk>/<n>.webp, laget
- * av scripts/bygg_forsideinnhold.py). Bildene er allerede skalert og pakket, så de
- * sendes som de er (unoptimized) og bruker ikke av bildekvoten hos Vercel.
+ * Telefonen fra et av butikkbildene, uten bakgrunn (public/phones/<språk>/<skjerm>.webp,
+ * laget av scripts/bygg_telefoner.py). Rammen her har telefonens form, så bredden du
+ * setter med className er telefonens bredde. Det som stikker ut av telefonen (radene i
+ * rangeringen, pallen, kurven) ligger utenfor rammen, og bak står et lys i bildets farge.
+ * Bildene er allerede skalert og pakket, så de sendes som de er (unoptimized).
  */
 export function PhoneShot({
   lang,
   shot,
   preload = false,
   className = '',
-  glow = 'rgba(184,90,255,0.28)',
+  glow = 0.4,
 }: {
   lang: LangCode
   shot: ShotName
   preload?: boolean
   className?: string
-  /** Fargen på lyset bak bildet */
-  glow?: string
+  /** Styrken på lyset bak telefonen. 0 gir ingen lys. */
+  glow?: number
 }) {
-  const n = SHOT_ORDER.indexOf(shot) + 1
-  const [width, height] = SHOT_SIZES[lang][shot]
+  const box = PHONES[lang][shot]
   const caption = HOME[lang].captions[shot]
   const alt = [caption.pre, caption.big, caption.post].filter(Boolean).join(' ')
   return (
-    <div
-      className={`rounded-[1.75rem] overflow-hidden ring-1 ring-white/10 ${className}`}
-      style={{ boxShadow: `0 30px 70px -18px ${glow}, 0 0 44px -12px ${glow}` }}
-    >
+    <div className={`phone ${className}`} style={{ aspectRatio: `${box.pw} / ${box.ph}` }}>
+      {glow > 0 && (
+        <span className="phone-light" aria-hidden="true" style={{ background: light(FLOW[FLOW_INDEX[shot]], glow) }} />
+      )}
       <Image
-        src={`/shots/${lang}/${n}.webp`}
+        src={`/phones/${lang}/${shot}.webp`}
         alt={alt}
-        width={width}
-        height={height}
+        width={box.w}
+        height={box.h}
         unoptimized
         preload={preload}
         loading={preload ? 'eager' : 'lazy'}
-        className="block w-full h-auto"
+        draggable={false}
+        className="phone-img"
+        style={{
+          left: `${(-box.x / box.pw) * 100}%`,
+          top: `${(-box.y / box.ph) * 100}%`,
+          width: `${(box.w / box.pw) * 100}%`,
+        }}
       />
     </div>
   )

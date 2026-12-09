@@ -40,14 +40,14 @@ export const de: SiteContent = {
   home: {
     title: 'ELO Rankings: Ranglisten-App für Tischtennis, Kicker und Darts',
     description:
-      'Erstelle eine ELO-Rangliste für Verein, Büro oder Freundeskreis. Trage Spiele in Tischtennis, Schach, Darts, Tischkicker und Billard ein. Kostenlos für iPhone und Android.',
+      'ELO-Rangliste für Verein, Büro oder Freundeskreis. Trage Spiele in Tischtennis, Schach, Darts, Kicker und Billard ein. Kostenlos für iPhone und Android.',
   },
 
   elo: {
     meta: {
       title: 'ELO-Zahl erklärt, mit ELO-Rechner',
       description:
-        'Was eine ELO-Zahl ist, wie sich die Punkte nach jedem Spiel verschieben, was der K-Faktor bewirkt, und ein ELO-Rechner mit derselben Formel wie die App ELO Rankings.',
+        'Was die ELO-Zahl ist, wie nach jedem Spiel Punkte wandern und was der K-Faktor bewirkt. Dazu ein ELO-Rechner mit derselben Formel wie die App ELO Rankings.',
     },
     headline: { pre: 'Die ELO-Zahl', big: 'erklärt', post: '' },
     lead: 'ELO ist ein System, das Spieler anhand ihrer Ergebnisse einstuft. Der Sieger bekommt Punkte vom Verlierer, und zwar umso mehr, je höher der Gegner eingestuft ist.',
@@ -63,7 +63,7 @@ export const de: SiteContent = {
     example: {
       h2: 'Ein Rechenbeispiel',
       intro:
-        'Emma hat eine Wertung von 1100, Lukas von 1000. Sie spielen mit K-Faktor 32. Nach den Wertungen erwartet ELO, dass Emma etwa zwei von drei Spielen gewinnt.',
+        'Emma hat eine Wertung von 1100, Lukas von 1000. Sie spielen mit K-Faktor 32. Anhand der Wertungen erwartet ELO, dass Emma etwa zwei von drei Spielen gewinnt.',
       playerA: 'Emma',
       playerB: 'Lukas',
       colPlayer: 'Spieler',
@@ -77,14 +77,14 @@ export const de: SiteContent = {
     },
     formula: {
       h2: 'Die Formel',
-      intro: 'Zuerst wird aus dem Wertungsunterschied das erwartete Ergebnis berechnet. Dann wird die Wertung danach angepasst, was tatsächlich passiert ist.',
+      intro: 'Zuerst wird aus dem Wertungsunterschied das erwartete Ergebnis berechnet. Dann wird die Wertung an das tatsächliche Ergebnis angepasst.',
       expectedLabel: 'Erwartetes Ergebnis',
       expected: 'E = 1 / (1 + 10^((Wertung des Gegners − deine Wertung) / 400))',
       newLabel: 'Neue Wertung',
       updated: 'neue Wertung = alte Wertung + K × (Ergebnis − E)',
       legend: [
         'Das Ergebnis ist 1 für einen Sieg, 0,5 für ein Unentschieden und 0 für eine Niederlage.',
-        'E ist eine Zahl zwischen 0 und 1. 0,64 bedeutet, dass du voraussichtlich 64 Prozent der Punkte holst.',
+        'E ist eine Zahl zwischen 0 und 1. Ein Wert von 0,64 bedeutet, dass du voraussichtlich 64 Prozent der Punkte holst.',
         'K ist der K-Faktor. ELO Rankings rundet die Änderung auf ganze Punkte.',
         '400 ist eine feste Skala: Bei 400 Punkten Unterschied gewinnt der Stärkere voraussichtlich etwa zehn von elf Spielen.',
       ],
@@ -123,7 +123,7 @@ export const de: SiteContent = {
       {
         h2: 'Doppel',
         body: [
-          'Im Doppel wird der Durchschnitt der Wertungen jedes Teams gebildet, und die beiden Durchschnitte treten an, als wären es zwei Spieler. Beide Spieler eines Teams gewinnen oder verlieren gleich viele Punkte.',
+          'Im Doppel wird für jedes Team der Durchschnitt der Wertungen gebildet, und die beiden Durchschnitte treten gegeneinander an, als wären es zwei Spieler. Beide Spieler eines Teams gewinnen oder verlieren gleich viele Punkte.',
           'Auch im Doppel hat jeder Spieler seine eigene Wertung. Ihr könnt also von Spiel zu Spiel den Partner wechseln und bekommt trotzdem eine Rangliste der einzelnen Spieler.',
         ],
       },
@@ -176,8 +176,8 @@ export const de: SiteContent = {
           a: 'Ja. ELO Rankings verwendet den Durchschnitt der Wertungen jedes Teams, und beide Spieler des Teams bekommen dieselbe Änderung.',
         },
         {
-          q: 'Ist ELO dasselbe wie eine normale Tabelle?',
-          a: 'Nein. Eine normale Tabelle zählt Siege. ELO berücksichtigt, gegen wen du gewonnen hast. Ein Sieg gegen den Besten zählt also mehr als mehrere Siege gegen die am niedrigsten eingestuften Spieler.',
+          q: 'Ist ELO dasselbe wie eine Ligatabelle?',
+          a: 'Nein. Eine Ligatabelle zählt Siege. ELO berücksichtigt, gegen wen du gewonnen hast. Ein Sieg gegen den Besten zählt also mehr als mehrere Siege gegen die am niedrigsten eingestuften Spieler.',
         },
       ],
     },
@@ -185,32 +185,84 @@ export const de: SiteContent = {
       h2: 'Probier es mit deiner eigenen Gruppe',
       body: 'ELO Rankings rechnet alles für dich aus. Erstelle eine Tabelle, lade die Spieler per QR-Code ein und trage Spiele mit wenigen Fingertipps ein.',
     },
+    figures: {
+      win: 'Bei Sieg',
+      loss: 'Bei Niederlage',
+      chance: 'Siegchance',
+      duel: {
+        eyebrow: 'Probier es aus',
+        prompt: 'Wer gewinnt? Tippe auf einen der beiden.',
+        again: 'Tippe mehrmals und sieh, wie sich die Chancen verschieben.',
+        kLabel: 'K-Faktor 32',
+        asExpected: 'Wie erwartet. Wenige Punkte wandern.',
+        upset: 'Eine Überraschung. Viele Punkte wandern.',
+        even: 'Vorher ausgeglichen. Etwa der halbe K-Faktor wandert.',
+        reset: 'Neu starten',
+      },
+      beats: {
+        title: 'Es zählt, wen du schlägst',
+        caption:
+          'Du hast eine Wertung von 1000 und spielst mit K-Faktor 32. Je höher dein Gegner eingestuft ist, desto mehr bekommst du für einen Sieg und desto weniger verlierst du bei einer Niederlage.',
+        axis: 'Wertung des Gegners',
+      },
+      curve: {
+        title: 'Vom Wertungsunterschied zur Siegchance',
+        caption: 'Zieh am Regler und sieh, was die Formel ergibt. Die Punkte sind mit K-Faktor 32 gerechnet.',
+        slider: 'Wertungsunterschied',
+        above: 'Du liegst {n} Punkte über deinem Gegner',
+        below: 'Du liegst {n} Punkte unter deinem Gegner',
+        equal: 'Ihr habt die gleiche Wertung',
+        tableCaption: 'Faustregeln mit K-Faktor 32',
+        colDiff: 'Wertungsunterschied',
+        colChance: 'Siegchance des Favoriten',
+        colFavorite: 'Favorit gewinnt',
+        colUnderdog: 'Außenseiter gewinnt',
+      },
+      kChart: {
+        title: 'Dieselben zehn Spiele, drei K-Faktoren',
+        caption:
+          'Ein Spieler startet bei 1000 und trifft auf Gegner mit 1000. Sieben Siege und drei Niederlagen ergeben drei verschiedene Kurven: Je höher K, desto größer die Ausschläge.',
+        axis: 'Spiel',
+        start: 'Start',
+      },
+      doubles: {
+        title: 'Ein Doppel, durchgerechnet',
+        caption:
+          'Die Durchschnitte treten gegeneinander an, als wären es zwei Spieler. Beide Spieler eines Teams bekommen dieselbe Änderung auf ihre eigene Wertung.',
+        teamA: 'Team A',
+        teamB: 'Team B',
+        average: 'Durchschnitt',
+        aWins: 'Team A gewinnt',
+        bWins: 'Team B gewinnt',
+      },
+      origin: [
+        { year: '1960', text: 'Der US-Schachverband führt das System von Arpad Elo ein.' },
+        { year: '1970', text: 'Der Weltschachverband folgt.' },
+        { year: 'Heute', text: 'Dasselbe Prinzip wird in Sportarten und Spielen verwendet, vom Tischtennis bis zum E-Sport.' },
+      ],
+    },
   },
 
   leaderboard: {
     meta: {
-      title: 'ELO-Rangliste erstellen, direkt im Browser',
+      title: 'Rangliste mit ELO im Browser erstellen',
       description:
-        'Führe eine kleine ELO-Rangliste im Browser. Spieler anlegen, Spiele eintragen, Tabelle sehen. Die Liste bleibt auf deinem Gerät, mit Export und Import.',
+        'Erstelle direkt im Browser eine Rangliste mit ELO. Lege Spieler an, trage Spiele ein und sieh die Tabelle. Die Liste bleibt bei dir, mit Export und Import.',
     },
-    headline: { pre: 'Deine eigene', big: 'Rangliste', post: '' },
-    lead: 'Lege die Spieler an und trage ein, wer gewonnen hat. Die Rangliste wird mit derselben ELO-Formel berechnet wie in der App. Die Liste liegt nur in diesem Browser.',
-    navName: 'Mini-Rangliste',
+    headline: { pre: 'Erstelle deine eigene', big: 'Rangliste', post: '' },
+    lead: 'Lege die Spieler an und trage ein, wer gewonnen hat. Die Rangliste wird mit derselben ELO-Formel berechnet wie in der App.',
+    navName: 'Rangliste',
     card: {
-      title: 'Eine Liste im Browser führen',
-      body: 'Eine kleine Rangliste ohne Konto. Spieler anlegen, Spiele eintragen, Tabelle sehen.',
-      link: 'Mini-Rangliste öffnen',
+      title: 'Erstelle eine Rangliste im Browser',
+      body: 'Ohne Konto und ohne Download. Lege Spieler an, trage Spiele ein und sieh dir die Tabelle an.',
     },
-    fromCalculator: 'Du willst eine ganze Liste führen? Probier die Mini-Rangliste',
+    fromCalculator: 'Du willst eine ganze Liste führen? Erstelle eine Rangliste',
     ui: {
       loading: 'Liste wird geladen …',
       unnamed: 'Ohne Namen',
       emptyTitle: 'Liste starten',
       emptyBody: 'Lege mindestens zwei Spieler an, dann kannst du das erste Spiel eintragen. Alle starten bei 1000.',
-      tryExample: 'Mit einem Beispiel ausprobieren',
-      exampleName: 'Beispiel: Tischtennis',
-      exampleBadge: 'Beispiel',
-      exampleNote: 'Das sind Beispieldaten. Leere die Liste, wenn du deine eigene starten willst.',
+      editHeading: 'Liste bearbeiten',
       settings: 'Einstellungen',
       listName: 'Name der Liste',
       listNamePlaceholder: 'Tischtennis im Büro',
@@ -226,11 +278,12 @@ export const de: SiteContent = {
       save: 'Speichern',
       cancel: 'Abbrechen',
       remove: 'Entfernen',
-      removeBlocked: 'Hat Spiele und kann nicht entfernt werden',
+      removeBlocked: 'Hat eingetragene Spiele und kann nicht entfernt werden',
       errEmpty: 'Gib einen Namen ein.',
       errTooLong: 'Der Name darf höchstens 30 Zeichen haben.',
       errDuplicate: 'Es gibt schon einen Spieler mit diesem Namen.',
       errFull: 'Die Liste hat Platz für 100 Spieler.',
+      newMatch: 'Neues Spiel',
       registerMatch: 'Spiel eintragen',
       playerA: 'Spieler A',
       playerB: 'Spieler B',
@@ -250,7 +303,7 @@ export const de: SiteContent = {
       colRecord: 'S-N',
       colRecordDraw: 'S-U-N',
       colLast: 'Zuletzt',
-      history: 'Spielverlauf',
+      history: 'Spielhistorie',
       historyShowing: 'Die letzten {shown} von {total} Spielen.',
       beat: '{winner} hat {loser} geschlagen',
       drew: '{a} und {b} haben unentschieden gespielt',
@@ -267,26 +320,26 @@ export const de: SiteContent = {
       yesReplace: 'Ja, ersetzen',
       importErrors: {
         notJson: 'Die Datei konnte nicht gelesen werden. Wähle eine Datei, die hier exportiert wurde.',
-        tooLarge: 'Die Datei ist zu groß für eine Liste von hier.',
-        wrongFormat: 'Das ist keine Liste aus der Mini-Rangliste.',
+        tooLarge: 'Die Datei ist zu groß für eine Liste, die hier exportiert wurde.',
+        wrongFormat: 'Das ist keine Liste, die hier exportiert wurde.',
         wrongVersion: 'Die Datei stammt aus einer anderen Version und kann hier nicht gelesen werden.',
         tooMany: 'Die Datei enthält mehr Spieler oder Spiele, als in die Liste passen.',
         invalid: 'Die Datei enthält fehlerhafte Daten und wurde nicht importiert.',
       },
     },
     local: {
-      h2: 'Die Liste liegt nur hier',
-      body: 'Alles wird in diesem Browser auf diesem Gerät gespeichert. Nichts wird irgendwohin gesendet, und niemand sonst sieht die Liste. Wenn du die Browserdaten löschst, ist sie weg. Exportiere die Liste, wenn du sie behalten oder mitnehmen willst.',
+      h2: 'Die Liste liegt nur in deinem Browser',
+      body: 'Alles wird auf diesem Gerät gespeichert. Nichts wird irgendwohin gesendet, und niemand sonst sieht die Liste. Wenn du die Browserdaten löschst, ist sie weg. Exportiere die Liste, wenn du sie behalten oder mitnehmen willst.',
     },
     app: {
       h2: 'Den Rest gibt es in der App',
-      body: 'Die Mini-Rangliste ist an einen Browser gebunden, und nur du trägst ein. In ELO Rankings haben alle die Liste auf dem eigenen Handy.',
+      body: 'Hier ist die Liste an einen Browser gebunden, und nur du trägst Spiele ein. In ELO Rankings haben alle die Liste auf dem eigenen Handy.',
       points: [
         'Alle tragen ihre eigenen Spiele ein, und die Rangliste aktualisiert sich bei allen',
         'Spieler per QR-Code oder Link einladen',
-        'Ein eigener Chat für die Liste, und eine Benachrichtigung, wenn dich jemand überholt',
+        'Ein eigener Chat für die Liste und eine Benachrichtigung, wenn dich jemand überholt',
         'Doppel, bei dem jeder Spieler seine eigene Wertung hat',
-        'Mehrere Tabellen, und du kannst denen von anderen beitreten',
+        'Du kannst beliebig vielen anderen Tabellen beitreten',
       ],
     },
     faq: {
@@ -298,15 +351,15 @@ export const de: SiteContent = {
         },
         {
           q: 'Kann ich die Liste mit anderen teilen?',
-          a: 'Du kannst die Liste als Datei exportieren und verschicken. Der Empfänger importiert die Datei hier und bekommt eine Kopie. Die Kopien hängen danach nicht zusammen. Wenn mehrere dieselbe Liste führen wollen, ist die App das Richtige.',
+          a: 'Du kannst die Liste als Datei exportieren und verschicken. Der Empfänger importiert die Datei hier und bekommt eine Kopie. Die Kopien sind danach nicht miteinander verbunden. Wenn mehrere dieselbe Liste führen wollen, ist die App das Richtige.',
         },
         {
-          q: 'Rechnet sie wie die App?',
+          q: 'Wird hier genauso gerechnet wie in der App?',
           a: 'Ja. Dieselbe Formel, dieselbe Rundung und dieselben drei K-Faktoren. Alle starten bei 1000.',
         },
         {
           q: 'Was ist der Unterschied zur App?',
-          a: 'Hier gibt es eine Liste, nur Einzel, und nur du trägst ein. Die App hat Einladungen, Chat, Doppel, mehrere Tabellen und eine Liste, die alle auf dem eigenen Handy sehen.',
+          a: 'Hier gibt es genau eine Liste, nur Einzel, und nur du trägst Spiele ein. Die App hat Einladungen, Chat, Doppel und eine Liste, die alle auf dem eigenen Handy sehen.',
         },
       ],
     },
@@ -314,7 +367,7 @@ export const de: SiteContent = {
 
   sports: {
     labels: {
-      stepsEyebrow: 'Loslegen',
+      stepsEyebrow: 'Erste Schritte',
       faqHeading: 'Häufige Fragen',
       eloLinkTitle: 'So funktioniert die ELO-Zahl',
       eloLinkBody: 'Erklärung, Rechenbeispiel und Rechner.',
@@ -326,19 +379,19 @@ export const de: SiteContent = {
         meta: {
           title: 'Tischtennis-Rangliste: App für Verein und Büro',
           description:
-            'Erstelle eine ELO-Rangliste für Tischtennis im Verein, im Büro oder im Freundeskreis. Trage Spiele in Sekunden ein, Einzel und Doppel, und sieh, wer am besten ist.',
+            'Erstelle eine ELO-Rangliste für Tischtennis im Verein, im Büro oder im Freundeskreis. Trage Einzel und Doppel in Sekunden ein und sieh, wer am besten ist.',
         },
         headline: { pre: 'Rangliste für', big: 'Tischtennis', post: '' },
-        lead: 'ELO Rankings behält den Überblick, wer an der Platte am besten ist. Ihr spielt wie gewohnt, tragt den Gewinner ein, und die Rangliste aktualisiert sich sofort.',
+        lead: 'ELO Rankings behält den Überblick darüber, wer an der Platte am besten ist. Ihr spielt wie gewohnt, tragt den Gewinner ein, und die Rangliste aktualisiert sich sofort.',
         why: {
           h2: 'Warum ELO zu Tischtennis passt',
           items: [
             {
               title: 'Viele kurze Spiele',
-              body: 'Tischtennis liefert an einem Abend viele Ergebnisse. ELO nutzt jedes davon, deshalb wird die Rangliste schnell treffsicher.',
+              body: 'Tischtennis liefert an einem Abend viele Ergebnisse. ELO nutzt jedes davon, deshalb wird die Rangliste schnell aussagekräftig.',
             },
             {
-              title: 'Unregelmäßige Teilnahme ist in Ordnung',
+              title: 'Unregelmäßige Teilnahme ist kein Problem',
               body: 'Manche spielen jede Woche, andere einmal im Monat. Die Punkte hängen davon ab, gegen wen du spielst, nicht davon, wie oft du da bist.',
             },
             {
@@ -356,7 +409,7 @@ export const de: SiteContent = {
             },
             {
               title: 'Spieler einladen',
-              body: 'Teile einen Link oder einen QR-Code. Du kannst auch ein QR-Poster ausdrucken und an die Platte hängen.',
+              body: 'Teile einen Link oder einen QR-Code. Du kannst auch ein QR-Poster ausdrucken und neben der Platte aufhängen.',
             },
             {
               title: 'Spiele eintragen',
@@ -369,13 +422,13 @@ export const de: SiteContent = {
             h2: 'Im Verein',
             body: [
               'Eine interne Rangliste gibt den Trainingsabenden einen roten Faden. Die Spieler sehen, wen sie herausfordern sollten, und neue Mitglieder finden schnell ihr Niveau. Das Prinzip kennen viele Vereinsspieler schon vom TTR-Wert, der ebenfalls auf dem ELO-System aufbaut.',
-              'Du entscheidest, wer Spiele eintragen darf: alle Mitglieder oder nur die, die die Tabelle verwalten. Am Ende der Saison kannst du sie beenden, die besten drei im Chat verkünden und neu starten.',
+              'Du entscheidest, wer Spiele eintragen darf: alle Mitglieder oder nur, wer die Tabelle verwaltet. Am Ende der Saison gibst du die besten drei im Chat bekannt und startest neu.',
             ],
           },
           {
             h2: 'Im Büro',
             body: [
-              'Häng das QR-Poster an die Platte, dann kommen die Kollegen dazu, ohne dass jemand eine Liste pflegen muss. Ein Spiel in der Mittagspause dauert fünf Minuten, das Eintragen fünf Sekunden.',
+              'Häng das QR-Poster neben die Platte, dann kommen die Kollegen dazu, ohne dass jemand eine Liste pflegen muss. Ein Spiel in der Mittagspause dauert fünf Minuten, das Eintragen fünf Sekunden.',
               'Jede Tabelle hat ihren eigenen Chat, und du kannst dich benachrichtigen lassen, wenn dich jemand überholt.',
             ],
           },
@@ -394,7 +447,7 @@ export const de: SiteContent = {
           },
           {
             q: 'Müssen alle die App herunterladen?',
-            a: 'Nein. Wer die Tabelle verwaltet, kann Spieler als Gäste anlegen und ihre Spiele für sie eintragen. Wer möchte, kann später seinen eigenen Platz übernehmen und behält Wertung und Verlauf.',
+            a: 'Nein. Wer die Tabelle verwaltet, kann Spieler als Gäste anlegen und ihre Spiele für sie eintragen. Wer möchte, kann später seinen eigenen Platz übernehmen und behält Wertung und Spielhistorie.',
           },
           {
             q: 'Erfasst die App Sätze und Punkte?',
@@ -411,7 +464,7 @@ export const de: SiteContent = {
         meta: {
           title: 'Tischkicker-Rangliste: App für Büro und Verein',
           description:
-            'Erstelle eine ELO-Rangliste für Tischkicker. Trage Spiele in Sekunden ein, Einzel und Doppel mit freiem Partnerwechsel, und sieh, wer am Tisch am besten ist.',
+            'Erstelle eine ELO-Rangliste für Tischkicker. Trage Einzel und Doppel in Sekunden ein, auch mit wechselnden Partnern, und sieh, wer am Tisch am besten ist.',
         },
         headline: { pre: 'Rangliste für', big: 'Tischkicker', post: '' },
         lead: 'Tischfußball wird meist zwei gegen zwei gespielt, jedes Mal mit neuen Partnern. ELO Rankings gibt trotzdem jedem Spieler seine eigene Wertung.',
@@ -436,7 +489,7 @@ export const de: SiteContent = {
           h2: 'So legt ihr los',
           items: [
             { title: 'Tabelle erstellen', body: 'Wähle Tischfußball und schalte Doppel ein. Lege die Spieler als Gäste an oder lade sie ein.' },
-            { title: 'QR-Code aufhängen', body: 'Drucke das QR-Poster aus und häng es an den Tisch, dann kommen neue Spieler direkt dazu.' },
+            { title: 'QR-Code aufhängen', body: 'Drucke das QR-Poster aus und häng es neben den Tisch, dann kommen neue Spieler direkt dazu.' },
             { title: 'Spiele eintragen', body: 'Wähle die vier Spieler und tippe auf das Team, das gewonnen hat. Die Rangliste aktualisiert sich sofort.' },
           ],
         },
@@ -466,9 +519,9 @@ export const de: SiteContent = {
 
       darts: {
         meta: {
-          title: 'Darts-Rangliste: App für Verein und Freundeskreis',
+          title: 'Darts-Rangliste: App für Verein und Freunde',
           description:
-            'Erstelle eine ELO-Rangliste für Darts im Verein, in der Kneipe oder zu Hause. Trage in Sekunden ein, wer gewonnen hat, und verfolge die Rangliste durch die Saison.',
+            'Erstelle eine ELO-Rangliste für Darts im Verein, in der Kneipe oder zu Hause. Trage in Sekunden den Gewinner ein und verfolge den Stand durch die Saison.',
         },
         headline: { pre: 'Rangliste für', big: 'Darts', post: '' },
         lead: 'ELO Rankings gibt deiner Dartrunde eine Rangliste, die sich nach jedem Spiel aktualisiert. Ihr spielt wie gewohnt und tragt ein, wer gewonnen hat.',
@@ -477,15 +530,15 @@ export const de: SiteContent = {
           items: [
             {
               title: 'Es zählt, wen du schlägst',
-              body: 'Ein Sieg gegen den Besten im Verein bringt mehr als ein Sieg gegen einen Anfänger. Die Rangliste zeigt Stärke, nicht nur die Zahl der Siege.',
+              body: 'Ein Sieg gegen den Besten im Verein bringt mehr als ein Sieg gegen einen Anfänger. Die Rangliste zeigt die Spielstärke, nicht nur die Zahl der Siege.',
             },
             {
               title: 'Kommt mit unregelmäßiger Teilnahme klar',
               body: 'Nicht alle sind jeden Abend da. ELO funktioniert auch, wenn die Spieler unterschiedlich viele Spiele gemacht haben.',
             },
             {
-              title: 'Passt neben den Zähler',
-              body: 'Die App ist kein Dartzähler. Nutzt für das Spiel selbst den, den ihr mögt, und tragt in ELO Rankings nur den Gewinner ein.',
+              title: 'Ergänzt euren Dartzähler',
+              body: 'Die App ist kein Dartzähler. Nutzt für das Spiel selbst den Zähler, den ihr mögt, und tragt in ELO Rankings nur den Gewinner ein.',
             },
           ],
         },
@@ -501,13 +554,13 @@ export const de: SiteContent = {
           {
             h2: 'Durch die Saison',
             body: [
-              'Du kannst die Saison jederzeit beenden, die besten drei im Chat verkünden und neu starten. Mit Premium kannst du vorher einen Bericht speichern, als PDF, Text oder CSV.',
+              'Du kannst die Saison jederzeit beenden, die besten drei im Chat bekannt geben und neu starten. Mit Premium kannst du vorher einen Bericht speichern, als PDF, Text oder CSV.',
             ],
           },
         ],
         faq: [
           {
-            q: 'Zählt die App Punkte in 501 oder Cricket?',
+            q: 'Zählt die App die Punkte bei 501 oder Cricket?',
             a: 'Nein. ELO Rankings erfasst, wer das Spiel gewonnen hat, nicht die Würfe.',
           },
           {
@@ -525,7 +578,7 @@ export const de: SiteContent = {
         meta: {
           title: 'Billard-Rangliste: 8-Ball, 9-Ball und Snooker',
           description:
-            'Erstelle eine ELO-Rangliste für Billard im Verein, in der Kneipe oder im Büro. Trage in Sekunden ein, wer gewonnen hat, und sieh, wer am Tisch am besten ist.',
+            'Erstelle eine ELO-Rangliste für Billard im Verein, in der Kneipe oder im Büro. Trage in Sekunden den Gewinner ein und sieh, wer am Tisch am besten ist.',
         },
         headline: { pre: 'Rangliste für', big: 'Billard', post: '' },
         lead: 'ELO Rankings gibt deiner Billardrunde eine Rangliste, die sich nach jedem Spiel aktualisiert, egal ob ihr 8-Ball, 9-Ball oder Snooker spielt.',
@@ -550,7 +603,7 @@ export const de: SiteContent = {
           h2: 'So legt ihr los',
           items: [
             { title: 'Tabelle erstellen', body: 'Wähle Billard oder Pool und gib der Tabelle einen Namen. Lege die Spieler als Gäste an oder lade sie ein.' },
-            { title: 'Spieler einladen', body: 'Teile einen Link oder einen QR-Code, oder häng das QR-Poster an den Tisch.' },
+            { title: 'Spieler einladen', body: 'Teile einen Link oder einen QR-Code, oder häng das QR-Poster neben den Tisch.' },
             { title: 'Spiele eintragen', body: 'Wähle die beiden Spieler und tippe auf den Gewinner. Die Rangliste aktualisiert sich sofort.' },
           ],
         },

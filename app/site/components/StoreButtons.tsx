@@ -1,21 +1,14 @@
 import QRCode from 'qrcode'
 import { APP_STORE_URL, PLAY_STORE_URL, SITE_URL } from '@/app/site/config'
 
-const BUTTON =
-  'flex flex-1 sm:flex-none items-center justify-center gap-2.5 rounded-xl py-3.5 px-6 text-base font-semibold text-white whitespace-nowrap transition hover:brightness-125'
-const BUTTON_STYLE = {
-  background: 'rgba(184,90,255,0.16)',
-  border: '1px solid rgba(184,90,255,0.35)',
-}
-
 /** Knappene til App Store og Google Play. Navnene er like på alle språk. */
 export function StoreButtons({ className = '' }: { className?: string }) {
   return (
     <div className={`flex flex-wrap gap-3 ${className}`}>
-      <a href={APP_STORE_URL} className={BUTTON} style={BUTTON_STYLE}>
+      <a href={APP_STORE_URL} className="store-button flex-1 sm:flex-none">
         <AppleIcon /> App Store
       </a>
-      <a href={PLAY_STORE_URL} className={BUTTON} style={BUTTON_STYLE}>
+      <a href={PLAY_STORE_URL} className="store-button flex-1 sm:flex-none">
         <PlayIcon /> Google Play
       </a>
     </div>
@@ -37,7 +30,7 @@ export async function DownloadQr({ label, className = '' }: { label: string; cla
     <div className={`hidden md:flex flex-col items-center gap-2 ${className}`}>
       <div
         className="rounded-xl p-3.5"
-        style={{ background: 'rgba(184,90,255,0.07)', border: '1px solid rgba(184,90,255,0.18)' }}
+        style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid var(--site-line)' }}
         role="img"
         aria-label={label}
         dangerouslySetInnerHTML={{ __html: svg }}

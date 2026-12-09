@@ -91,15 +91,17 @@ html[data-display='kr'] .headline {
   display: block;
 }
 
-/* Det store ordet har fargeovergang ovenfra og ned. Fargene settes med
-   --from og --to på elementet. */
+/* Det store ordet går fra én farge i fargeflyten til den neste, som i
+   butikkbildene. Fargene settes med --from og --to på elementet. */
 .headline-big {
-  background-image: linear-gradient(180deg, var(--from, #E3BBFF) 0%, var(--to, #A855F7) 100%);
+  background-image: linear-gradient(90deg, var(--from, #B892FF) 0%, var(--to, #DA86FF) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
-  color: var(--to, #A855F7);
+  color: var(--to, #DA86FF);
   padding-block: 0.04em;
+  /* Overgangen følger ordet, ikke hele linjens bredde */
+  width: fit-content;
 }
 
 .headline-hero .headline-small {
