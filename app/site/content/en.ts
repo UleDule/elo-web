@@ -365,7 +365,7 @@ export const en: SiteContent = {
 
   sports: {
     labels: {
-      stepsEyebrow: 'Get started',
+      stepsEyebrow: 'Three steps',
       faqHeading: 'Frequently asked questions',
       eloLinkTitle: 'How ELO rating works',
       eloLinkBody: 'Explanation, worked example and calculator.',
