@@ -2,11 +2,10 @@
 
 Bruk:  python scripts/bygg_bannere.py
 
-Fire tegnede bilder, ett per idrettsside: en bordtennishall, et bordfotballbord, en
-dartskive og et biljardbord. De brukes som banner bak toppen av idrettssidene og i
-toppen av scoreboardet i telefonen, med appens lilla toning over, slik et eget
-bannerbilde ser ut i appen. Bordtennishallen følger bildet appen selv har på
-Premium-siden (_HallScenePainter i premium_illustrations.dart).
+Fire tegnede bilder, ett per idrettsside: et bordtennisbord med racket og ball, et
+bordfotballbord, en dartskive og et biljardbord. De brukes som banner bak toppen av
+idrettssidene, i toppen av scoreboardet i telefonen og i flisene som lenker til
+idrettssidene, med appens lilla toning over, slik et eget bannerbilde ser ut i appen.
 
 Tegnet, ikke foto: ingen lisens å tenke på, og skarpt i alle størrelser.
 Lerretet er 1600 x 800. Det som kjennetegner idretten står litt til høyre for midten
@@ -74,91 +73,229 @@ def svg(defs, innhold):
 
 
 # ---------------------------------------------------------------------------
-# Bordtennis: en hall om kvelden
+# Bordtennis: tett på nettet, med en racket lent mot det og en ball på plata
 # ---------------------------------------------------------------------------
-def bord(f, tykk, beinbunn, skala=1.0):
-    """Et bordtennisbord på flaten f (u langs bordet, v fra bakkant til forkant)."""
-    tl, tr, br, bl = f(0, 0), f(1, 0), f(1, 1), f(0, 1)
-    ut = []
-    # Skygge på gulvet
-    mx, my = lerp(bl, br, 0.5)
-    ut.append(f'<ellipse cx="{mx:.0f}" cy="{beinbunn - 6 * skala:.0f}" rx="{(br[0] - bl[0]) * 0.52:.0f}" ry="{26 * skala:.0f}" fill="#05070D" opacity="0.5" filter="url(#b14)"/>')
-    # Bein: de bakre er kortere, de fremre går til gulvet
-    for (x, y), bunn in ((f(0.07, 0.06), beinbunn - 62 * skala), (f(0.93, 0.06), beinbunn - 62 * skala),
-                         (f(0.05, 0.97), beinbunn), (f(0.95, 0.97), beinbunn)):
-        ut.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x:.1f}" y2="{bunn:.1f}" stroke="#0B101C" stroke-width="{7 * skala:.1f}" stroke-linecap="round"/>')
-    # Forkanten av plata
-    ut.append(f'<polygon points="{pkt(bl, br, (br[0], br[1] + tykk), (bl[0], bl[1] + tykk))}" fill="#103650"/>')
-    # Plata
-    ut.append(f'<polygon points="{pkt(tl, tr, br, bl)}" fill="url(#plate)"/>')
-    # Lyset fra taket ligger på plata
-    ut.append(f'<polygon points="{pkt(tl, tr, br, bl)}" fill="url(#plateglans)"/>')
-    # Hvite linjer: kant og midtlinje
-    ut.append(f'<polygon points="{pkt(tl, tr, br, bl)}" fill="none" stroke="#EAF4FA" stroke-width="{3.2 * skala:.1f}" stroke-linejoin="round"/>')
-    a, b = f(0, 0.5), f(1, 0.5)
-    ut.append(f'<line x1="{a[0]:.1f}" y1="{a[1]:.1f}" x2="{b[0]:.1f}" y2="{b[1]:.1f}" stroke="#EAF4FA" stroke-width="{1.8 * skala:.1f}" opacity="0.9"/>')
-    # Nettet på tvers, midt på
-    nb, nf = f(0.5, -0.03), f(0.5, 1.03)
-    hb, hf = 20 * skala, 29 * skala
-    ut.append(f'<polygon points="{pkt(nb, nf, (nf[0], nf[1] - hf), (nb[0], nb[1] - hb))}" fill="#0A0E18" opacity="0.62"/>')
-    ut.append(f'<line x1="{nb[0]:.1f}" y1="{nb[1] - hb:.1f}" x2="{nf[0]:.1f}" y2="{nf[1] - hf:.1f}" stroke="#FFFFFF" stroke-width="{3.4 * skala:.1f}" stroke-linecap="round"/>')
-    for (x, y), h in ((nb, hb), (nf, hf)):
-        ut.append(f'<line x1="{x:.1f}" y1="{y:.1f}" x2="{x:.1f}" y2="{y - h:.1f}" stroke="#11161F" stroke-width="{4.5 * skala:.1f}" stroke-linecap="round"/>')
-    return "".join(ut)
+# Kameraet står lavt ved enden av bordet og ser rett mot nettet. Alt regnes ut fra
+# ekte mål, så perspektivet stemmer. Mål i meter: x mot høyre, y innover og z opp.
+# Bordplata ligger i z = 0.
+TT_KAMERA = (0.10, 0.0, 0.33)
+TT_BRENNVIDDE = 1500.0       # i piksler
+TT_MIDT, TT_HORISONT = 800.0, 80.0
+TT_NETT = 1.10               # avstanden fra kameraet til nettet
+TT_BAKKANT = TT_NETT + 1.37  # halve bordet er 1,37 m langt
+TT_HALV_BREDDE = 0.7625
+TT_NETTHOYDE = 0.1525
+TT_BANDHOYDE = 0.016         # det hvite båndet øverst på nettet
+TT_LYS = (0.14, -0.60)       # så langt flytter skyggen seg per meter høyde: lyset kommer bakfra
+# Hvor racketen og ballen står, målt fra midtlinja. Utsnittene på siden er stilt inn
+# etter dette (site.css, og BANNER_ZOOM i app/site/mock/data.ts): racketen står mellom
+# overskriften og telefonen, og ballen ligger bak telefonen på bred skjerm.
+# scripts/nettleser/banner_avstand.py måler at de ikke kommer borti teksten på siden.
+TT_RACKET_X = 0.160
+TT_BALL_X = 0.260
+
+
+def tt(x, y, z=0.0):
+    """Punktet (x, y, z) i rommet, slik kameraet ser det."""
+    d = y - TT_KAMERA[1]
+    return (TT_MIDT + TT_BRENNVIDDE * (x - TT_KAMERA[0]) / d, TT_HORISONT + TT_BRENNVIDDE * (TT_KAMERA[2] - z) / d)
+
+
+class Racket:
+    """En racket som står på enden av skaftet og heller bakover. Racketens egne mål:
+    u på tvers, v fra enden av skaftet og opp, w ut fra forsiden."""
+
+    def __init__(self, basis, tilt, rull):
+        ct, st = math.cos(tilt), math.sin(tilt)
+        cr, sr = math.cos(rull), math.sin(rull)
+        self.basis = basis
+        self.u = (cr, sr * ct, sr * st)
+        self.v = (-sr, cr * ct, cr * st)
+        self.n = (0.0, -st, ct)
+
+    def rom(self, u, v, w=0.0):
+        return tuple(self.basis[i] + u * self.u[i] + v * self.v[i] + w * self.n[i] for i in range(3))
+
+    def bilde(self, punkter, w=0.0):
+        return [tt(*self.rom(u, v, w)) for u, v in punkter]
+
+    def skygge(self, punkter):
+        """Skyggen punktene kaster på bordplata."""
+        ut = []
+        for u, v in punkter:
+            x, y, z = self.rom(u, v)
+            ut.append(tt(x + TT_LYS[0] * z, y + TT_LYS[1] * z))
+        return ut
+
+
+def bue(cu, cv, ru, rv, fra, til, n=48):
+    """Punkter på en ellipse. Vinkelen regnes i grader fra toppen og med klokka."""
+    vinkler = (math.radians(fra + (til - fra) * i / n) for i in range(n + 1))
+    return [(cu + ru * math.sin(a), cv + rv * math.cos(a)) for a in vinkler]
+
+
+def omriss(punkter):
+    """Det konvekse omrisset rundt punktene."""
+    p = sorted(set((round(x, 2), round(y, 2)) for x, y in punkter))
+
+    def halvdel(rekke):
+        ut = []
+        for q in rekke:
+            while len(ut) >= 2 and (ut[-1][0] - ut[-2][0]) * (q[1] - ut[-2][1]) - (ut[-1][1] - ut[-2][1]) * (q[0] - ut[-2][0]) <= 0:
+                ut.pop()
+            ut.append(q)
+        return ut
+
+    return halvdel(p)[:-1] + halvdel(p[::-1])[:-1]
+
+
+def skaft_bredde(v):
+    """Halve bredden av skaftet i høyden v: smalest på midten og bredere mot enden."""
+    if v < 0.060:
+        return 0.0120 + 0.0052 * ((0.060 - v) / 0.060) ** 2
+    return 0.0120 + 0.0014 * ((v - 0.060) / 0.037) ** 2
+
+
+SKAFT_V = (0.004, 0.010, 0.018, 0.028, 0.040, 0.052, 0.064, 0.076, 0.088, 0.097)
+
+
+def skaft_omriss():
+    """Skaftet sett forfra, med en bue opp på bladet."""
+    hoyre = [(skaft_bredde(v), v) for v in SKAFT_V]
+    topp = [(skaft_bredde(0.097) * math.cos(math.radians(a)), 0.097 + 0.015 * math.sin(math.radians(a))) for a in range(10, 171, 10)]
+    venstre = [(-u, v) for u, v in reversed(hoyre)]
+    bunn = [(-0.0135, 0.0008), (-0.0070, -0.0006), (0.0070, -0.0006), (0.0135, 0.0008)]
+    return hoyre + topp + venstre + bunn
+
+
+def skaft_stripe(fra, til, topp=0.097):
+    """En stripe langs skaftet. fra og til er andeler av bredden: -1 er venstre kant, 1 er høyre."""
+    hoyder = [v for v in SKAFT_V if v < topp] + [topp]
+    return [(skaft_bredde(v) * fra, v) for v in hoyder] + [(skaft_bredde(v) * til, v) for v in reversed(hoyder)]
+
+
+def tt_racket():
+    """Racketen lener seg mot nettet. Enden av skaftet står på plata 10 cm foran nettet."""
+    return Racket((TT_RACKET_X, TT_NETT - 0.10, 0.008), math.atan2(TT_NETTHOYDE, 0.10), math.radians(-7))
+
+
+# Bladet er en ellipse som går over i halsen ned mot skaftet
+TT_BLAD = bue(0, 0.180, 0.0755, 0.080, -161, 161, n=72) + [(0.0150, 0.094), (-0.0150, 0.094)]
+
+
+def tt_ball():
+    """Ballen ligger inntil nettet, til høyre for racketen: midten i bildet, og radien."""
+    y, r = TT_NETT - 0.060, 0.020
+    cx, cy = tt(TT_BALL_X, y, r)
+    return cx, cy, TT_BRENNVIDDE * r / (y - TT_KAMERA[1])
+
+
+def tt_omriss():
+    """Omrisset av bladet, skaftet, ballen og nettbåndet, slik de ligger i bildet.
+    scripts/nettleser/banner_avstand.py måler avstanden fra dem til teksten på siden."""
+    rk = tt_racket()
+    skaft = skaft_omriss()
+    cx, cy, r = tt_ball()
+    topp = tt(0, TT_NETT, TT_NETTHOYDE)[1]
+    bunn = tt(0, TT_NETT, TT_NETTHOYDE - TT_BANDHOYDE)[1]
+    return {
+        "blad": rk.bilde(TT_BLAD),
+        "skaft": omriss(rk.bilde(skaft, -0.0115) + rk.bilde(skaft, 0.0115)),
+        "ball": [(cx + r * math.cos(math.radians(a)), cy + r * math.sin(math.radians(a))) for a in range(0, 360, 8)],
+        "band": [(0, topp), (W, topp), (W, bunn), (0, bunn)],
+    }
 
 
 def bordtennis():
     rnd = random.Random(7)
-    horisont = 470
+    y_topp = tt(0, TT_NETT, TT_NETTHOYDE)[1]
+    y_band = tt(0, TT_NETT, TT_NETTHOYDE - TT_BANDHOYDE)[1]
+    y_fot = tt(0, TT_NETT)[1]
+    # Sperrene står 6,5 m unna, og er like høye som bordet
+    y_sperre = TT_HORISONT + TT_BRENNVIDDE * TT_KAMERA[2] / 6.5
+    y_gulv = TT_HORISONT + TT_BRENNVIDDE * (TT_KAMERA[2] + 0.76) / 6.5
+
     defs = (
-        grad("vegg", [(0, "#0E1522", None), (0.62, "#232C3C", None), (1, "#2F3442", None)])
-        + grad("gulv", [(0, "#7A3238", None), (0.4, "#58222B", None), (1, "#2A0F17", None)])
-        + grad("plate", [(0, "#3391C8", None), (1, "#1A5B86", None)])
-        + grad("plateglans", [(0, "#FFFFFF", 0.20), (0.5, "#FFFFFF", 0.0), (1, "#FFFFFF", 0.0)], x1=0.2, y1=0, x2=0.6, y2=1)
-        + grad("stripe", [(0, "#FFFFFF", 0), (1, "#FFFFFF", 0.6)], x1=0, y1=0, x2=1, y2=0)
-        + grad("sperre", [(0, "#27477A", None), (1, "#172C4E", None)])
+        grad("vegg", [(0, "#0A0F1A", None), (1, "#182033", None)])
+        + grad("sperre", [(0, "#23427A", None), (0.5, "#172E5A", None), (1, "#10213F", None)])
+        + grad("gulv", [(0, "#4A1F2A", None), (1, "#2E111B", None)])
+        + grad("bakplate", [(0, "#4BA3D8", None), (1, "#2F84BC", None)])
+        + grad("plate", [(0, "#2E83BD", None), (0.5, "#22699C", None), (1, "#164A72", None)])
+        + radial("platelys", [(0, "#FFFFFF", 0.22), (0.5, "#FFFFFF", 0.06), (1, "#FFFFFF", 0)], cx="56%", cy="0%", r="72%")
+        + grad("nettband", [(0, "#FFFFFF", None), (0.55, "#F1F5FA", None), (1, "#C4D0DE", None)])
+        + '<pattern id="maske" width="14" height="14" patternUnits="userSpaceOnUse">'
+          '<path d="M0 0.5H14M0.5 0V14" stroke="#060A12" stroke-width="1.5" opacity="0.34" fill="none"/></pattern>'
+        + grad("gummi", [(0, "#F2505F", None), (0.5, "#D82D42", None), (1, "#A21A2C", None)], x1=0.1, y1=0, x2=0.9, y2=1)
+        + grad("gummiglans", [(0, "#FFFFFF", 0.30), (0.42, "#FFFFFF", 0.05), (1, "#FFFFFF", 0)], x1=0.05, y1=0, x2=0.7, y2=0.9)
+        + grad("tre", [(0, "#EBCB96", None), (1, "#C79C60", None)])
+        + grad("skaft", [(0, "#D9A465", None), (0.55, "#C68D4F", None), (1, "#A8733A", None)])
+        + radial("ball", [(0, "#FFD596", 1), (0.42, "#FFA23C", 1), (1, "#D56810", 1)], cx="36%", cy="30%", r="74%")
     )
-    o = [f'<rect width="{W}" height="{horisont}" fill="url(#vegg)"/>']
-    o.append(lyspunkter(rnd, 24, ["#FFC46B", "#67E8F9", "#F472B6", "#FFE4A8"], 130, 400))
-    # Lys i taket, to rekker: den bakre er mindre
-    for rad, (y, bredde, glod, styrke) in enumerate(((112, 54, 44, 0.26), (58, 92, 74, 0.34))):
-        antall = 9 if rad == 0 else 7
-        for i in range(antall):
-            x = W * (0.5 + (i - (antall - 1) / 2) * (0.118 if rad == 0 else 0.158))
-            o.append(f'<circle cx="{x:.0f}" cy="{y}" r="{glod}" fill="#FFE6B0" opacity="{styrke}" filter="url(#b24)"/>')
-            o.append(f'<rect x="{x - bredde / 2:.0f}" y="{y - bredde * 0.09:.0f}" width="{bredde}" height="{bredde * 0.18:.0f}" rx="{bredde * 0.09:.0f}" fill="#FFF6DC"/>')
-    # Lave sperrer langs veggen, som rundt bordene i en hall
-    for x in range(-40, W, 196):
-        o.append(f'<rect x="{x}" y="{horisont - 50}" width="188" height="52" rx="3" fill="url(#sperre)"/>')
-        o.append(f'<rect x="{x}" y="{horisont - 50}" width="188" height="3" fill="#4A72B5" opacity="0.8"/>')
-    # Gulv, med gjenskinn fra lysene
-    o.append(f'<rect y="{horisont}" width="{W}" height="{H - horisont}" fill="url(#gulv)"/>')
-    for i in range(7):
-        x = W * (0.5 + (i - 3) * 0.158)
-        o.append(f'<ellipse cx="{x:.0f}" cy="{horisont + 70}" rx="46" ry="62" fill="#FFE6B0" opacity="0.13" filter="url(#b24)"/>')
-    # Et bord lenger bak til venstre, litt uskarpt
-    bak = flate((170, 452), (470, 446), (540, 520), (96, 530))
-    o.append(f'<g opacity="0.72" filter="url(#b2)">{bord(bak, 5, 590, 0.5)}</g>')
-    # Bordet foran, sett litt fra venstre
-    f = flate((770, 424), (1310, 406), (1500, 600), (600, 640))
-    o.append(bord(f, 11, 770))
-    # Racket på bordet
-    rx, ry = f(0.80, 0.66)
-    o.append(
-        f'<g transform="translate({rx:.0f} {ry:.0f}) rotate(32)">'
-        '<ellipse cx="4" cy="9" rx="32" ry="20" fill="#06080F" opacity="0.4" filter="url(#b4)"/>'
-        '<rect x="20" y="-6" width="36" height="12" rx="5" fill="#B77A3F"/>'
-        '<rect x="20" y="-6" width="36" height="4" rx="2" fill="#D9A265"/>'
-        '<ellipse cx="0" cy="0" rx="30" ry="21" fill="#D7263D"/>'
-        '<ellipse cx="-7" cy="-6" rx="17" ry="9" fill="#F0566A" opacity="0.6"/>'
-        "</g>"
-    )
-    # Ballen i lufta, med fartsstripe
-    bx, by = f(0.60, -0.36)
-    sx, sy = f(0.42, 0.05)
-    o.append(f'<line x1="{sx:.0f}" y1="{sy:.0f}" x2="{bx:.0f}" y2="{by:.0f}" stroke="url(#stripe)" stroke-width="7" stroke-linecap="round" opacity="0.8"/>')
-    o.append(f'<circle cx="{bx:.0f}" cy="{by:.0f}" r="9.5" fill="#FFB05C"/>')
-    o.append(f'<circle cx="{bx - 3:.0f}" cy="{by - 3:.0f}" r="4" fill="#FFE2B8"/>')
+
+    o = [f'<rect width="{W}" height="{H}" fill="url(#vegg)"/>']
+    # Taklys og lyspunkter langt bak, helt uskarpe
+    for x, y, r, a in ((150, 52, 130, 0.30), (560, 30, 170, 0.40), (1010, 36, 170, 0.40), (1440, 56, 130, 0.30)):
+        o.append(f'<ellipse cx="{x}" cy="{y}" rx="{r}" ry="{r * 0.46:.0f}" fill="#FFE6BC" opacity="{a}" filter="url(#b40)"/>')
+    o.append(lyspunkter(rnd, 10, ["#FFC46B", "#93C5FD", "#F9A8D4", "#FFE4A8"], 34, y_sperre - 30, r0=16, r1=36, styrke=(0.08, 0.2)))
+    # Sperrene bak bordet og gulvet foran dem, uskarpt
+    bak = [f'<rect x="-60" y="{y_sperre:.0f}" width="{W + 120}" height="{y_gulv - y_sperre + 4:.0f}" fill="url(#sperre)"/>',
+           f'<rect x="-60" y="{y_sperre:.0f}" width="{W + 120}" height="6" fill="#7EA2DC" opacity="0.45"/>']
+    for x in range(-130, W + 200, 323):
+        bak.append(f'<rect x="{x}" y="{y_sperre:.0f}" width="7" height="{y_gulv - y_sperre:.0f}" fill="#081226" opacity="0.5"/>')
+    bak.append(f'<rect x="-60" y="{y_gulv:.0f}" width="{W + 120}" height="{y_fot - y_gulv + 30:.0f}" fill="url(#gulv)"/>')
+    o.append(f'<g filter="url(#b8)">{"".join(bak)}</g>')
+
+    # Den andre halvdelen av bordet, bak nettet
+    b, n, hb = TT_BAKKANT, TT_NETT, TT_HALV_BREDDE
+    annen = [f'<polygon points="{pkt(tt(-hb, b), tt(hb, b), tt(hb, n), tt(-hb, n))}" fill="url(#bakplate)"/>']
+    for x0, x1 in ((-hb, -hb + 0.02), (hb - 0.02, hb), (-0.0015, 0.0015)):
+        annen.append(f'<polygon points="{pkt(tt(x0, b), tt(x1, b), tt(x1, n), tt(x0, n))}" fill="#F4FAFF" opacity="0.9"/>')
+    annen.append(f'<polygon points="{pkt(tt(-hb, b), tt(hb, b), tt(hb, b - 0.02), tt(-hb, b - 0.02))}" fill="#F4FAFF" opacity="0.9"/>')
+    o.append(f'<g filter="url(#b2)">{"".join(annen)}</g>')
+
+    # Plata foran nettet, med lys fra taket og midtlinja
+    o.append(f'<rect x="0" y="{y_fot:.1f}" width="{W}" height="{H - y_fot:.1f}" fill="url(#plate)"/>')
+    o.append(f'<rect x="0" y="{y_fot:.1f}" width="{W}" height="{H - y_fot:.1f}" fill="url(#platelys)"/>')
+    naer = TT_KAMERA[1] + TT_BRENNVIDDE * TT_KAMERA[2] / (H + 40 - TT_HORISONT)  # der plata går ut av bildet nederst
+    o.append(f'<polygon points="{pkt(tt(-0.0015, n), tt(0.0015, n), tt(0.0015, naer), tt(-0.0015, naer))}" fill="#F4FAFF" opacity="0.9"/>')
+
+    # Nettet: masker, hvitt bånd øverst og skygge på plata
+    o.append(f'<rect x="-20" y="{y_fot - 3:.1f}" width="{W + 40}" height="24" fill="#06101C" opacity="0.4" filter="url(#b8)"/>')
+    o.append(f'<rect x="0" y="{y_band:.1f}" width="{W}" height="{y_fot - y_band:.1f}" fill="#0A1322" opacity="0.36"/>')
+    o.append(f'<rect x="0" y="{y_band:.1f}" width="{W}" height="{y_fot - y_band:.1f}" fill="url(#maske)"/>')
+    o.append(f'<rect x="0" y="{y_fot - 3:.1f}" width="{W}" height="3.2" fill="#070B14" opacity="0.75"/>')
+    o.append(f'<rect x="0" y="{y_band:.1f}" width="{W}" height="8" fill="#04080F" opacity="0.28"/>')
+    o.append(f'<rect x="0" y="{y_topp:.1f}" width="{W}" height="{y_band - y_topp:.1f}" fill="url(#nettband)"/>')
+
+    rk = tt_racket()
+    blad = TT_BLAD
+    gummi = [(u, v) for u, v in bue(0, 0.180, 0.0745, 0.079, -180, 180, n=120) if v >= 0.1135]
+    skaft = skaft_omriss()
+    fx, fy = tt(*rk.rom(0, 0, -0.0115))
+    o.append(f'<g filter="url(#b8)" opacity="0.5"><polygon points="{pkt(*rk.skygge(blad))}" fill="#030A14"/>'
+             f'<polygon points="{pkt(*rk.skygge(skaft))}" fill="#030A14"/></g>')
+    o.append(f'<ellipse cx="{fx + 8:.1f}" cy="{fy + 2:.1f}" rx="34" ry="8" fill="#030A14" opacity="0.55" filter="url(#b4)"/>')
+    # Kanten av bladet: svart gummi bak og tre i midten
+    o.append(f'<polygon points="{pkt(*rk.bilde(blad, -0.0055))}" fill="#15171D"/>')
+    o.append(f'<polygon points="{pkt(*rk.bilde(blad))}" fill="url(#tre)"/>')
+    # Rød gummi foran, med rett kant nederst der skaftet begynner
+    o.append(f'<polygon points="{pkt(*rk.bilde(gummi, 0.002))}" fill="url(#gummi)"/>')
+    o.append(f'<polygon points="{pkt(*rk.bilde(gummi, 0.002))}" fill="url(#gummiglans)"/>')
+    glans = bue(-0.020, 0.212, 0.034, 0.026, -180, 180, n=40)
+    o.append(f'<polygon points="{pkt(*rk.bilde(glans, 0.002))}" fill="#FFFFFF" opacity="0.13" filter="url(#b14)"/>')
+    # Skaftet: sidene først, så forsiden med en mørkere stripe i midten
+    o.append(f'<polygon points="{pkt(*omriss(rk.bilde(skaft, -0.0115) + rk.bilde(skaft, 0.0115)))}" fill="#4A2A12"/>')
+    o.append(f'<polygon points="{pkt(*rk.bilde(skaft, 0.0115))}" fill="url(#skaft)"/>')
+    # Lys kant mot lyset, mørk kant på den andre siden, og en mørkere list i midten
+    for fra, til, farge, styrke, topp in ((-1, -0.66, "#F6D9A6", 0.6, 0.097), (0.6, 1, "#5E3718", 0.6, 0.097), (-0.27, 0.27, "#8B4A24", 0.92, 0.106)):
+        o.append(f'<polygon points="{pkt(*rk.bilde(skaft_stripe(fra, til, topp), 0.0115))}" fill="{farge}" opacity="{styrke}"/>')
+    o.append(f'<polygon points="{pkt(*rk.bilde(skaft_stripe(-0.27, -0.17, 0.106), 0.0115))}" fill="#C27A45" opacity="0.8"/>')
+
+    # Ballen ligger inntil nettet
+    cx, cy, r = tt_ball()
+    o.append(f'<ellipse cx="{cx + r * 0.46:.1f}" cy="{cy + r * 0.92:.1f}" rx="{r * 1.1:.1f}" ry="{r * 0.34:.1f}" fill="#030A14" opacity="0.5" filter="url(#b4)"/>')
+    o.append(f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r:.1f}" fill="url(#ball)"/>')
+    o.append(f'<ellipse cx="{cx - r * 0.36:.1f}" cy="{cy - r * 0.42:.1f}" rx="{r * 0.24:.1f}" ry="{r * 0.15:.1f}" fill="#FFFFFF" opacity="0.8" transform="rotate(-36 {cx - r * 0.36:.1f} {cy - r * 0.42:.1f})"/>')
     return svg(defs, "".join(o))
 
 

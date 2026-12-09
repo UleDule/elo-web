@@ -1,6 +1,6 @@
 import { FLOW, TONE_INDEX, light, type Tone } from '@/app/site/colors'
 import type { SportSlug } from '@/app/site/config'
-import { BANNER_FOCUS, SPORT_CAST, appStrings } from './data'
+import { BANNER_FOCUS, BANNER_ZOOM, SPORT_CAST, appStrings } from './data'
 import { poppins } from './fonts'
 import { SportBoard } from './SportBoard'
 
@@ -35,6 +35,7 @@ export function SportPhone({
         title={title}
         banner={`/banners/${sport}.svg`}
         bannerFocus={BANNER_FOCUS[sport]}
+        bannerZoom={BANNER_ZOOM[sport]}
         players={players}
         label={label}
       />

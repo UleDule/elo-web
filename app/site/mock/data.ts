@@ -37,10 +37,18 @@ export const SPORT_CAST: Record<SportSlug, DemoPlayer[]> = {
 
 /** Utsnittet av banneret som vises i toppen av scoreboardet (object-position) */
 export const BANNER_FOCUS: Record<SportSlug, string> = {
-  'table-tennis': '50% 66%',
+  'table-tennis': '50% 62%',
   foosball: '50% 52%',
   darts: '50% 44%',
   pool: '50% 58%',
+}
+
+/**
+ * Forstørring av banneret i telefonen, for idretter der motivet ellers havner bak
+ * kamerahullet. origin er punktet i bildet som står i ro (transform-origin).
+ */
+export const BANNER_ZOOM: Partial<Record<SportSlug, { scale: number; origin: string }>> = {
+  'table-tennis': { scale: 1.3, origin: '3% 28%' },
 }
 
 export type AppStrings = {

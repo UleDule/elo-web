@@ -448,6 +448,75 @@ a.site-card:hover,
     linear-gradient(90deg, rgba(18, 10, 36, 0.94) 0%, rgba(18, 10, 36, 0.74) 36%, rgba(18, 10, 36, 0.2) 68%, rgba(18, 10, 36, 0.42) 100%),
     linear-gradient(180deg, rgba(184, 90, 255, 0.3), rgba(110, 75, 215, 0.26));
 }
+/* Bordtennis: nettet legger seg bak overskriften, og racketen står til høyre for den.
+   Over 1793 vokser bildet med bredden. Da holder 43% nettbåndet i ro over brødsmulestien. */
+.sport-band[data-sport='table-tennis'] img {
+  top: -21%;
+  height: 121%;
+  object-position: 53% 43%;
+}
+/* Fra 2160 vokser ikke bildet mer, ellers når racketen opp i menyen. Det står midt på
+   siden og tones ut mot sidene. */
+@media (min-width: 2160px) {
+  .sport-band[data-sport='table-tennis'] img {
+    left: calc(50% - 1166px);
+    width: 2332px;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  }
+}
+/* Én kolonne: racketen og ballen står til høyre for teksten */
+@media (max-width: 1023px) {
+  .sport-band[data-sport='table-tennis'] img {
+    top: -20%;
+    height: 108%;
+    object-position: 5% 50%;
+  }
+}
+/* Under 900 vises bildet mindre, så racketen får plass mellom menyen og ingressen med
+   nettbåndet rett under brødsmulestien. Bildet slutter før stripa, så masken toner det
+   helt ut der. Bevegelsen i bakgrunnen forstørrer bildet rundt racketen, så den står
+   nesten stille i forhold til teksten. */
+@media (max-width: 899px) {
+  .sport-band[data-sport='table-tennis'] {
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 83%);
+    mask-image: linear-gradient(180deg, #000 0%, #000 52%, transparent 83%);
+  }
+  .sport-band[data-sport='table-tennis'] img {
+    top: -16.5%;
+    height: 100%;
+    transform-origin: 80% 60%;
+  }
+}
+/* Under 768 er stripa lavere */
+@media (max-width: 767px) {
+  .sport-band[data-sport='table-tennis'] img {
+    top: -13.4%;
+  }
+}
+/* Telefon: teksten går over hele bredden, så racketen stikker inn fra høyre kant */
+@media (max-width: 639px) {
+  .sport-band[data-sport='table-tennis'] img {
+    top: -16.7%;
+    object-position: 32% 50%;
+  }
+  /* Den franske overskriften fyller hele linja, så der står racketen lenger ut */
+  :lang(fr) .sport-band[data-sport='table-tennis'] img {
+    object-position: 24% 50%;
+  }
+}
+/* Ballen ligger til høyre for racketen. Til det er plass til hele ballen, står bildet
+   slik at den havner like utenfor høyre kant. Ellers stikker en flik av den inn. */
+@media (max-width: 519px) {
+  .sport-band[data-sport='table-tennis'] img {
+    object-position: max(32%, calc(100% + 22.2rem)) 50%;
+  }
+}
+@media (max-width: 559px) {
+  :lang(fr) .sport-band[data-sport='table-tennis'] img {
+    object-position: max(24%, calc(100% + 22.2rem)) 50%;
+  }
+}
 @keyframes band-drift {
   from { transform: translate3d(-1.2%, -0.6%, 0) scale(1); }
   to { transform: translate3d(1.2%, 0.8%, 0) scale(1.05); }

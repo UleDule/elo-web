@@ -21,10 +21,9 @@ const TONES: Record<SportSlug, Tone> = {
   pool: 'gold',
 }
 
-// Utsnittet av banneret bak toppen av siden. Bordtennishallen er forstørret, så
-// taklysene i bildet ikke havner bak menyen.
-const BAND: Record<SportSlug, React.CSSProperties> = {
-  'table-tennis': { objectPosition: '62% 50%', top: '-36%', height: '140%' },
+// Utsnittet av banneret bak toppen av siden. Bordtennis har sitt eget i site.css,
+// fordi utsnittet er ulikt på smal og bred skjerm.
+const BAND: Partial<Record<SportSlug, React.CSSProperties>> = {
   foosball: { objectPosition: '50% 30%' },
   darts: { objectPosition: '60% 45%' },
   pool: { objectPosition: '60% 20%' },
@@ -58,7 +57,7 @@ export function SportPage({ locale, sport }: { locale: Locale; sport: SportSlug 
       />
 
       {/* Banneret bak toppen av siden */}
-      <div className="sport-band" aria-hidden="true">
+      <div className="sport-band" data-sport={sport} aria-hidden="true">
         {/* eslint-disable-next-line @next/next/no-img-element -- SVG, sendes som den er */}
         <img src={`/banners/${sport}.svg`} alt="" style={BAND[sport]} />
       </div>

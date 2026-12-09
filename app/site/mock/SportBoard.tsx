@@ -73,6 +73,7 @@ export function SportBoard({
   title,
   banner,
   bannerFocus,
+  bannerZoom,
   players,
   label,
 }: {
@@ -80,6 +81,8 @@ export function SportBoard({
   /** Adressen til bannerbildet */
   banner: string
   bannerFocus: string
+  /** Forstørring av banneret, når motivet ellers havner bak kamerahullet */
+  bannerZoom?: { scale: number; origin: string }
   players: DemoPlayer[]
   /** Beskrivelsen skjermlesere får i stedet for den tegnede skjermen */
   label: string
@@ -123,7 +126,16 @@ export function SportBoard({
     <div ref={ref} className="mock-phone" role="img" aria-label={label}>
       <div className="mock-screen">
         <div className="app-header">
-          <img className="app-banner" src={banner} alt="" style={{ objectPosition: bannerFocus }} />
+          <img
+            className="app-banner"
+            src={banner}
+            alt=""
+            style={{
+              objectPosition: bannerFocus,
+              transform: bannerZoom ? `scale(${bannerZoom.scale})` : undefined,
+              transformOrigin: bannerZoom?.origin,
+            }}
+          />
           <span className="app-banner-tint" />
           <ChevronIcon className="app-header-icon" style={{ left: '1.2em' }} />
           <div className="app-title-box">
