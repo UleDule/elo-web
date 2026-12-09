@@ -44,7 +44,7 @@ export const ko: Dictionary = {
     padel: '파델',
     darts: '다트',
     foosball: '테이블 축구',
-    fifa: 'FIFA',
+    fifa: '축구 게임',
     smash_bros: '스매시브라더스',
     badminton: '배드민턴',
     pool: '포켓볼',

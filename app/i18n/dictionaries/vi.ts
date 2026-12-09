@@ -44,7 +44,7 @@ export const vi: Dictionary = {
     padel: 'Padel',
     darts: 'Phi tiêu',
     foosball: 'Bi lắc',
-    fifa: 'FIFA',
+    fifa: 'Game bóng đá',
     smash_bros: 'Smash Bros',
     badminton: 'Cầu lông',
     pool: 'Bi-a lỗ',

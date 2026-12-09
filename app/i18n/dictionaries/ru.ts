@@ -63,7 +63,7 @@ export const ru: Dictionary = {
     padel: 'Падел',
     darts: 'Дартс',
     foosball: 'Настольный футбол',
-    fifa: 'FIFA',
+    fifa: 'Футбольная видеоигра',
     smash_bros: 'Smash Bros',
     badminton: 'Бадминтон',
     pool: 'Пул',

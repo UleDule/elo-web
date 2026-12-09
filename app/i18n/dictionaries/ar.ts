@@ -87,7 +87,7 @@ export const ar: Dictionary = {
     padel: 'البادل',
     darts: 'دارتس',
     foosball: 'كرة الطاولة',
-    fifa: 'FIFA',
+    fifa: 'لعبة كرة قدم',
     smash_bros: 'سماش بروس',
     badminton: 'الريشة الطائرة',
     pool: 'البلياردو الأمريكي',

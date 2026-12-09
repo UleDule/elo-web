@@ -45,7 +45,7 @@ export const id: Dictionary = {
     padel: 'Padel',
     darts: 'Darts',
     foosball: 'Foosball',
-    fifa: 'FIFA',
+    fifa: 'Game sepak bola',
     smash_bros: 'Smash Bros',
     badminton: 'Bulu tangkis',
     pool: 'Pool',
