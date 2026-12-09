@@ -45,7 +45,7 @@ export const sq: Dictionary = {
     padel: 'Padel',
     darts: 'Darts',
     foosball: 'Kalçeto',
-    fifa: 'Lojë futbolli',
+    fifa: 'FIFA',
     smash_bros: 'Smash Bros',
     badminton: 'Badminton',
     pool: 'Pool',

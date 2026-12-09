@@ -44,7 +44,7 @@ export const ja: Dictionary = {
     padel: 'パデル',
     darts: 'ダーツ',
     foosball: 'テーブルサッカー',
-    fifa: 'サッカーゲーム',
+    fifa: 'FIFA',
     smash_bros: 'スマブラ',
     badminton: 'バドミントン',
     pool: 'プールビリヤード',
