@@ -31,7 +31,7 @@ export const sq: SiteContent = {
     learn: {
       heading: 'Mëso më shumë',
       eloTitle: 'Si funksionon vlerësimi ELO',
-      eloBody: "Shpjegim me figura që mund t'i provosh vetë, K-faktori dhe një kalkulator që llogarit njësoj si aplikacioni.",
+      eloBody: "Si llogaritet ELO, figura që mund t'i provosh vetë dhe një kalkulator për ndeshjet e tua.",
       sportsHeading: 'ELO Rankings për sportin tënd',
     },
     footer: {
@@ -50,7 +50,7 @@ export const sq: SiteContent = {
 
   elo: {
     meta: {
-      title: 'Sistemi i vlerësimit ELO: shpjegim dhe kalkulator',
+      title: 'Çfarë është vlerësimi ELO? Shpjegim dhe kalkulator',
       description:
         'Vlerësimi ELO tregon sa i mirë është një lojtar në krahasim me të tjerët. Shiko si lëvizin pikët, çfarë bën K-faktori dhe nga vjen sistemi. Me kalkulator.',
     },
@@ -84,12 +84,11 @@ export const sq: SiteContent = {
       h2: 'Si lëvizin pikët',
       body: [
         'Pas çdo ndeshjeje, rezultati krahasohet me parashikimin. Fituesi merr pikë, dhe humbësi jep po aq. Nëse favoriti bëri atë që pritej, lëvizin pak pikë. Nëse fitoi ai që është më poshtë në renditje, lëvizin shumë.',
-        'Kështu numri korrigjohet vetë. Nëse vlerësimi yt është tepër i ulët, fiton më shpesh nga sa pritet dhe ngjitesh. Nëse është tepër i lartë, humb pikë derisa të jetë i saktë. Pas disa ndeshjesh, secili gjendet pak a shumë aty ku i takon.',
-        'Prandaj ka rëndësi kë mposht. Një fitore kundër më të mirit të grupit jep shumë pikë, një fitore kundër një fillestari pothuajse asnjë.',
+        'Kështu numri korrigjohet vetë. Nëse vlerësimi yt është tepër i ulët, fiton më shpesh nga sa pritet dhe ngjitesh. Nëse është tepër i lartë, humb pikë. Sa më shumë ndeshje të luani, aq më afër vendit që i takon shkon secili.',
       ],
     },
     formula: {
-      h2: 'Formula',
+      h2: 'Formula ELO',
       intro: 'Llogaritja bëhet në dy hapa. Së pari, nga diferenca e vlerësimeve llogaritet rezultati i pritur. Pastaj vlerësimi përshtatet sipas asaj që ndodhi në të vërtetë.',
       expectedLabel: 'Rezultati i pritur',
       expected: 'E = 1 / (1 + 10^((vlerësimi i kundërshtarit − vlerësimi yt) / 400))',
@@ -130,10 +129,10 @@ export const sq: SiteContent = {
       winChance: 'Shanset për fitore',
       newRating: 'Vlerësimi i ri',
       change: 'Ndryshimi',
-      note: 'Shanset për fitore janë rezultati i pritur nga formula më sipër. Në Doubles, përdor mesataren e vlerësimeve të secilit ekip.',
+      note: 'Shanset për fitore janë rezultati i pritur nga formula më sipër, ku barazimi llogaritet si gjysmë fitoreje. Në Doubles, përdor mesataren e vlerësimeve të secilit ekip.',
     },
     good: {
-      h2: 'Mirë të dihet',
+      h2: 'ELO fillestar, barazimi dhe Doubles',
       items: [
         {
           h3: 'ELO fillestar',
@@ -163,15 +162,14 @@ export const sq: SiteContent = {
       recognized: {
         h3: 'Pse i besohet kaq shumë?',
         body: [
-          'Sistemi është i thjeshtë: një formulë e vetme, dhe një ndeshje mund ta llogaritësh me një makinë llogaritëse xhepi. Megjithatë, ai merr parasysh me kë luan, tregon paraprakisht si pritet të shkojë një ndeshje dhe korrigjohet vetë kur një lojtar bëhet më i mirë ose më i dobët.',
           'Në shah, ky numër është bërë pika e referimit. Titujt varen prej tij: titulli Mjeshtër i Madh kërkon, ndër të tjera, një vlerësim prej 2500.',
         ],
       },
       today: {
         h3: 'Shumë përtej fushës së shahut',
         body: [
-          'Sot i njëjti parim përdoret në tenis, futboll, basketboll, bilardo, lojëra tavoline dhe e-sport. Renditja botërore e futbollit për meshkuj mbështetet në ELO që nga viti 2018, dhe po kështu edhe renditja e femrave. Në Gjermani, të gjithë lojtarët aktivë të tenisit të tavolinës kanë një vlerësim të ngjashëm që nga viti 2011.',
-          'Në internet kjo është bërë gjë e përditshme. Faqet e shahut dhe shumë lojëra online përdorin variante të sistemit për matchmaking: të vënë përballë dikujt që është pak a shumë po aq i mirë sa ti.',
+          'Sot i njëjti parim përdoret në futboll, basketboll, bilardo, lojëra tavoline dhe e-sport. Renditja botërore e futbollit për meshkuj mbështetet në ELO që nga viti 2018, dhe po kështu edhe renditja e femrave. Në Gjermani, të gjithë lojtarët aktivë të tenisit të tavolinës kanë një vlerësim të ngjashëm që nga viti 2011.',
+          'Faqet e shahut dhe shumë lojëra online përdorin variante të sistemit për matchmaking: të vënë përballë dikujt që është pak a shumë po aq i mirë sa ti.',
         ],
       },
       hallPhoto: {
@@ -194,7 +192,7 @@ export const sq: SiteContent = {
         },
         {
           q: 'A duhet të luajnë të gjithë të njëjtin numër ndeshjesh?',
-          a: 'Jo. Pikët varen nga kundërshtari dhe nga rezultati, jo nga numri i ndeshjeve që ke luajtur. Prandaj ELO funksionon mirë në grupe ku disa luajnë më shpesh se të tjerët.',
+          a: 'Jo. Pikët varen nga kundërshtari dhe nga rezultati, jo nga numri i ndeshjeve që ke luajtur. Prandaj ELO funksionon mirë në grupe ku disa luajnë më shpesh se të tjerët. Megjithatë, vlerësimi i dikujt që ka luajtur pak ndeshje është më pak i sigurt.',
         },
         {
           q: 'A është ELO njësoj si tabela e një kampionati?',
@@ -231,7 +229,7 @@ export const sq: SiteContent = {
       },
       curve: {
         title: 'Nga diferenca e vlerësimeve te shanset për fitore',
-        caption: 'Formula e rezultatit të pritur, si grafik. Lëviz rrëshqitësin. Pikët janë llogaritur me K-faktor 32.',
+        caption: 'Lëviz rrëshqitësin dhe shiko si e ndryshon diferenca e vlerësimeve shansin për fitore. Pikët janë llogaritur me K-faktor 32.',
         slider: 'Diferenca e vlerësimeve',
         above: 'Ke {n} pikë më shumë se kundërshtari',
         below: 'Ke {n} pikë më pak se kundërshtari',
@@ -256,11 +254,11 @@ export const sq: SiteContent = {
       origin: [
         {
           year: '1960',
-          text: 'Federata amerikane e shahut fillon ta përdorë sistemin. Shumë shpejt ai shihet si më i drejtë dhe më i saktë se i vjetri.',
+          text: 'Federata amerikane e shahut fillon ta përdorë sistemin. Ai zëvendëson sistemin e vjetër të pikëve.',
         },
         {
           year: '1970',
-          text: 'Federata ndërkombëtare e shahut bën të njëjtën gjë. Deri në mesin e viteve 1980, Elo i llogarit numrat vetë.',
+          text: 'Federata ndërkombëtare e shahut bën të njëjtën gjë. Për shumë vite, Elo i llogarit numrat vetë.',
         },
         { year: 'Sot', text: 'Numri përdoret në sporte dhe lojëra në mbarë botën, nga shahu dhe futbolli deri tek e-sporti.' },
       ],
@@ -279,7 +277,7 @@ export const sq: SiteContent = {
 
   leaderboard: {
     meta: {
-      title: 'Krijo një listë renditjeje me ELO në shfletues',
+      title: 'Krijo falas një renditje me ELO në shfletues',
       description:
         'Krijo një listë renditjeje direkt në shfletues. Shto lojtarë, regjistro ndeshje dhe shiko tabelën e llogaritur me ELO. Pa llogari, dhe lista ruhet vetëm te ti.',
     },
@@ -422,7 +420,7 @@ export const sq: SiteContent = {
           items: [
             {
               title: 'Shumë ndeshje të shkurtra',
-              body: 'Në tenisin e tavolinës, një mbrëmje sjell shumë rezultate. ELO i përdor të gjitha, prandaj renditja bëhet shpejt e saktë.',
+              body: 'Në tenisin e tavolinës, një mbrëmje sjell shumë rezultate. ELO i përdor të gjitha, prandaj renditja merr formë shpejt.',
             },
             {
               title: 'Nuk ka problem nëse disa luajnë më rrallë',
@@ -430,7 +428,7 @@ export const sq: SiteContent = {
             },
             {
               title: 'Ia vlen të sfidosh',
-              body: 'Fitorja kundër dikujt më lart në renditje jep më së shumti pikë. Kështu ka më shumë ndeshje të barabarta dhe më pak diskutime se kush është vërtet më i miri.',
+              body: 'Fitorja kundër dikujt më lart në renditje jep më së shumti pikë, dhe humbja kundër tij kushton pak.',
             },
           ],
         },
@@ -455,7 +453,7 @@ export const sq: SiteContent = {
           {
             h2: 'Në klub',
             body: [
-              'Një renditje e brendshme i lidh mbrëmjet e stërvitjes me njëra-tjetrën. Lojtarët shohin kë duhet të sfidojnë, dhe anëtarët e rinj e gjejnë shpejt nivelin e tyre.',
+              'Me një renditje të brendshme, lojtarët ndjekin përparimin e tyre gjatë sezonit. Ata shohin kë duhet të sfidojnë, dhe anëtarët e rinj e gjejnë nivelin e tyre.',
               'Ti vendos kush mund të regjistrojë ndeshje: të gjithë anëtarët, ose vetëm ata që e menaxhojnë tabelën. Kur mbaron sezoni, i shpall tre vendet e para në bisedë dhe e nis nga e para.',
             ],
           },
@@ -501,7 +499,7 @@ export const sq: SiteContent = {
             'Krijo një renditje ELO për futboll tavoline (kalçeto). Regjistro ndeshje në pak sekonda, Singles dhe Doubles, dhe ndërro partner sa herë të duash.',
         },
         headline: { pre: 'Renditje për', big: 'futboll tavoline', post: '' },
-        lead: 'Futbolli i tavolinës (kalçeto ose bilardino) luhet zakonisht dy kundër dy, çdo herë me partner tjetër. Megjithatë, ELO Rankings i jep çdo lojtari vlerësimin e vet. Tabela është në cloud, prandaj renditja përditësohet në kohë reale te të gjithë anëtarët.',
+        lead: 'Futbolli i tavolinës (kalçeto ose bilardino) luhet shpesh dy kundër dy, shpeshherë duke ndërruar partner nga një ndeshje në tjetrën. Megjithatë, ELO Rankings i jep çdo lojtari vlerësimin e vet. Tabela është në cloud, prandaj renditja përditësohet në kohë reale te të gjithë anëtarët.',
         why: {
           h2: 'Pse ELO është i përshtatshëm për futboll tavoline',
           items: [
@@ -531,7 +529,7 @@ export const sq: SiteContent = {
           {
             h2: 'Në zyrë',
             body: [
-              'Me një renditje, tavolina bëhet më shumë se një mënyrë për të kaluar kohën. Biseda e tabelës përdoret për të caktuar ndeshje, dhe mund të marrësh njoftim kur dikush të kalon.',
+              'Renditja tregon kush prin, edhe për ata që nuk ishin te ndeshja e drekës. Biseda e tabelës përdoret për të caktuar ndeshje, dhe mund të marrësh njoftim kur dikush të kalon.',
             ],
           },
         ],

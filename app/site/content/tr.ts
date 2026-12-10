@@ -32,7 +32,7 @@ export const tr: SiteContent = {
     learn: {
       heading: 'Daha fazlasını öğren',
       eloTitle: 'ELO sistemi nasıl çalışır?',
-      eloBody: 'Kendin deneyebileceğin grafiklerle anlatım, K faktörü ve uygulamayla aynı hesabı yapan bir hesaplama aracı.',
+      eloBody: 'ELO nasıl hesaplanır, kendin deneyebileceğin grafikler ve maçların için bir hesaplama aracı.',
       sportsHeading: 'Senin sporun için ELO Rankings',
     },
     footer: {
@@ -85,8 +85,7 @@ export const tr: SiteContent = {
       h2: 'Puanlar nasıl el değiştirir?',
       body: [
         'Her maçtan sonra sonuç, tahminle karşılaştırılır. Kazanan puan alır, kaybeden de aynı miktarda puan kaybeder. Favori bekleneni yaptıysa az puan el değiştirir. Düşük puanlı olan kazandıysa çok puan el değiştirir.',
-        'Sayı böylece kendi kendini düzeltir. ELO puanın olması gerekenden düşükse beklenenden sık kazanır ve yükselirsin. Fazla yüksekse, yerine oturana kadar puan kaybedersin. Birkaç maçtan sonra herkes aşağı yukarı ait olduğu yerdedir.',
-        'Kimi yendiğin bu yüzden önemlidir. Grubun en iyisini yenmek çok puan getirir, yeni başlayan birini yenmek ise neredeyse hiç getirmez.',
+        'Sayı böylece kendi kendini düzeltir. ELO puanın olması gerekenden düşükse beklenenden sık kazanır ve yükselirsin. Fazla yüksekse puan kaybedersin. Ne kadar çok maç oynarsanız, herkes ait olduğu yere o kadar yaklaşır.',
       ],
     },
     formula: {
@@ -131,10 +130,10 @@ export const tr: SiteContent = {
       winChance: 'Kazanma şansı',
       newRating: 'Yeni puan',
       change: 'Değişim',
-      note: 'Kazanma şansı, yukarıdaki formüldeki beklenen sonuçtur. Çiftlerde her takımın puan ortalamasını kullan.',
+      note: 'Kazanma şansı, yukarıdaki formüldeki beklenen sonuçtur. Beraberlik yarım galibiyet sayılır. Çiftlerde her takımın puan ortalamasını kullan.',
     },
     good: {
-      h2: 'Bilmekte fayda var',
+      h2: 'Başlangıç puanı, beraberlik ve çiftler',
       items: [
         {
           h3: 'Başlangıç ELO puanı',
@@ -164,15 +163,14 @@ export const tr: SiteContent = {
       recognized: {
         h3: 'Neden bu kadar kabul görüyor?',
         body: [
-          'Sistem basittir: tek bir formül vardır ve bir maçın hesabını cep hesap makinesiyle yapabilirsin. Yine de kiminle oynadığını hesaba katar, bir maçın nasıl gitmesinin beklendiğini önceden söyler ve bir oyuncu geliştiğinde ya da gerilediğinde kendini düzeltir.',
           'Satrançta bu sayı ölçünün ta kendisi oldu. Unvanlar ona bağlıdır: büyükusta unvanı için, başka koşulların yanında, 2500 ELO puanı gerekir.',
         ],
       },
       today: {
         h3: 'Satranç tahtasının çok ötesinde',
         body: [
-          "Bugün aynı ilke teniste, futbolda, basketbolda, bilardoda, kutu oyunlarında ve e-sporda kullanılıyor. Futbolda erkekler dünya sıralaması 2018'den beri ELO'ya dayanıyor, kadınlar sıralaması da öyle. Almanya'da masa tenisinde her aktif oyuncunun 2011'den beri benzer bir puanı var.",
-          'İnternette bu artık sıradan bir şey. Satranç siteleri ve birçok çevrimiçi oyun, eşleştirme için sistemin farklı türevlerini kullanır: seninle aşağı yukarı aynı seviyedeki biriyle eşleşirsin.',
+          "Bugün aynı ilke futbolda, basketbolda, bilardoda, kutu oyunlarında ve e-sporda kullanılıyor. Futbolda erkekler dünya sıralaması 2018'den beri ELO'ya dayanıyor, kadınlar sıralaması da öyle. Almanya'da masa tenisinde her aktif oyuncunun 2011'den beri benzer bir puanı var.",
+          'Satranç siteleri ve birçok çevrimiçi oyun, eşleştirme için sistemin farklı türevlerini kullanır: seninle aşağı yukarı aynı seviyedeki biriyle eşleşirsin.',
         ],
       },
       hallPhoto: {
@@ -195,7 +193,7 @@ export const tr: SiteContent = {
         },
         {
           q: 'Herkesin aynı sayıda maç yapması gerekir mi?',
-          a: 'Hayır. Puanlar kaç maç yaptığına değil, kiminle oynadığına ve sonucun ne olduğuna bağlıdır. Bu yüzden ELO, bazılarının diğerlerinden daha sık oynadığı gruplarda iyi çalışır.',
+          a: 'Hayır. Puanlar kaç maç yaptığına değil, kiminle oynadığına ve sonucun ne olduğuna bağlıdır. Bu yüzden ELO, bazılarının diğerlerinden daha sık oynadığı gruplarda iyi çalışır. Yine de az maç oynamış birinin puanı daha az güvenilirdir.',
         },
         {
           q: 'ELO, klasik puan tablosuyla aynı şey mi?',
@@ -232,7 +230,7 @@ export const tr: SiteContent = {
       },
       curve: {
         title: 'Puan farkından kazanma şansına',
-        caption: 'Beklenen sonuç formülünün grafiği. Kaydırıcıyı sürükle. Puanlar, K faktörü 32 alınarak hesaplandı.',
+        caption: 'Kaydırıcıyı sürükle ve puan farkının kazanma şansını nasıl değiştirdiğini gör. Puanlar, K faktörü 32 alınarak hesaplandı.',
         slider: 'Puan farkı',
         above: 'Rakibinden {n} puan öndesin',
         below: 'Rakibinden {n} puan geridesin',
@@ -257,11 +255,11 @@ export const tr: SiteContent = {
       origin: [
         {
           year: '1960',
-          text: 'ABD Satranç Federasyonu sistemi kullanmaya başlar. Sistem kısa sürede eskisinden hem daha adil hem de daha isabetli sayılır.',
+          text: 'ABD Satranç Federasyonu sistemi kullanmaya başlar. Eski puan sisteminin yerini alır.',
         },
         {
           year: '1970',
-          text: "Uluslararası Satranç Federasyonu da aynı yolu izler. 1980'lerin ortasına kadar sayıları Elo kendisi hesaplar.",
+          text: "Uluslararası Satranç Federasyonu da aynı yolu izler. Uzun yıllar boyunca sayıları Elo kendisi hesaplar.",
         },
         { year: 'Bugün', text: 'Bu sayı, satrançtan futbola ve e-spora kadar dünyanın her yerinde spor ve oyunlarda kullanılıyor.' },
       ],
@@ -280,7 +278,7 @@ export const tr: SiteContent = {
 
   leaderboard: {
     meta: {
-      title: 'ELO sıralama tablosu oluştur, doğrudan tarayıcıda',
+      title: 'Ücretsiz ELO sıralama tablosu, tarayıcıda oluştur',
       description:
         'Doğrudan tarayıcıda sıralama tablosu oluştur. Oyuncuları ekle, maçları kaydet, sıralamayı ELO hesaplasın. Hesap gerekmez, liste sadece sende kalır.',
     },
@@ -423,7 +421,7 @@ export const tr: SiteContent = {
           items: [
             {
               title: 'Çok sayıda kısa maç',
-              body: 'Masa tenisinde bir akşamda pek çok sonuç çıkar. ELO her birini kullanır, bu yüzden sıralama kısa sürede isabetli olur.',
+              body: 'Masa tenisinde bir akşamda pek çok sonuç çıkar. ELO her birini kullanır, bu yüzden sıralama kısa sürede şekillenir.',
             },
             {
               title: 'Düzensiz katılım sorun değil',
@@ -431,7 +429,7 @@ export const tr: SiteContent = {
             },
             {
               title: 'Meydan okumak kazandırır',
-              body: 'En çok puanı, sıralamada senden yukarıdaki birini yenmek getirir. Böylece daha çok dengeli maç oynanır, kimin gerçekten en iyi olduğu da daha az tartışılır.',
+              body: 'En çok puanı, sıralamada senden yukarıdaki birini yenmek getirir. Ona kaybetmek ise az puana mal olur.',
             },
           ],
         },
@@ -456,7 +454,7 @@ export const tr: SiteContent = {
           {
             h2: 'Kulüpte',
             body: [
-              'Kulüp içi bir sıralama, antrenman akşamlarını birbirine bağlar. Oyuncular kime meydan okuyacağını görür, yeni üyeler de seviyesini çabucak bulur.',
+              'Kulüp içi bir sıralamayla oyuncular sezon boyunca kendi gelişimlerini takip eder. Kime meydan okuyacaklarını görürler, yeni üyeler de seviyesini bulur.',
               'Maçları kimin kaydedebileceğine sen karar verirsin: tüm üyeler ya da sadece sıralamayı yönetenler. Sezon bitince ilk üçü sohbette duyurur ve sıfırdan başlarsın.',
             ],
           },
@@ -502,7 +500,7 @@ export const tr: SiteContent = {
             'Langırt için ELO sıralaması oluştur. Tekler ve çiftler maçlarını saniyeler içinde kaydet, takım arkadaşını dilediğin gibi değiştir, masanın en iyisini gör.',
         },
         headline: { pre: '', big: 'Langırt', post: 'için ELO sıralaması' },
-        lead: 'Langırt (masa futbolu) en çok ikiye iki oynanır ve takımlar her seferinde değişir. ELO Rankings yine de her oyuncuya kendi ELO puanını verir. Sıralama bulutta olduğu için gruptaki herkesin telefonunda canlı olarak güncellenir.',
+        lead: 'Langırt (masa futbolu) çoğu zaman ikiye iki oynanır ve takım arkadaşları sık sık değişir. ELO Rankings yine de her oyuncuya kendi ELO puanını verir. Sıralama bulutta olduğu için gruptaki herkesin telefonunda canlı olarak güncellenir.',
         why: {
           h2: 'ELO langırta neden uygun?',
           items: [
@@ -532,7 +530,7 @@ export const tr: SiteContent = {
           {
             h2: 'Ofiste',
             body: [
-              'Sıralama olunca langırt masası, sadece vakit geçirilen bir yer olmaktan çıkar. Maçları sıralamanın sohbetinde ayarlarsın, biri seni geçtiğinde de bildirim alabilirsin.',
+              'Sıralama, öğle arasındaki maçı kaçıranlara bile kimin önde olduğunu gösterir. Maçları sıralamanın sohbetinde ayarlarsın, biri seni geçtiğinde de bildirim alabilirsin.',
             ],
           },
         ],

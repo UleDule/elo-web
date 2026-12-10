@@ -33,7 +33,7 @@ export const vi: SiteContent = {
     learn: {
       heading: 'Tìm hiểu thêm',
       eloTitle: 'Cách tính điểm ELO',
-      eloBody: 'Giải thích kèm hình minh họa bạn có thể tự thử, hệ số K và công cụ tính ELO theo đúng cách ứng dụng tính.',
+      eloBody: 'Cách tính ELO, hình minh họa bạn có thể tự thử và công cụ tính cho các trận của bạn.',
       sportsHeading: 'ELO Rankings cho môn bạn chơi',
     },
     footer: {
@@ -86,8 +86,7 @@ export const vi: SiteContent = {
       h2: 'Điểm được cộng trừ thế nào',
       body: [
         'Sau mỗi trận, kết quả được so với dự đoán. Người thắng được cộng điểm, người thua bị trừ đúng số điểm đó. Nếu cửa trên thắng đúng như dự đoán, số điểm cộng trừ sẽ ít. Nếu cửa dưới thắng, số điểm cộng trừ sẽ nhiều.',
-        'Nhờ vậy, con số tự điều chỉnh cho đúng. Nếu ELO của bạn quá thấp, bạn sẽ thắng nhiều hơn dự đoán và tăng hạng. Nếu quá cao, bạn sẽ mất điểm cho đến khi con số đúng với thực lực. Sau vài trận, ai cũng về gần đúng vị trí của mình.',
-        'Vì thế, bạn thắng ai mới là điều quan trọng. Thắng người giỏi nhất nhóm được nhiều điểm, còn thắng một người mới chơi thì gần như không được điểm nào.',
+        'Nhờ vậy, con số tự điều chỉnh cho đúng. Nếu ELO của bạn quá thấp, bạn sẽ thắng nhiều hơn dự đoán và tăng hạng. Nếu quá cao, bạn sẽ mất điểm. Càng chơi nhiều trận, mỗi người càng tiến gần vị trí đúng của mình.',
       ],
     },
     formula: {
@@ -132,10 +131,10 @@ export const vi: SiteContent = {
       winChance: 'Cơ hội thắng',
       newRating: 'ELO mới',
       change: 'Thay đổi',
-      note: 'Cơ hội thắng chính là kết quả dự đoán trong công thức ở trên. Với trận 2v2, hãy dùng ELO trung bình của mỗi đội.',
+      note: 'Cơ hội thắng chính là kết quả dự đoán trong công thức ở trên, trong đó trận hòa được tính là nửa trận thắng. Với trận 2v2, hãy dùng ELO trung bình của mỗi đội.',
     },
     good: {
-      h2: 'Những điều nên biết',
+      h2: 'ELO khởi đầu, trận hòa và trận 2v2',
       items: [
         {
           h3: 'ELO khởi đầu',
@@ -165,15 +164,14 @@ export const vi: SiteContent = {
       recognized: {
         h3: 'Vì sao ELO được công nhận rộng rãi?',
         body: [
-          'Hệ thống này đơn giản: chỉ một công thức, và bạn có thể tính một trận bằng máy tính bỏ túi. Dù vậy, nó vẫn tính đến việc bạn gặp ai, dự đoán trước một trận sẽ diễn ra thế nào, và tự điều chỉnh khi một người chơi tiến bộ hay sa sút.',
           'Trong cờ vua, con số này đã trở thành thước đo chuẩn. Các danh hiệu đều gắn với nó: danh hiệu Đại kiện tướng đòi hỏi ELO 2500, cùng một số điều kiện khác.',
         ],
       },
       today: {
         h3: 'Vượt xa khỏi bàn cờ',
         body: [
-          'Ngày nay, nguyên tắc này được dùng trong quần vợt, bóng đá, bóng rổ, bida, board game và thể thao điện tử. Bảng xếp hạng bóng đá nam thế giới được tính dựa trên ELO từ năm 2018, và bảng xếp hạng bóng đá nữ cũng vậy. Ở Đức, mọi vận động viên bóng bàn đang thi đấu đều có một chỉ số tương tự từ năm 2011.',
-          'Trên mạng, chuyện này giờ đã quá quen thuộc. Các trang cờ vua và nhiều game online dùng các biến thể của hệ thống này để ghép trận: bạn được xếp gặp một người có trình độ gần bằng mình.',
+          'Ngày nay, nguyên tắc này được dùng trong bóng đá, bóng rổ, bida, board game và thể thao điện tử. Bảng xếp hạng bóng đá nam thế giới được tính dựa trên ELO từ năm 2018, và bảng xếp hạng bóng đá nữ cũng vậy. Ở Đức, mọi vận động viên bóng bàn đang thi đấu đều có một chỉ số tương tự từ năm 2011.',
+          'Các trang cờ vua và nhiều game online dùng các biến thể của hệ thống này để ghép trận: bạn được xếp gặp một người có trình độ gần bằng mình.',
         ],
       },
       hallPhoto: {
@@ -196,7 +194,7 @@ export const vi: SiteContent = {
         },
         {
           q: 'Mọi người có cần chơi số trận bằng nhau không?',
-          a: 'Không. Điểm phụ thuộc vào việc bạn gặp ai và kết quả ra sao, chứ không phụ thuộc vào số trận bạn đã chơi. Vì vậy ELO rất hợp với những nhóm có người chơi nhiều, người chơi ít.',
+          a: 'Không. Điểm phụ thuộc vào việc bạn gặp ai và kết quả ra sao, chứ không phụ thuộc vào số trận bạn đã chơi. Vì vậy ELO rất hợp với những nhóm có người chơi nhiều, người chơi ít. Tuy vậy, ELO của người mới chơi ít trận vẫn chưa thật chính xác.',
         },
         {
           q: 'ELO có giống bảng xếp hạng thông thường không?',
@@ -233,7 +231,7 @@ export const vi: SiteContent = {
       },
       curve: {
         title: 'Từ chênh lệch ELO đến cơ hội thắng',
-        caption: 'Công thức tính kết quả dự đoán, vẽ thành đường cong. Hãy kéo thanh trượt. Điểm được tính với hệ số K bằng 32.',
+        caption: 'Hãy kéo thanh trượt để xem chênh lệch ELO thay đổi cơ hội thắng ra sao. Điểm được tính với hệ số K bằng 32.',
         slider: 'Chênh lệch ELO',
         above: 'Bạn hơn đối thủ {n} điểm',
         below: 'Bạn kém đối thủ {n} điểm',
@@ -258,11 +256,11 @@ export const vi: SiteContent = {
       origin: [
         {
           year: '1960',
-          text: 'Liên đoàn Cờ vua Mỹ bắt đầu dùng hệ thống này. Hệ thống mới nhanh chóng được xem là công bằng hơn và chính xác hơn hệ thống cũ.',
+          text: 'Liên đoàn Cờ vua Mỹ bắt đầu dùng hệ thống này. Hệ thống này thay thế cách tính điểm cũ.',
         },
         {
           year: '1970',
-          text: 'Liên đoàn Cờ vua Thế giới làm theo. Cho đến giữa thập niên 1980, Elo vẫn tự tay tính các con số.',
+          text: 'Liên đoàn Cờ vua Thế giới làm theo. Trong nhiều năm, Elo vẫn tự tay tính các con số.',
         },
         { year: 'Ngày nay', text: 'Con số này được dùng trong các môn thể thao và trò chơi trên khắp thế giới, từ cờ vua, bóng đá đến thể thao điện tử.' },
       ],
@@ -424,7 +422,7 @@ export const vi: SiteContent = {
           items: [
             {
               title: 'Nhiều trận ngắn',
-              body: 'Chỉ một buổi tối chơi bóng bàn đã có rất nhiều kết quả. ELO tính đến từng kết quả đó, nên bảng xếp hạng nhanh chóng phản ánh đúng thực lực.',
+              body: 'Chỉ một buổi tối chơi bóng bàn đã có rất nhiều kết quả. ELO tính đến từng kết quả đó, nên bảng xếp hạng nhanh chóng thành hình.',
             },
             {
               title: 'Chơi không đều cũng không sao',
@@ -432,7 +430,7 @@ export const vi: SiteContent = {
             },
             {
               title: 'Thách đấu là có lợi',
-              body: 'Thắng người xếp trên mình được nhiều điểm nhất. Nhờ vậy có thêm nhiều trận cân sức, và bớt tranh cãi xem ai mới thật sự giỏi nhất.',
+              body: 'Thắng người xếp trên mình được nhiều điểm nhất, còn thua họ thì mất rất ít.',
             },
           ],
         },
@@ -457,7 +455,7 @@ export const vi: SiteContent = {
           {
             h2: 'Ở câu lạc bộ',
             body: [
-              'Có bảng xếp hạng nội bộ, các buổi tập không còn rời rạc nữa. Người chơi biết mình nên thách đấu ai, còn thành viên mới nhanh chóng tìm được vị trí đúng với trình độ của mình.',
+              'Có bảng xếp hạng nội bộ, người chơi theo dõi được sự tiến bộ của mình suốt mùa giải. Họ biết mình nên thách đấu ai, còn thành viên mới tìm được vị trí đúng với trình độ của mình.',
               'Bạn tự quyết định ai được ghi kết quả: tất cả thành viên, hoặc chỉ những người quản lý bảng xếp hạng. Khi mùa giải kết thúc, bạn thông báo top 3 trong chat rồi bắt đầu lại.',
             ],
           },
@@ -503,7 +501,7 @@ export const vi: SiteContent = {
             'Tạo bảng xếp hạng ELO cho bi lắc (banh bàn). Ghi kết quả trong vài giây, cả 1v1 và 2v2, thoải mái đổi đồng đội, và xem ai chơi hay nhất.',
         },
         headline: { pre: 'Bảng xếp hạng', big: 'bi lắc', post: '' },
-        lead: 'Bi lắc (foosball, còn gọi là banh bàn) thường được chơi hai đấu hai, mỗi lần lại đổi đồng đội. Dù vậy, ELO Rankings vẫn cho mỗi người chơi một điểm ELO riêng. Bảng xếp hạng được lưu trên đám mây, nên thứ hạng được cập nhật theo thời gian thực cho mọi người trong bảng.',
+        lead: 'Bi lắc (foosball, còn gọi là banh bàn) thường được chơi hai đấu hai, và nhiều khi đổi đồng đội sau mỗi trận. Dù vậy, ELO Rankings vẫn cho mỗi người chơi một điểm ELO riêng. Bảng xếp hạng được lưu trên đám mây, nên thứ hạng được cập nhật theo thời gian thực cho mọi người trong bảng.',
         why: {
           h2: 'Vì sao ELO hợp với bi lắc',
           items: [
@@ -533,7 +531,7 @@ export const vi: SiteContent = {
           {
             h2: 'Ở công ty',
             body: [
-              'Có bảng xếp hạng, bàn bi lắc không còn chỉ là trò giết thời gian. Mọi người dùng cuộc trò chuyện của bảng xếp hạng để hẹn trận, và bạn có thể nhận thông báo khi có người vượt qua bạn.',
+              'Bảng xếp hạng cho thấy ai đang dẫn đầu, kể cả với người vắng mặt ở trận giờ nghỉ trưa. Mọi người dùng cuộc trò chuyện của bảng xếp hạng để hẹn trận, và bạn có thể nhận thông báo khi có người vượt qua bạn.',
             ],
           },
         ],

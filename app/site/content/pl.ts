@@ -35,7 +35,7 @@ export const pl: SiteContent = {
     learn: {
       heading: 'Dowiedz się więcej',
       eloTitle: 'Jak działa ranking ELO',
-      eloBody: 'Wyjaśnienie z interaktywnymi wykresami, współczynnik K i kalkulator, który liczy tak samo jak aplikacja.',
+      eloBody: 'Jak liczy się ELO, wykresy do samodzielnego sprawdzenia i kalkulator do twoich meczów.',
       sportsHeading: 'ELO Rankings w twojej dyscyplinie',
     },
     footer: {
@@ -88,12 +88,11 @@ export const pl: SiteContent = {
       h2: 'Jak wędrują punkty',
       body: [
         'Po każdym meczu wynik porównuje się z prognozą. Zwycięzca dostaje punkty, a przegrany traci dokładnie tyle samo. Jeśli faworyt zrobił swoje, wędruje niewiele punktów. Jeśli wygrał gracz niżej notowany, wędruje ich dużo.',
-        'Dzięki temu liczba sama się koryguje. Jeśli twoje ELO jest za niskie, wygrywasz częściej, niż wynika z prognozy, i idziesz w górę. Jeśli jest za wysokie, tracisz punkty, aż zacznie się zgadzać. Po kilku meczach każdy jest mniej więcej tam, gdzie jego miejsce.',
-        'Dlatego liczy się to, kogo pokonasz. Wygrana z najlepszym w grupie daje dużo punktów, a wygrana z początkującym prawie nic.',
+        'Dzięki temu liczba sama się koryguje. Jeśli twoje ELO jest za niskie, wygrywasz częściej, niż wynika z prognozy, i idziesz w górę. Jeśli jest za wysokie, tracisz punkty. Im więcej meczów gracie, tym bliżej swojego miejsca jest każdy.',
       ],
     },
     formula: {
-      h2: 'Wzór',
+      h2: 'Wzór ELO',
       intro: 'Obliczenia mają dwa kroki. Najpierw z różnicy ELO wylicza się oczekiwany wynik. Potem ELO zmienia się zależnie od tego, co naprawdę się wydarzyło.',
       expectedLabel: 'Oczekiwany wynik',
       expected: 'E = 1 / (1 + 10^((ELO przeciwnika − twoje ELO) / 400))',
@@ -102,7 +101,7 @@ export const pl: SiteContent = {
       legend: [
         'Wynik to 1 za wygraną, 0,5 za remis i 0 za porażkę.',
         'E to liczba od 0 do 1. Jeśli E wynosi 0,64, według prognozy zdobędziesz 64 procent punktów.',
-        'K to współczynnik K. Określa, ile może zmienić jeden mecz.',
+        'K to współczynnik K. Określa, o ile jeden mecz może zmienić ELO.',
         '400 to stała skala: jeśli masz o 400 punktów więcej niż przeciwnik, według prognozy wygrasz mniej więcej dziesięć meczów na jedenaście.',
       ],
     },
@@ -134,10 +133,10 @@ export const pl: SiteContent = {
       winChance: 'Szansa na wygraną',
       newRating: 'Nowe ELO',
       change: 'Zmiana',
-      note: 'Szansa na wygraną to oczekiwany wynik ze wzoru powyżej. W deblu wpisz średnie ELO każdej drużyny.',
+      note: 'Szansa na wygraną to oczekiwany wynik ze wzoru powyżej, przy czym remis liczy się jak pół wygranej. W deblu wpisz średnie ELO każdej drużyny.',
     },
     good: {
-      h2: 'Warto wiedzieć',
+      h2: 'Startowe ELO, remisy i debel',
       items: [
         {
           h3: 'Startowe ELO',
@@ -167,15 +166,14 @@ export const pl: SiteContent = {
       recognized: {
         h3: 'Dlaczego ten system jest tak ceniony?',
         body: [
-          'System jest prosty: jeden wzór, a mecz policzysz na kieszonkowym kalkulatorze. Mimo to uwzględnia, z kim grasz, z góry mówi, jak mecz powinien się potoczyć, i sam się koryguje, kiedy gracz zaczyna grać lepiej albo gorzej.',
           'W szachach ta liczba stała się podstawową miarą siły gry. Zależą od niej tytuły: tytuł arcymistrza wymaga między innymi ELO na poziomie 2500.',
         ],
       },
       today: {
         h3: 'Daleko poza szachownicą',
         body: [
-          'Dziś ta sama zasada działa w tenisie, piłce nożnej, koszykówce, bilardzie, grach planszowych i e-sporcie. Światowy ranking piłkarski mężczyzn opiera się na ELO od 2018 roku, a ranking kobiet też z niego korzysta. W niemieckim tenisie stołowym od 2011 roku każdy aktywny zawodnik ma liczbę wyliczaną w podobny sposób.',
-          'W sieci to już codzienność. Serwisy szachowe i wiele gier online używają odmian tego systemu do matchmakingu: dostajesz przeciwnika, który gra mniej więcej tak dobrze jak ty.',
+          'Dziś ta sama zasada działa w piłce nożnej, koszykówce, bilardzie, grach planszowych i e-sporcie. Światowy ranking piłkarski mężczyzn opiera się na ELO od 2018 roku, a ranking kobiet też z niego korzysta. W niemieckim tenisie stołowym od 2011 roku każdy aktywny zawodnik ma liczbę wyliczaną w podobny sposób.',
+          'Serwisy szachowe i wiele gier online używają odmian tego systemu do matchmakingu: dostajesz przeciwnika, który gra mniej więcej tak dobrze jak ty.',
         ],
       },
       hallPhoto: {
@@ -198,7 +196,7 @@ export const pl: SiteContent = {
         },
         {
           q: 'Czy wszyscy muszą rozegrać tyle samo meczów?',
-          a: 'Nie. Punkty zależą od tego, z kim grasz i jak ci idzie, a nie od liczby rozegranych meczów. Dlatego ELO dobrze się sprawdza w grupach, w których jedni grają częściej niż inni.',
+          a: 'Nie. Punkty zależą od tego, z kim grasz i jak ci idzie, a nie od liczby rozegranych meczów. Dlatego ELO dobrze się sprawdza w grupach, w których jedni grają częściej niż inni. ELO kogoś, kto rozegrał mało meczów, jest jednak mniej pewne.',
         },
         {
           q: 'Czy ELO to to samo co zwykła tabela?',
@@ -235,7 +233,7 @@ export const pl: SiteContent = {
       },
       curve: {
         title: 'Od różnicy ELO do szansy na wygraną',
-        caption: 'Wzór na oczekiwany wynik w postaci wykresu. Przesuń suwak. Punkty policzono przy współczynniku K równym 32.',
+        caption: 'Przesuń suwak i zobacz, jak różnica ELO zmienia szansę na wygraną. Punkty policzono przy współczynniku K równym 32.',
         slider: 'Różnica ELO',
         above: 'Masz o {n} pkt więcej niż przeciwnik',
         below: 'Masz o {n} pkt mniej niż przeciwnik',
@@ -260,11 +258,11 @@ export const pl: SiteContent = {
       origin: [
         {
           year: '1960',
-          text: 'Amerykańska federacja szachowa wprowadza system. Szybko zostaje uznany za sprawiedliwszy i dokładniejszy od starego.',
+          text: 'Amerykańska federacja szachowa wprowadza system. Zastępuje dawny system punktowy.',
         },
         {
           year: '1970',
-          text: 'W jej ślady idzie Międzynarodowa Federacja Szachowa. Do połowy lat osiemdziesiątych Elo sam prowadzi obliczenia.',
+          text: 'W jej ślady idzie Międzynarodowa Federacja Szachowa. Przez wiele lat Elo sam prowadzi obliczenia.',
         },
         { year: 'Dziś', text: 'Z tej liczby korzystają sporty i gry na całym świecie, od szachów i piłki nożnej po e-sport.' },
       ],
@@ -283,7 +281,7 @@ export const pl: SiteContent = {
 
   leaderboard: {
     meta: {
-      title: 'Stwórz własny ranking ELO w przeglądarce',
+      title: 'Stwórz darmowy ranking ELO w przeglądarce',
       description:
         'Stwórz ranking prosto w przeglądarce. Dodaj graczy, rejestruj mecze i zobacz tabelę liczoną według ELO. Bez konta, a ranking zapisuje się tylko u ciebie.',
     },
@@ -426,7 +424,7 @@ export const pl: SiteContent = {
           items: [
             {
               title: 'Dużo krótkich meczów',
-              body: 'W tenisie stołowym jeden wieczór daje wiele wyników. ELO korzysta z każdego z nich, więc ranking szybko staje się trafny.',
+              body: 'W tenisie stołowym jeden wieczór daje wiele wyników. ELO korzysta z każdego z nich, więc ranking szybko nabiera kształtu.',
             },
             {
               title: 'Nierówna frekwencja to nie problem',
@@ -434,7 +432,7 @@ export const pl: SiteContent = {
             },
             {
               title: 'Opłaca się grać z lepszymi',
-              body: 'Najwięcej daje wygrana z kimś, kto jest wyżej w rankingu. Dzięki temu jest więcej wyrównanych meczów i mniej gadania o tym, kto naprawdę jest najlepszy.',
+              body: 'Najwięcej daje wygrana z kimś, kto jest wyżej w rankingu, a porażka z nim kosztuje niewiele.',
             },
           ],
         },
@@ -459,7 +457,7 @@ export const pl: SiteContent = {
           {
             h2: 'W klubie',
             body: [
-              'Klubowy ranking spina kolejne treningi w całość. Gracze widzą, komu warto rzucić wyzwanie, a nowi członkowie szybko znajdują swój poziom.',
+              'Dzięki klubowemu rankingowi gracze śledzą swoje postępy przez cały sezon. Widzą, komu warto rzucić wyzwanie, a nowi członkowie znajdują swój poziom.',
               'To ty decydujesz, kto może rejestrować mecze: wszyscy członkowie albo tylko osoby zarządzające tablicą. Na koniec sezonu ogłaszasz top 3 na czacie i zaczynasz od nowa.',
             ],
           },
@@ -505,7 +503,7 @@ export const pl: SiteContent = {
             'Stwórz ranking ELO w piłkarzykach. Rejestruj mecze w kilka sekund: singiel i debel z dowolną zmianą partnerów. Zobacz, kto jest najlepszy przy stole.',
         },
         headline: { pre: '', big: 'piłkarzyki', post: 'z rankingiem ELO' },
-        lead: 'W piłkarzyki (futbol stołowy) gra się najchętniej dwóch na dwóch, za każdym razem z innym partnerem. Mimo to w ELO Rankings każdy gracz ma własne ELO. Tablica jest w chmurze, więc ranking aktualizuje się na żywo u wszystkich graczy.',
+        lead: 'W piłkarzyki (futbol stołowy) gra się często dwóch na dwóch, nieraz zmieniając partnera z meczu na mecz. Mimo to w ELO Rankings każdy gracz ma własne ELO. Tablica jest w chmurze, więc ranking aktualizuje się na żywo u wszystkich graczy.',
         why: {
           h2: 'Dlaczego ELO pasuje do piłkarzyków',
           items: [
@@ -535,7 +533,7 @@ export const pl: SiteContent = {
           {
             h2: 'W biurze',
             body: [
-              'Z rankingiem stół to coś więcej niż sposób na zabicie czasu. Na czacie tablicy umówisz się na mecz, a gdy ktoś cię wyprzedzi, możesz dostać powiadomienie.',
+              'Ranking pokazuje, kto prowadzi, także tym, których nie było przy meczu w przerwie na lunch. Na czacie tablicy umówisz się na mecz, a gdy ktoś cię wyprzedzi, możesz dostać powiadomienie.',
             ],
           },
         ],

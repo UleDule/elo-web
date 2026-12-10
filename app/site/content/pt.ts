@@ -33,7 +33,7 @@ export const pt: SiteContent = {
     learn: {
       heading: 'Saiba mais',
       eloTitle: 'Como funciona o rating ELO',
-      eloBody: 'Explicação com gráficos interativos, o K-Factor e uma calculadora que faz a mesma conta do app.',
+      eloBody: 'Como o ELO é calculado, gráficos para você testar e uma calculadora para suas partidas.',
       sportsHeading: 'ELO Rankings para o seu esporte',
     },
     footer: {
@@ -52,7 +52,7 @@ export const pt: SiteContent = {
 
   elo: {
     meta: {
-      title: 'Rating ELO explicado, com calculadora',
+      title: 'O que é rating ELO? Explicação e calculadora',
       description:
         'O rating ELO mostra o nível de um jogador em relação aos outros. Entenda como os pontos mudam de mãos, o K-Factor e a origem do sistema, e teste a calculadora.',
     },
@@ -86,12 +86,11 @@ export const pt: SiteContent = {
       h2: 'Como os pontos mudam de mãos',
       body: [
         'Depois de cada partida, o resultado é comparado com a previsão. O vencedor ganha pontos, e o perdedor perde a mesma quantidade. Se o favorito fez o que se esperava, poucos pontos mudam de mãos. Se quem venceu foi o jogador de ELO mais baixo, são muitos.',
-        'É assim que o número se corrige sozinho. Se o seu ELO está baixo demais, você vence mais do que o esperado e sobe. Se está alto demais, você perde pontos até ele ficar no lugar certo. Depois de algumas partidas, cada um está mais ou menos onde deveria estar.',
-        'Por isso importa de quem você ganha. Uma vitória contra o melhor do grupo rende muitos pontos. Uma vitória contra um iniciante, quase nenhum.',
+        'É assim que o número se corrige sozinho. Se o seu ELO está baixo demais, você vence mais do que o esperado e sobe. Se está alto demais, você perde pontos. Quanto mais partidas vocês jogam, mais perto cada um fica de onde deveria estar.',
       ],
     },
     formula: {
-      h2: 'A fórmula',
+      h2: 'A fórmula do ELO',
       intro: 'A conta tem duas etapas. Primeiro, o resultado esperado é calculado a partir da diferença de ELO. Depois, o ELO é ajustado de acordo com o que realmente aconteceu.',
       expectedLabel: 'Resultado esperado',
       expected: 'E = 1 / (1 + 10^((ELO do adversário − seu ELO) / 400))',
@@ -132,10 +131,10 @@ export const pt: SiteContent = {
       winChance: 'Chance de vitória',
       newRating: 'Novo ELO',
       change: 'Variação',
-      note: 'A chance de vitória é o resultado esperado da fórmula acima. Em duplas, use a média do ELO de cada time.',
+      note: 'A chance de vitória é o resultado esperado da fórmula acima, com o empate contando como meia vitória. Em duplas, use a média do ELO de cada time.',
     },
     good: {
-      h2: 'Bom saber',
+      h2: 'ELO inicial, empate e duplas',
       items: [
         {
           h3: 'ELO inicial',
@@ -165,15 +164,14 @@ export const pt: SiteContent = {
       recognized: {
         h3: 'Por que o sistema é tão respeitado?',
         body: [
-          'O sistema é simples: uma fórmula só, e dá para calcular uma partida numa calculadora de bolso. Mesmo assim, ele leva em conta quem você enfrenta, diz de antemão como se espera que a partida termine e se corrige sozinho quando um jogador melhora ou piora.',
           'No xadrez, o número virou a própria régua. Os títulos dependem dele: o de Grande Mestre exige, entre outras coisas, um ELO de 2500.',
         ],
       },
       today: {
         h3: 'Muito além do tabuleiro',
         body: [
-          'Hoje o mesmo princípio é usado no tênis, no futebol, no basquete, no bilhar, nos jogos de tabuleiro e nos e-sports. O ranking mundial masculino de futebol se baseia no ELO desde 2018, e o feminino faz o mesmo. No tênis de mesa alemão, todos os jogadores ativos têm um número parecido desde 2011.',
-          'Na internet, isso virou rotina. Sites de xadrez e muitos jogos online usam variações do sistema no matchmaking: você enfrenta alguém mais ou menos do seu nível.',
+          'Hoje o mesmo princípio é usado no futebol, no basquete, no bilhar, nos jogos de tabuleiro e nos e-sports. O ranking mundial masculino de futebol se baseia no ELO desde 2018, e o feminino faz o mesmo. No tênis de mesa alemão, todos os jogadores ativos têm um número parecido desde 2011.',
+          'Sites de xadrez e muitos jogos online usam variações do sistema no matchmaking: você enfrenta alguém mais ou menos do seu nível.',
         ],
       },
       hallPhoto: {
@@ -196,7 +194,7 @@ export const pt: SiteContent = {
         },
         {
           q: 'Todos precisam jogar o mesmo número de partidas?',
-          a: 'Não. Os pontos dependem de quem você enfrenta e do resultado, não de quantas partidas você jogou. Por isso o ELO funciona bem em grupos em que uns jogam mais do que outros.',
+          a: 'Não. Os pontos dependem de quem você enfrenta e do resultado, não de quantas partidas você jogou. Por isso o ELO funciona bem em grupos em que uns jogam mais do que outros. Mas o ELO de quem jogou poucas partidas é menos confiável.',
         },
         {
           q: 'O ELO é igual a uma tabela de classificação comum?',
@@ -233,7 +231,7 @@ export const pt: SiteContent = {
       },
       curve: {
         title: 'Da diferença de ELO à chance de vitória',
-        caption: 'A fórmula do resultado esperado em forma de gráfico. Arraste o controle deslizante. Os pontos são calculados com K-Factor 32.',
+        caption: 'Arraste o controle deslizante e veja como a diferença de ELO muda a chance de vitória. Os pontos são calculados com K-Factor 32.',
         slider: 'Diferença de ELO',
         above: 'Você tem {n} pontos a mais que o adversário',
         below: 'Você tem {n} pontos a menos que o adversário',
@@ -258,11 +256,11 @@ export const pt: SiteContent = {
       origin: [
         {
           year: '1960',
-          text: 'A Federação de Xadrez dos Estados Unidos adota o sistema. Em pouco tempo, ele passa a ser visto como mais justo e mais preciso que o antigo.',
+          text: 'A Federação de Xadrez dos Estados Unidos adota o sistema. Ele substitui o antigo sistema de pontos.',
         },
         {
           year: '1970',
-          text: 'A Federação Internacional de Xadrez segue o mesmo caminho. Até meados dos anos 1980, é o próprio Elo quem calcula os números.',
+          text: 'A Federação Internacional de Xadrez segue o mesmo caminho. Durante muitos anos, é o próprio Elo quem calcula os números.',
         },
         { year: 'Hoje', text: 'O número é usado em esportes e jogos no mundo inteiro, do xadrez e do futebol aos e-sports.' },
       ],
@@ -424,7 +422,7 @@ export const pt: SiteContent = {
           items: [
             {
               title: 'Muitas partidas curtas',
-              body: 'No tênis de mesa, uma noite rende muitos resultados. O ELO aproveita cada um deles, e o ranking logo fica confiável.',
+              body: 'No tênis de mesa, uma noite rende muitos resultados. O ELO aproveita cada um deles, e o ranking logo toma forma.',
             },
             {
               title: 'Presença irregular não é problema',
@@ -432,7 +430,7 @@ export const pt: SiteContent = {
             },
             {
               title: 'Desafiar compensa',
-              body: 'Uma vitória contra alguém acima de você no ranking é a que mais rende. Isso traz mais partidas equilibradas e menos discussão sobre quem é o melhor de verdade.',
+              body: 'Uma vitória contra alguém acima de você no ranking é a que mais rende, e perder para essa pessoa custa pouco.',
             },
           ],
         },
@@ -457,7 +455,7 @@ export const pt: SiteContent = {
           {
             h2: 'No clube',
             body: [
-              'Com um ranking interno, os treinos ganham um fio condutor. Os jogadores veem quem devem desafiar, e os novos membros logo encontram o seu nível.',
+              'Com um ranking interno, cada jogador acompanha a própria evolução ao longo da temporada. Eles veem quem devem desafiar, e os novos membros encontram o seu nível.',
               'Você decide quem pode registrar partidas: todos os membros ou só quem administra o placar. Quando a temporada termina, você anuncia o top 3 no chat e começa de novo.',
             ],
           },
@@ -503,7 +501,7 @@ export const pt: SiteContent = {
             'Crie um ranking ELO de pebolim. Registre partidas em segundos, simples e duplas com troca livre de parceiro, e veja quem é o melhor na mesa.',
         },
         headline: { pre: 'Ranking de', big: 'pebolim', post: '' },
-        lead: 'O pebolim (ou totó, dependendo da região) costuma ser jogado dois contra dois, com parceiros diferentes a cada vez. Mesmo assim, o ELO Rankings dá a cada jogador seu próprio ELO. O placar fica na nuvem, então o ranking é atualizado em tempo real para todos os participantes.',
+        lead: 'O pebolim (ou totó, dependendo da região) costuma ser jogado dois contra dois, muitas vezes trocando de parceiro a cada partida. Mesmo assim, o ELO Rankings dá a cada jogador seu próprio ELO. O placar fica na nuvem, então o ranking é atualizado em tempo real para todos os participantes.',
         why: {
           h2: 'Por que o ELO combina com o pebolim',
           items: [
@@ -533,7 +531,7 @@ export const pt: SiteContent = {
           {
             h2: 'No trabalho',
             body: [
-              'Com um ranking, a mesa de pebolim vira mais do que um passatempo. O chat do placar serve para marcar partidas, e você pode receber uma notificação quando alguém te ultrapassar.',
+              'O ranking mostra quem está na frente, até para quem não estava na partida do almoço. O chat do placar serve para marcar partidas, e você pode receber uma notificação quando alguém te ultrapassar.',
             ],
           },
         ],

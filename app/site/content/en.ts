@@ -26,7 +26,7 @@ export const en: SiteContent = {
     learn: {
       heading: 'Learn more',
       eloTitle: 'How ELO rating works',
-      eloBody: 'A plain explanation with figures you can try, the K-factor, and a calculator that matches the app.',
+      eloBody: 'See how ELO is calculated, try the figures yourself and work out matches with the calculator.',
       sportsHeading: 'ELO Rankings for your sport',
     },
     footer: {
@@ -45,7 +45,7 @@ export const en: SiteContent = {
 
   elo: {
     meta: {
-      title: 'ELO Rating Explained, with Calculator',
+      title: 'What Is an ELO Rating? Explanation and Calculator',
       description:
         'An ELO rating shows how good a player is compared with others. See how points move, what the K-factor does and where the system comes from. Try the calculator.',
     },
@@ -79,12 +79,11 @@ export const en: SiteContent = {
       h2: 'How the points move',
       body: [
         'After each match, the result is compared with the prediction. The winner gains points, and the loser gives up the same number. When the favorite does what was expected, few points move. When the lower-rated player wins, many do.',
-        'This is how the number corrects itself. If your rating is too low, you win more often than expected and climb. If it is too high, you lose points until it fits. After a few matches, everyone sits about where they belong.',
-        'That is why it matters who you beat. A win against the best player in the group is worth a lot of points, a win against a beginner almost none.',
+        'This is how the number corrects itself. If your rating is too low, you win more often than expected and climb. If it is too high, you lose points. The more matches you play, the closer everyone gets to where they belong.',
       ],
     },
     formula: {
-      h2: 'The formula',
+      h2: 'The ELO formula',
       intro: 'The calculation has two steps. First the expected result is worked out from the rating difference. Then the rating is adjusted based on what actually happened.',
       expectedLabel: 'Expected result',
       expected: 'E = 1 / (1 + 10^((opponent rating − your rating) / 400))',
@@ -93,7 +92,7 @@ export const en: SiteContent = {
       legend: [
         'Result is 1 for a win, 0.5 for a draw and 0 for a loss.',
         'E is a number between 0 and 1. A value of 0.64 means you are expected to take 64 percent of the points.',
-        'K is the K-factor. It decides how much a single match can move.',
+        'K is the K-factor. It decides how much the rating can change in a single match.',
         '400 is a fixed scale: rated 400 points above your opponent, you are expected to win about ten matches out of eleven.',
       ],
     },
@@ -125,10 +124,10 @@ export const en: SiteContent = {
       winChance: 'Win chance',
       newRating: 'New rating',
       change: 'Change',
-      note: 'The win chance is the expected result from the formula above. For doubles, use the average rating of each team.',
+      note: 'The win chance is the expected result from the formula above, with a draw counting as half a win. For doubles, use the average rating of each team.',
     },
     good: {
-      h2: 'Good to know',
+      h2: 'Starting rating, draws and doubles',
       items: [
         {
           h3: 'Starting rating',
@@ -136,7 +135,7 @@ export const en: SiteContent = {
         },
         {
           h3: 'Draws',
-          body: 'A draw counts as half a win for both players. If they are rated the same, no points move. If one is rated higher, a few points go to the other.',
+          body: 'A draw counts as half a win for both players. If they are rated the same, no points move. If one is rated higher, the other gains some points.',
         },
         {
           h3: 'Doubles',
@@ -158,15 +157,14 @@ export const en: SiteContent = {
       recognized: {
         h3: 'Why is it so widely trusted?',
         body: [
-          'The system is simple: one formula, and you can work out a match on a pocket calculator. Yet it takes into account who you play, it says in advance how a match is expected to go, and it corrects itself when a player gets better or worse.',
           'In chess the number has become the yardstick itself. The titles hang on it: the grandmaster title requires, among other things, a rating of 2500.',
         ],
       },
       today: {
         h3: 'Far beyond the chessboard',
         body: [
-          "Today the same principle is used in tennis, soccer, basketball, pool, board games and esports. The men's world ranking in soccer has been based on ELO since 2018, and the women's ranking is too. In German table tennis, every active player has had a similar rating number since 2011.",
-          'Online, this has become everyday life. Chess sites and many online games use versions of the system for matchmaking: you are paired with someone about as good as you.',
+          "Today the same principle is used in soccer, basketball, pool, board games and esports. The men's world ranking in soccer has been based on ELO since 2018, and the women's ranking is too. In German table tennis, every active player has had a similar rating number since 2011.",
+          'Chess sites and many online games use versions of the system for matchmaking: you are paired with someone about as good as you.',
         ],
       },
       hallPhoto: {
@@ -189,11 +187,11 @@ export const en: SiteContent = {
         },
         {
           q: 'Does everyone need to play the same number of matches?',
-          a: 'No. Points depend on who you play and how it goes, not on how many matches you have played. That is why ELO works well in groups where some play more often than others.',
+          a: 'No. Points depend on who you play and how it goes, not on how many matches you have played. That is why ELO works well in groups where some play more often than others. But the rating of someone who has played few matches is less certain.',
         },
         {
           q: 'Is ELO the same as a league table?',
-          a: 'No. A league table counts wins. ELO takes into account who you beat, so a win against the best player counts for far more than a win against the lowest rated.',
+          a: 'No. In a league table, every win is worth the same. ELO takes into account who you beat, so a win against the best player counts for far more than a win against the lowest rated.',
         },
       ],
     },
@@ -221,12 +219,12 @@ export const en: SiteContent = {
         kLabel: 'K-factor 32',
         asExpected: 'As expected. Few points move.',
         upset: 'An upset. Many points move.',
-        even: 'Evenly matched. About half the K-factor moves.',
+        even: 'Evenly matched. The winner gets about half the K-factor.',
         reset: 'Start over',
       },
       curve: {
         title: 'From rating difference to win chance',
-        caption: 'The formula for the expected result, drawn. Drag the slider. Points are calculated with a K-factor of 32.',
+        caption: 'Drag the slider and see how the rating difference changes the win chance. Points are calculated with a K-factor of 32.',
         slider: 'Rating difference',
         above: 'You are rated {n} points above your opponent',
         below: 'You are rated {n} points below your opponent',
@@ -251,11 +249,11 @@ export const en: SiteContent = {
       origin: [
         {
           year: '1960',
-          text: 'The US Chess Federation adopts the system. It is soon seen as both fairer and more accurate than the old one.',
+          text: 'The US Chess Federation adopts the system. It replaces the old points system.',
         },
         {
           year: '1970',
-          text: 'The international chess federation follows. Until the mid-1980s, Elo works out the numbers himself.',
+          text: 'The international chess federation follows. For many years, Elo works out the numbers himself.',
         },
         { year: 'Today', text: 'The number is used in sports and games all over the world, from chess and soccer to esports.' },
       ],
@@ -279,7 +277,7 @@ export const en: SiteContent = {
         'Make a leaderboard in your browser. Add players, log matches and see the table calculated with ELO. The list stays on your device, with export and import.',
     },
     headline: { pre: 'Make your own', big: 'leaderboard', post: '' },
-    lead: 'Add the players and log who won. The table is calculated with the same ELO formula as the app.',
+    lead: 'Add the players and log who won. The ranking is calculated with the same ELO formula as the app.',
     navName: 'Leaderboard',
     card: {
       title: 'Make a leaderboard in your browser',
@@ -311,7 +309,7 @@ export const en: SiteContent = {
       errEmpty: 'Enter a name.',
       errTooLong: 'The name can be at most 30 characters.',
       errDuplicate: 'There is already a player with that name.',
-      errFull: 'The list has room for 100 players.',
+      errFull: 'The list is full. It has room for 100 players.',
       newMatch: 'New match',
       registerMatch: 'Register match',
       playerA: 'Player A',
@@ -323,7 +321,7 @@ export const en: SiteContent = {
       confirmMatch: 'Register match',
       needTwoPlayers: 'Add at least two players to register a match.',
       pickTwo: 'Choose two players and who won, and you will see the change before you confirm.',
-      matchesFull: 'The list has room for 2000 matches.',
+      matchesFull: 'The list is full. It has room for 2000 matches.',
       doublesNote: 'This page logs singles. Doubles are in the app.',
       standings: 'Table',
       colRank: 'No.',
@@ -339,7 +337,7 @@ export const en: SiteContent = {
       undo: 'Undo last match',
       noMatches: 'No matches yet.',
       data: 'Move or clear the list',
-      dataHint: 'The export is a data file. Import it here, in the same or another browser, to get the list back.',
+      dataHint: 'Export the list to a file to keep it. Import the file here, in the same or another browser, to get the list back.',
       exportFile: 'Export',
       importFile: 'Import',
       clear: 'Clear the list',
@@ -349,16 +347,16 @@ export const en: SiteContent = {
       yesReplace: 'Yes, replace',
       importErrors: {
         notJson: 'The file could not be read. Choose a file that was exported from here.',
-        tooLarge: 'The file is too large to be a list from here.',
+        tooLarge: 'The file is too large to import.',
         wrongFormat: 'This is not a list that was exported from here.',
         wrongVersion: 'The file was made with a different version and cannot be read here.',
         tooMany: 'The file has more players or matches than the list has room for.',
-        invalid: 'The file contains data that does not add up, and was not imported.',
+        invalid: 'The file contains invalid data and was not imported.',
       },
     },
     local: {
       h2: 'The list is only in your browser',
-      body: 'Everything is stored on this device. Nothing is sent anywhere, and no one else can see the list. If you clear your browser data, it is gone. Export the list if you want to keep it or move it.',
+      body: 'Everything is stored on this device. The list is not sent anywhere, and no one else can see it. If you clear your browser data, it is gone. Export the list if you want to keep it or move it.',
     },
     app: {
       h2: 'In the app, the list is in the cloud',
@@ -380,7 +378,7 @@ export const en: SiteContent = {
         },
         {
           q: 'Can I share the list with others?',
-          a: 'You can export the list as a file and send it. The recipient imports the file here and gets a copy. The copies are not connected afterward. If several people are going to keep the same list, the app is the right tool.',
+          a: 'You can export the list as a file and send it. The recipient imports the file here and gets a copy. Changes are not shared between the copies. If several people are going to keep the same list, the app is the right tool.',
         },
         {
           q: 'Does it calculate the same way as the app?',
@@ -408,7 +406,7 @@ export const en: SiteContent = {
         meta: {
           title: 'Table Tennis Ranking App for Clubs and Offices',
           description:
-            'Create an ELO ranking for table tennis at the club, at the office or among friends. Log matches in seconds, singles and doubles, and see who is best.',
+            'Create an ELO ranking for table tennis at the club, at the office or among friends. Log singles and doubles matches in seconds, and see who is best.',
         },
         headline: { pre: 'Rankings for', big: 'table tennis', post: '' },
         lead: 'ELO Rankings keeps track of who is best at the table. You play as usual and log the winner. The scoreboard is in the cloud, so the ranking updates live for everyone on the list.',
@@ -417,7 +415,7 @@ export const en: SiteContent = {
           items: [
             {
               title: 'Lots of short matches',
-              body: 'Table tennis produces many results in one evening. ELO uses every one of them, so the ranking becomes accurate quickly.',
+              body: 'Table tennis produces many results in one evening. ELO uses every one of them, so the ranking takes shape quickly.',
             },
             {
               title: 'Uneven attendance is fine',
@@ -425,7 +423,7 @@ export const en: SiteContent = {
             },
             {
               title: 'It pays to challenge',
-              body: 'Beating someone higher on the list is worth the most. That means more close matches and less talk about who is really the best.',
+              body: 'Beating someone higher on the list is worth the most, and losing to them costs little.',
             },
           ],
         },
@@ -450,7 +448,7 @@ export const en: SiteContent = {
           {
             h2: 'At the club',
             body: [
-              'An internal ranking ties club nights together. Players see who they should challenge, and new members quickly find their level.',
+              'With an internal ranking, players can follow their own progress through the season. They see who they should challenge, and new members find their level.',
               'You decide who can log matches: all members, or only those who run the scoreboard. When the season ends, you announce the top three in the chat and start again.',
             ],
           },
@@ -496,7 +494,7 @@ export const en: SiteContent = {
             'Create an ELO ranking for foosball. Log singles and doubles matches in seconds, switch partners freely, and see who is best at the table.',
         },
         headline: { pre: 'Rankings for', big: 'foosball', post: '' },
-        lead: 'Foosball is mostly played two against two, with new partners every time. ELO Rankings still gives every player an individual rating. The scoreboard is in the cloud, so the ranking updates live for everyone on the list.',
+        lead: 'Foosball is often played two against two, with new partners from match to match. ELO Rankings still gives every player an individual rating. The scoreboard is in the cloud, so the ranking updates live for everyone on the list.',
         why: {
           h2: 'Why ELO fits foosball',
           items: [
@@ -510,7 +508,7 @@ export const en: SiteContent = {
             },
             {
               title: 'Fast enough for a break',
-              body: 'Pick the players and tap the winning team. It takes a few seconds, so it actually gets done.',
+              body: 'Pick the players and tap the winning team. It takes a few seconds.',
             },
           ],
         },
@@ -526,7 +524,7 @@ export const en: SiteContent = {
           {
             h2: 'At the office',
             body: [
-              'A ranking turns the table into more than a way to pass the time. The scoreboard chat is used to set up matches, and you can get notified when someone overtakes you.',
+              'The list shows who is leading, even to those who missed the lunch match. The scoreboard chat is used to set up matches, and you can get notified when someone overtakes you.',
             ],
           },
         ],
@@ -537,7 +535,7 @@ export const en: SiteContent = {
           },
           {
             q: 'Does the app record goals?',
-            a: 'No. You log which team won. ELO only needs the result.',
+            a: 'No. You log who won. ELO only needs the result.',
           },
           {
             q: 'Does it cost anything?',
@@ -550,7 +548,7 @@ export const en: SiteContent = {
         meta: {
           title: 'Darts Ranking App for Clubs and Pubs',
           description:
-            'Create an ELO ranking for darts at the club, at the pub or at home. Log who won in seconds, and follow the ranking through the season.',
+            'Create an ELO ranking for darts at the club, at the pub or at home. Logging who won takes seconds, and you can follow the ranking through the season.',
         },
         headline: { pre: 'Rankings for', big: 'darts', post: '' },
         lead: 'ELO Rankings gives your darts group a shared ranking in the cloud. You play as usual and log who won, and the ranking updates live for everyone on the list.',
@@ -607,10 +605,10 @@ export const en: SiteContent = {
         meta: {
           title: 'Pool Ranking App: 8-Ball, 9-Ball and Snooker',
           description:
-            'Create an ELO ranking for pool at the club, at the pub or at the office. Log who won in seconds, and see who is best at the table.',
+            'Create an ELO ranking for pool at the club, at the pub or at the office. Logging who won takes seconds, and you see who is best at the table.',
         },
         headline: { pre: 'Rankings for', big: 'pool', post: '' },
-        lead: 'ELO Rankings gives your pool group a shared ranking in the cloud, whether you play 8-ball, 9-ball or snooker. When someone logs a match, it updates live for everyone on the list.',
+        lead: 'ELO Rankings gives your pool group a shared ranking in the cloud, whether you play 8-ball, 9-ball or snooker. When someone logs a match, the list updates live for everyone.',
         why: {
           h2: 'Why ELO fits pool',
           items: [

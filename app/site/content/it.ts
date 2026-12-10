@@ -29,7 +29,7 @@ export const it: SiteContent = {
     learn: {
       heading: 'Scopri di più',
       eloTitle: 'Come funziona il punteggio ELO',
-      eloBody: "Una spiegazione con esempi interattivi, il Fattore K e un calcolatore che fa i conti come l'app.",
+      eloBody: "Come si calcola l'ELO, esempi da provare e un calcolatore per le tue partite.",
       sportsHeading: 'ELO Rankings per il tuo sport',
     },
     footer: {
@@ -49,7 +49,7 @@ export const it: SiteContent = {
 
   elo: {
     meta: {
-      title: 'Punteggio ELO: come funziona, con calcolatore',
+      title: 'Cos\'è il punteggio ELO? Spiegazione e calcolatore',
       description:
         'Il punteggio ELO indica quanto è forte un giocatore rispetto agli altri. Come si spostano i punti, il Fattore K, la storia del sistema e un calcolatore.',
     },
@@ -83,12 +83,11 @@ export const it: SiteContent = {
       h2: 'Come si spostano i punti',
       body: [
         'Dopo ogni partita il risultato viene confrontato con la previsione. Chi vince guadagna punti, chi perde ne cede altrettanti. Se il favorito ha fatto quello che ci si aspettava, si spostano pochi punti. Se ha vinto chi stava più in basso, se ne spostano molti.',
-        'Così il numero si corregge da solo. Se il tuo punteggio è troppo basso, vinci più spesso del previsto e sali. Se è troppo alto, perdi punti finché non torna quello giusto. Dopo qualche partita, ognuno si ritrova più o meno al suo posto.',
-        'Per questo conta chi batti. Una vittoria contro il più forte del gruppo vale molti punti, una contro un principiante quasi nessuno.',
+        'Così il numero si corregge da solo. Se il tuo punteggio è troppo basso, vinci più spesso del previsto e sali. Se è troppo alto, perdi punti. Più partite giocate, più ognuno si avvicina al suo posto.',
       ],
     },
     formula: {
-      h2: 'La formula',
+      h2: 'La formula ELO',
       intro: 'Il calcolo si fa in due passaggi. Prima si ricava il risultato atteso dalla differenza di punteggio. Poi il punteggio viene corretto in base a quello che è successo davvero.',
       expectedLabel: 'Risultato atteso',
       expected: "E = 1 / (1 + 10^((punteggio dell'avversario − il tuo punteggio) / 400))",
@@ -129,10 +128,10 @@ export const it: SiteContent = {
       winChance: 'Probabilità di vittoria',
       newRating: 'Nuovo punteggio',
       change: 'Variazione',
-      note: 'La probabilità di vittoria è il risultato atteso della formula qui sopra. Nel doppio, usa la media dei punteggi di ogni squadra.',
+      note: 'La probabilità di vittoria è il risultato atteso della formula qui sopra, con il pareggio che conta come mezza vittoria. Nel doppio, usa la media dei punteggi di ogni squadra.',
     },
     good: {
-      h2: 'Buono a sapersi',
+      h2: 'ELO iniziale, pareggio e doppio',
       items: [
         {
           h3: 'ELO iniziale',
@@ -162,15 +161,14 @@ export const it: SiteContent = {
       recognized: {
         h3: 'Perché è così apprezzato?',
         body: [
-          'Il sistema è semplice: una sola formula, e una partita si può calcolare con una calcolatrice tascabile. Eppure tiene conto di chi affronti, dice in anticipo come dovrebbe andare una partita e si corregge da solo quando un giocatore migliora o peggiora.',
           'Negli scacchi quel numero è diventato il metro di misura, e i titoli ne dipendono: per quello di Grande Maestro serve, tra le altre cose, un punteggio di 2500.',
         ],
       },
       today: {
         h3: 'Ben oltre la scacchiera',
         body: [
-          'Oggi lo stesso principio si usa nel tennis, nel calcio, nel basket, nel biliardo, nei giochi da tavolo e negli e-sport. Il ranking mondiale del calcio maschile si basa sul sistema ELO dal 2018, e quello femminile fa lo stesso. Nel tennistavolo tedesco, dal 2011 ogni giocatore attivo ha un punteggio simile.',
-          'Online è ormai la normalità. I siti di scacchi e molti giochi online usano varianti del sistema per il matchmaking: ti fanno giocare contro qualcuno forte più o meno quanto te.',
+          'Oggi lo stesso principio si usa nel calcio, nel basket, nel biliardo, nei giochi da tavolo e negli e-sport. Il ranking mondiale del calcio maschile si basa sul sistema ELO dal 2018, e quello femminile fa lo stesso. Nel tennistavolo tedesco, dal 2011 ogni giocatore attivo ha un punteggio simile.',
+          'I siti di scacchi e molti giochi online usano varianti del sistema per il matchmaking: ti fanno giocare contro qualcuno forte più o meno quanto te.',
         ],
       },
       hallPhoto: {
@@ -194,7 +192,7 @@ export const it: SiteContent = {
         },
         {
           q: 'Devono giocare tutti lo stesso numero di partite?',
-          a: 'No. I punti dipendono da chi affronti e da come va, non da quante partite hai giocato. Per questo il sistema ELO funziona bene nei gruppi in cui qualcuno gioca più spesso degli altri.',
+          a: 'No. I punti dipendono da chi affronti e da come va, non da quante partite hai giocato. Per questo il sistema ELO funziona bene nei gruppi in cui qualcuno gioca più spesso degli altri. Però il punteggio di chi ha giocato poche partite è meno affidabile.',
         },
         {
           q: 'Una classifica ELO è come una classifica normale?',
@@ -231,7 +229,7 @@ export const it: SiteContent = {
       },
       curve: {
         title: 'Dalla differenza di punteggio alla probabilità di vittoria',
-        caption: 'La formula del risultato atteso, in un grafico. Trascina il cursore. I punti sono calcolati con un Fattore K di 32.',
+        caption: 'Trascina il cursore e guarda come la differenza di punteggio cambia la probabilità di vittoria. I punti sono calcolati con un Fattore K di 32.',
         slider: 'Differenza di punteggio',
         above: "Hai {n} punti in più dell'avversario",
         below: "Hai {n} punti in meno dell'avversario",
@@ -256,11 +254,11 @@ export const it: SiteContent = {
       origin: [
         {
           year: '1960',
-          text: 'La federazione scacchistica statunitense adotta il sistema. In poco tempo viene considerato più equo e più preciso di quello vecchio.',
+          text: 'La federazione scacchistica statunitense adotta il sistema. Sostituisce il vecchio sistema a punti.',
         },
         {
           year: '1970',
-          text: 'La Federazione internazionale degli scacchi fa lo stesso. Fino alla metà degli anni Ottanta è Elo in persona a calcolare i numeri.',
+          text: 'La Federazione internazionale degli scacchi fa lo stesso. Per molti anni è Elo in persona a calcolare i numeri.',
         },
         { year: 'Oggi', text: 'Il numero si usa in sport e giochi di tutto il mondo, dagli scacchi al calcio fino agli e-sport.' },
       ],
@@ -422,7 +420,7 @@ export const it: SiteContent = {
           items: [
             {
               title: 'Tante partite brevi',
-              body: 'In una serata di ping pong si accumulano tanti risultati. Il sistema li usa tutti, quindi la classifica diventa attendibile in fretta.',
+              body: 'In una serata di ping pong si accumulano tanti risultati. Il sistema li usa tutti, quindi la classifica prende forma in fretta.',
             },
             {
               title: 'Non serve esserci sempre',
@@ -430,7 +428,7 @@ export const it: SiteContent = {
             },
             {
               title: 'Sfidare i più forti conviene',
-              body: 'La vittoria che vale di più è quella contro chi sta più in alto in classifica. Così ci sono più partite equilibrate e meno discussioni su chi sia davvero il più forte.',
+              body: 'La vittoria che vale di più è quella contro chi sta più in alto in classifica, e perdere contro di loro costa poco.',
             },
           ],
         },
@@ -455,7 +453,7 @@ export const it: SiteContent = {
           {
             h2: 'Al club',
             body: [
-              'In un club di tennistavolo, una classifica interna dà un filo conduttore alle serate di allenamento. I giocatori vedono chi conviene sfidare, e i nuovi arrivati trovano presto il loro livello.',
+              'In un club di tennistavolo, con una classifica interna ogni giocatore segue i propri progressi durante la stagione. Si vede chi conviene sfidare, e i nuovi arrivati trovano il loro livello.',
               'Decidi tu chi può registrare le partite: tutti i membri, oppure solo chi gestisce la classifica. A fine stagione annunci i primi tre in chat e si riparte da capo.',
             ],
           },
@@ -501,7 +499,7 @@ export const it: SiteContent = {
             'Crea una classifica ELO di calcio balilla. Registra le partite in pochi secondi, singolo e doppio, cambia compagno quando vuoi e scopri chi è il più forte.',
         },
         headline: { pre: 'Classifica di', big: 'calcio balilla', post: '' },
-        lead: 'Il calcio balilla (o biliardino) si gioca soprattutto due contro due, cambiando compagno ogni volta. ELO Rankings dà comunque a ogni giocatore il suo punteggio ELO. La classifica è nel cloud, quindi si aggiorna in tempo reale per tutti i giocatori.',
+        lead: 'Il calcio balilla (o biliardino) si gioca spesso due contro due, magari cambiando compagno da una partita all\'altra. ELO Rankings dà comunque a ogni giocatore il suo punteggio ELO. La classifica è nel cloud, quindi si aggiorna in tempo reale per tutti i giocatori.',
         why: {
           h2: 'Perché il sistema ELO è adatto al calcio balilla',
           items: [
@@ -531,7 +529,7 @@ export const it: SiteContent = {
           {
             h2: 'In ufficio',
             body: [
-              'Con una classifica, il calcio balilla diventa qualcosa di più di un passatempo. La chat della classifica serve per organizzare le partite, e puoi ricevere una notifica quando qualcuno ti supera.',
+              'La classifica mostra chi è in testa, anche a chi non c\'era alla partita della pausa pranzo. La chat della classifica serve per organizzare le partite, e puoi ricevere una notifica quando qualcuno ti supera.',
             ],
           },
         ],

@@ -26,7 +26,7 @@ export const nb: SiteContent = {
     learn: {
       heading: 'Lær mer',
       eloTitle: 'Slik fungerer ELO-rating',
-      eloBody: 'Forklaring med figurer du kan prøve selv, K-faktor og en kalkulator som regner som appen.',
+      eloBody: 'Se hvordan ELO regnes ut, prøv figurene selv og regn ut kamper med kalkulatoren.',
       sportsHeading: 'ELO Rankings for din idrett',
     },
     footer: {
@@ -45,7 +45,7 @@ export const nb: SiteContent = {
 
   elo: {
     meta: {
-      title: 'ELO-rating forklart, med kalkulator',
+      title: 'Hva er ELO-rating? Forklaring og kalkulator',
       description:
         'En ELO-rating viser hvor god en spiller er i forhold til de andre. Se hvordan poeng flyttes, hva K-faktoren gjør og hvor systemet kommer fra. Prøv kalkulatoren.',
     },
@@ -79,12 +79,11 @@ export const nb: SiteContent = {
       h2: 'Slik flyttes poengene',
       body: [
         'Etter hver kamp sammenlignes resultatet med spådommen. Vinneren får poeng, og taperen mister like mange. Gjorde favoritten det som var ventet, flyttes få poeng. Vant den lavest rankede, flyttes mange.',
-        'Slik retter tallet seg selv. Er ratingen din for lav, vinner du oftere enn ventet og klatrer. Er den for høy, mister du poeng til den stemmer. Etter noen kamper ligger alle omtrent der de hører hjemme.',
-        'Derfor teller det hvem du slår. En seier mot den beste i gruppa gir mange poeng, en seier mot en nybegynner nesten ingen.',
+        'Slik retter tallet seg selv. Er ratingen din for lav, vinner du oftere enn ventet og klatrer. Er den for høy, mister du poeng. Jo flere kamper dere spiller, jo nærmere kommer alle der de hører hjemme.',
       ],
     },
     formula: {
-      h2: 'Formelen',
+      h2: 'ELO-formelen',
       intro: 'Regnestykket har to steg. Først regnes forventet resultat ut fra forskjellen i rating. Så justeres ratingen etter hva som faktisk skjedde.',
       expectedLabel: 'Forventet resultat',
       expected: 'E = 1 / (1 + 10^((motstanderens rating − din rating) / 400))',
@@ -93,7 +92,7 @@ export const nb: SiteContent = {
       legend: [
         'Resultat er 1 for seier, 0,5 for uavgjort og 0 for tap.',
         'E er et tall mellom 0 og 1. Er E 0,64, er du ventet å ta 64 prosent av poengene.',
-        'K er K-faktoren. Den bestemmer hvor mye én kamp kan flytte.',
+        'K er K-faktoren. Den bestemmer hvor mye ratingen kan endre seg i én kamp.',
         '400 er en fast skala: med 400 poeng mer enn motstanderen er du ventet å vinne rundt ti av elleve kamper.',
       ],
     },
@@ -103,7 +102,7 @@ export const nb: SiteContent = {
         'K-faktoren bestemmer hvor mye én kamp kan flytte ratingen. Med høy K går det fort opp og ned. Med lav K er rangeringen roligere og trenger flere kamper for å endre seg.',
         'Hvilken K som passer, kommer an på hvor ofte dere spiller. I toppsjakk er K-faktoren 10, så ratingen til de beste flytter seg sakte.',
       ],
-      equalLabel: 'Seier mot en like god spiller gir',
+      equalLabel: 'Seier mot en spiller med lik rating gir',
       rows: [
         { name: 'Treg', k: 16, fits: 'For grupper som spiller mye og vil ha en stabil rangering.' },
         { name: 'Normal', k: 32, fits: 'Det vanlige valget. Passer for de fleste.' },
@@ -125,10 +124,10 @@ export const nb: SiteContent = {
       winChance: 'Vinnersjanse',
       newRating: 'Ny rating',
       change: 'Endring',
-      note: 'Vinnersjansen er forventet resultat fra formelen over. I doubles bruker du snittet av ratingene på hvert lag.',
+      note: 'Vinnersjansen er forventet resultat fra formelen over, der uavgjort teller som en halv seier. I doubles bruker du snittet av ratingene på hvert lag.',
     },
     good: {
-      h2: 'Greit å vite',
+      h2: 'Startrating, uavgjort og doubles',
       items: [
         {
           h3: 'Startrating',
@@ -136,7 +135,7 @@ export const nb: SiteContent = {
         },
         {
           h3: 'Uavgjort',
-          body: 'Uavgjort teller som en halv seier for begge. Er spillerne like gode, flyttes ingen poeng. Er den ene høyere ranket, går noen få poeng til den andre.',
+          body: 'Uavgjort teller som en halv seier for begge. Har spillerne lik rating, flyttes ingen poeng. Har den ene høyere rating, får den andre noen poeng.',
         },
         {
           h3: 'Doubles',
@@ -158,15 +157,14 @@ export const nb: SiteContent = {
       recognized: {
         h3: 'Hvorfor er det så anerkjent?',
         body: [
-          'Systemet er enkelt: én formel, og du kan regne ut en kamp på en lommekalkulator. Likevel tar det hensyn til hvem du møter, det sier på forhånd hvordan en kamp ventes å gå, og det retter seg selv når en spiller blir bedre eller dårligere.',
           'I sjakk er tallet blitt selve målestokken. Titlene henger på det: stormestertittelen krever blant annet en rating på 2500.',
         ],
       },
       today: {
         h3: 'Langt utenfor sjakkbrettet',
         body: [
-          'I dag brukes samme prinsipp i tennis, fotball, basketball, biljard, brettspill og e-sport. Verdensrankingen i fotball for herrer har bygd på ELO siden 2018, og kvinnenes ranking gjør det samme. I tysk bordtennis har alle aktive spillere hatt et lignende ratingtall siden 2011.',
-          'På nett er dette blitt hverdagen. Sjakksider og mange nettspill bruker varianter av systemet til matchmaking: du settes opp mot noen som er omtrent like god som deg.',
+          'I dag brukes samme prinsipp i fotball, basketball, biljard, brettspill og e-sport. Verdensrankingen i fotball for herrer har bygd på ELO siden 2018, og kvinnenes ranking gjør det samme. I tysk bordtennis har alle aktive spillere hatt et lignende ratingtall siden 2011.',
+          'Sjakksider og mange nettspill bruker varianter av systemet til matchmaking: du settes opp mot noen som er omtrent like god som deg.',
         ],
       },
       hallPhoto: {
@@ -189,11 +187,11 @@ export const nb: SiteContent = {
         },
         {
           q: 'Må alle spille like mange kamper?',
-          a: 'Nei. Poengene kommer an på hvem du møter og hvordan det går, ikke på hvor mange kamper du har spilt. Derfor fungerer ELO godt i grupper der noen spiller oftere enn andre.',
+          a: 'Nei. Poengene kommer an på hvem du møter og hvordan det går, ikke på hvor mange kamper du har spilt. Derfor fungerer ELO godt i grupper der noen spiller oftere enn andre. Men ratingen til en som har spilt få kamper, er mer usikker.',
         },
         {
           q: 'Er ELO det samme som en vanlig tabell?',
-          a: 'Nei. En tabell teller seire. ELO tar hensyn til hvem du vant over, så en seier mot den beste teller mye mer enn en seier mot den lavest rankede.',
+          a: 'Nei. I en vanlig tabell gir hver seier like mye. ELO tar hensyn til hvem du vant over, så en seier mot den beste teller mye mer enn en seier mot den lavest rankede.',
         },
       ],
     },
@@ -217,16 +215,16 @@ export const nb: SiteContent = {
       duel: {
         eyebrow: 'Prøv selv',
         prompt: 'Hvem vinner? Trykk på en av dem.',
-        again: 'Trykk flere ganger og se sjansene flytte seg.',
+        again: 'Trykk flere ganger og se sjansene endre seg.',
         kLabel: 'K-faktor 32',
         asExpected: 'Som ventet. Få poeng flyttes.',
         upset: 'En overraskelse. Mange poeng flyttes.',
-        even: 'Jevnt på forhånd. Rundt halve K-faktoren flyttes.',
+        even: 'Jevnt på forhånd. Vinneren får rundt halve K-faktoren.',
         reset: 'Start på nytt',
       },
       curve: {
         title: 'Fra ratingforskjell til vinnersjanse',
-        caption: 'Formelen for forventet resultat, tegnet. Dra i glidebryteren. Poengene er regnet med K-faktor 32.',
+        caption: 'Dra i glidebryteren og se hvordan ratingforskjellen endrer vinnersjansen. Poengene er regnet med K-faktor 32.',
         slider: 'Forskjell i rating',
         above: 'Du har {n} poeng mer enn motstanderen',
         below: 'Du har {n} poeng mindre enn motstanderen',
@@ -240,7 +238,7 @@ export const nb: SiteContent = {
         start: 'Start',
       },
       doubles: {
-        title: 'En doubleskamp, regnet ut',
+        title: 'Slik regnes en doubleskamp',
         caption: 'Snittene møtes som to spillere. Begge på laget får samme endring på sin egen rating.',
         teamA: 'Lag A',
         teamB: 'Lag B',
@@ -251,11 +249,11 @@ export const nb: SiteContent = {
       origin: [
         {
           year: '1960',
-          text: 'Det amerikanske sjakkforbundet tar i bruk systemet. Det blir raskt regnet som både mer rettferdig og mer presist enn det gamle.',
+          text: 'Det amerikanske sjakkforbundet tar i bruk systemet. Det erstatter det gamle poengsystemet.',
         },
         {
           year: '1970',
-          text: 'Det internasjonale sjakkforbundet følger etter. Fram til midten av 1980-tallet regner Elo ut tallene selv.',
+          text: 'Det internasjonale sjakkforbundet følger etter. I mange år regner Elo ut tallene selv.',
         },
         { year: 'I dag', text: 'Tallet brukes i idretter og spill over hele verden, fra sjakk og fotball til e-sport.' },
       ],
@@ -274,12 +272,12 @@ export const nb: SiteContent = {
 
   leaderboard: {
     meta: {
-      title: 'Lag en rankingliste med ELO i nettleseren',
+      title: 'Lag en gratis rankingliste med ELO i nettleseren',
       description:
         'Lag en rankingliste rett i nettleseren. Legg til spillere, registrer kamper og se tabellen regnet ut med ELO. Uten konto, og lista lagres bare hos deg.',
     },
     headline: { pre: 'Lag din egen', big: 'rankingliste', post: '' },
-    lead: 'Legg til spillerne og registrer hvem som vant. Tabellen regnes ut med samme ELO-formel som appen.',
+    lead: 'Legg til spillerne og registrer hvem som vant. Rangeringen regnes ut med samme ELO-formel som appen.',
     navName: 'Rankingliste',
     card: {
       title: 'Lag en rankingliste i nettleseren',
@@ -311,7 +309,7 @@ export const nb: SiteContent = {
       errEmpty: 'Skriv et navn.',
       errTooLong: 'Navnet kan ha høyst 30 tegn.',
       errDuplicate: 'Det finnes allerede en spiller med det navnet.',
-      errFull: 'Lista har plass til 100 spillere.',
+      errFull: 'Lista er full. Den har plass til 100 spillere.',
       newMatch: 'Ny kamp',
       registerMatch: 'Registrer kamp',
       playerA: 'Spiller A',
@@ -323,7 +321,7 @@ export const nb: SiteContent = {
       confirmMatch: 'Registrer kamp',
       needTwoPlayers: 'Legg til minst to spillere for å registrere en kamp.',
       pickTwo: 'Velg to spillere og hvem som vant, så ser du endringen før du bekrefter.',
-      matchesFull: 'Lista har plass til 2000 kamper.',
+      matchesFull: 'Lista er full. Den har plass til 2000 kamper.',
       doublesNote: 'Her registrerer du singles. Doubles finnes i appen.',
       standings: 'Tabell',
       colRank: 'Nr.',
@@ -339,7 +337,7 @@ export const nb: SiteContent = {
       undo: 'Angre siste kamp',
       noMatches: 'Ingen kamper ennå.',
       data: 'Flytt eller tøm lista',
-      dataHint: 'Eksporten er en datafil. Importer den her, i samme eller en annen nettleser, for å få lista tilbake.',
+      dataHint: 'Eksporter lista til en fil for å ta vare på den. Importer fila her, i samme eller en annen nettleser, for å få lista tilbake.',
       exportFile: 'Eksporter',
       importFile: 'Importer',
       clear: 'Tøm lista',
@@ -349,20 +347,20 @@ export const nb: SiteContent = {
       yesReplace: 'Ja, erstatt',
       importErrors: {
         notJson: 'Fila kunne ikke leses. Velg en fil som er eksportert herfra.',
-        tooLarge: 'Fila er for stor til å være en liste herfra.',
+        tooLarge: 'Fila er for stor til å importeres.',
         wrongFormat: 'Dette er ikke en liste som er eksportert herfra.',
         wrongVersion: 'Fila er laget med en annen versjon og kan ikke leses her.',
         tooMany: 'Fila har flere spillere eller kamper enn lista har plass til.',
-        invalid: 'Fila inneholder data som ikke stemmer, og ble ikke importert.',
+        invalid: 'Fila inneholder ugyldige data og ble ikke importert.',
       },
     },
     local: {
       h2: 'Lista ligger bare i nettleseren din',
-      body: 'Alt lagres på denne enheten. Ingenting sendes noe sted, og ingen andre ser lista. Sletter du nettleserdata, forsvinner den. Eksporter lista hvis du vil ta vare på den eller flytte den.',
+      body: 'Alt lagres på denne enheten. Lista sendes ikke noe sted, og ingen andre ser den. Sletter du nettleserdata, forsvinner den. Eksporter lista hvis du vil ta vare på den eller flytte den.',
     },
     app: {
       h2: 'I appen ligger lista i skyen',
-      body: 'Her er lista låst til én nettleser, og bare du registrerer. I ELO Rankings ligger scoreboardet i skyen. Alle har det på sin egen telefon, og når noen registrerer en kamp, oppdateres rangeringen live hos alle.',
+      body: 'Her ligger lista i én nettleser, og bare du registrerer. I ELO Rankings ligger scoreboardet i skyen. Alle har det på sin egen telefon, og når noen registrerer en kamp, oppdateres rangeringen live hos alle.',
       points: [
         'Alle registrerer sine egne kamper',
         'Inviter spillerne med en QR-kode eller en lenke',
@@ -380,7 +378,7 @@ export const nb: SiteContent = {
         },
         {
           q: 'Kan jeg dele lista med andre?',
-          a: 'Du kan eksportere lista som en fil og sende den. Mottakeren importerer fila her og får en kopi. Kopiene henger ikke sammen etterpå. Skal flere føre samme liste, er det appen som passer.',
+          a: 'Du kan eksportere lista som en fil og sende den. Mottakeren importerer fila her og får en kopi. Kopiene oppdaterer ikke hverandre. Skal flere føre samme liste, er det appen som passer.',
         },
         {
           q: 'Regner den likt som appen?',
@@ -408,7 +406,7 @@ export const nb: SiteContent = {
         meta: {
           title: 'Rangering for bordtennis: app for klubb og kontor',
           description:
-            'Lag en ELO-rangering for bordtennis i klubben, på kontoret eller i kompisgjengen. Registrer kamper på sekunder, singles og doubles, og se hvem som er best.',
+            'Lag en ELO-rangering for bordtennis i klubben, på kontoret eller i kompisgjengen. Registrer singles og doubles på sekunder, og se hvem som er best.',
         },
         headline: { pre: 'Rangering for', big: 'bordtennis', post: '' },
         lead: 'ELO Rankings holder orden på hvem som er best ved bordet. Dere spiller som vanlig og registrerer vinneren. Scoreboardet ligger i skyen, så rangeringen oppdateres live hos alle på lista.',
@@ -417,7 +415,7 @@ export const nb: SiteContent = {
           items: [
             {
               title: 'Mange korte kamper',
-              body: 'Bordtennis gir mange resultater på en kveld. ELO bruker hvert av dem, så rangeringen blir treffsikker raskt.',
+              body: 'Bordtennis gir mange resultater på en kveld. ELO bruker hvert av dem, så rangeringen tar form raskt.',
             },
             {
               title: 'Ujevn deltakelse er greit',
@@ -425,7 +423,7 @@ export const nb: SiteContent = {
             },
             {
               title: 'Det lønner seg å utfordre',
-              body: 'En seier mot noen høyere på lista gir mest. Det gir flere jevne kamper og mindre snakk om hvem som egentlig er best.',
+              body: 'En seier mot noen høyere på lista gir mest, og et tap mot dem koster lite.',
             },
           ],
         },
@@ -433,8 +431,8 @@ export const nb: SiteContent = {
           h2: 'Slik starter dere',
           items: [
             {
-              title: 'Lag et scoreboard',
-              body: 'Velg bordtennis og gi det et navn. Du kan legge inn spillerne selv som gjester, uten at de trenger konto.',
+              title: 'Opprett et scoreboard',
+              body: 'Velg bordtennis og gi scoreboardet et navn. Du kan legge inn spillerne selv som gjester, uten at de trenger konto.',
             },
             {
               title: 'Inviter spillerne',
@@ -450,7 +448,7 @@ export const nb: SiteContent = {
           {
             h2: 'I klubben',
             body: [
-              'En intern rangering gir treningskveldene en rød tråd. Spillerne ser hvem de bør utfordre, og nye medlemmer finner raskt sitt nivå.',
+              'Med en intern rangering kan spillerne følge sin egen utvikling gjennom sesongen. De ser hvem de bør utfordre, og nye medlemmer finner nivået sitt.',
               'Du bestemmer selv hvem som får registrere kamper: alle medlemmene, eller bare de som styrer scoreboardet. Når sesongen er slutt, kunngjør du de tre beste i chatten og starter på nytt.',
             ],
           },
@@ -491,12 +489,12 @@ export const nb: SiteContent = {
 
       foosball: {
         meta: {
-          title: 'Rangering for bordfotball: app for kontor og klubb',
+          title: 'Bordfotball (foosball): rangering for kontor og klubb',
           description:
-            'Lag en ELO-rangering for bordfotball. Registrer kamper på sekunder, singles og doubles med fritt bytte av makker, og se hvem som er best ved bordet.',
+            'Lag en ELO-rangering for bordfotball (foosball). Registrer singles og doubles på sekunder, bytt makker fritt og se hvem som er best ved bordet.',
         },
         headline: { pre: 'Rangering for', big: 'bordfotball', post: '' },
-        lead: 'Bordfotball (foosball) spilles helst to mot to, med nye makkere hver gang. ELO Rankings gir likevel hver spiller sin egen rating. Scoreboardet ligger i skyen, så rangeringen oppdateres live hos alle på lista.',
+        lead: 'Bordfotball (foosball) spilles ofte to mot to, gjerne med nye makkere fra kamp til kamp. ELO Rankings gir likevel hver spiller sin egen rating. Scoreboardet ligger i skyen, så rangeringen oppdateres live hos alle på lista.',
         why: {
           h2: 'Hvorfor ELO passer for bordfotball',
           items: [
@@ -510,14 +508,14 @@ export const nb: SiteContent = {
             },
             {
               title: 'Raskt nok for pausen',
-              body: 'Velg spillerne og trykk på vinnerlaget. Det tar noen sekunder, så det blir faktisk gjort.',
+              body: 'Velg spillerne og trykk på vinnerlaget. Det tar noen sekunder.',
             },
           ],
         },
         steps: {
           h2: 'Slik starter dere',
           items: [
-            { title: 'Lag et scoreboard', body: 'Velg Foosball som idrett og slå på doubles. Legg inn spillerne som gjester, eller inviter dem.' },
+            { title: 'Opprett et scoreboard', body: 'Velg Foosball som idrett og slå på doubles. Legg inn spillerne som gjester, eller inviter dem.' },
             { title: 'Heng opp QR-koden', body: 'Skriv ut QR-plakaten og heng den ved bordet, så kommer nye spillere rett inn.' },
             { title: 'Registrer kamper', body: 'Velg de fire spillerne og trykk på laget som vant. Rangeringen oppdateres med en gang, og alle ser den på telefonen sin.' },
           ],
@@ -526,7 +524,7 @@ export const nb: SiteContent = {
           {
             h2: 'På kontoret',
             body: [
-              'En rangering gjør bordet til noe mer enn tidsfordriv. Chatten på scoreboardet brukes til å avtale kamper, og du kan få varsel når noen går forbi deg.',
+              'Lista viser hvem som leder, også for dem som ikke var med i lunsjen. Chatten på scoreboardet brukes til å avtale kamper, og du kan få varsel når noen går forbi deg.',
             ],
           },
         ],
@@ -537,7 +535,7 @@ export const nb: SiteContent = {
           },
           {
             q: 'Registrerer appen målene?',
-            a: 'Nei. Dere registrerer hvilket lag som vant. ELO trenger bare resultatet.',
+            a: 'Nei. Dere registrerer hvem som vant. ELO trenger bare resultatet.',
           },
           {
             q: 'Koster det noe?',
@@ -550,7 +548,7 @@ export const nb: SiteContent = {
         meta: {
           title: 'Rangering for dart: app for klubben og gjengen',
           description:
-            'Lag en ELO-rangering for dart i klubben, på puben eller hjemme. Registrer hvem som vant på sekunder, og følg rangeringen gjennom sesongen.',
+            'Lag en ELO-rangering for dart i klubben, på puben eller hjemme. Det tar sekunder å registrere hvem som vant, og dere følger rangeringen gjennom sesongen.',
         },
         headline: { pre: 'Rangering for', big: 'dart', post: '' },
         lead: 'ELO Rankings gir dartgjengen en felles rangering i skyen. Dere spiller som vanlig og registrerer hvem som vant, og rangeringen oppdateres live hos alle på lista.',
@@ -566,7 +564,7 @@ export const nb: SiteContent = {
               body: 'Ikke alle er der hver kveld. ELO fungerer selv om spillerne har spilt ulikt antall kamper.',
             },
             {
-              title: 'Passer ved siden av tellingen',
+              title: 'Bruk telleren dere har',
               body: 'Appen er ikke en dartteller. Bruk den dere liker til selve kampen, og registrer bare vinneren i ELO Rankings.',
             },
           ],
@@ -574,7 +572,7 @@ export const nb: SiteContent = {
         steps: {
           h2: 'Slik starter dere',
           items: [
-            { title: 'Lag et scoreboard', body: 'Velg dart og gi det et navn. Legg inn spillerne som gjester, eller inviter dem.' },
+            { title: 'Opprett et scoreboard', body: 'Velg dart og gi scoreboardet et navn. Legg inn spillerne som gjester, eller inviter dem.' },
             { title: 'Inviter spillerne', body: 'Del en lenke eller en QR-kode, eller heng QR-plakaten ved skiva.' },
             { title: 'Registrer kamper', body: 'Velg de to spillerne og trykk på vinneren. Rangeringen oppdateres med en gang, og alle ser den på telefonen sin.' },
           ],
@@ -583,7 +581,7 @@ export const nb: SiteContent = {
           {
             h2: 'Gjennom sesongen',
             body: [
-              'Du kan avslutte sesongen når du vil, kunngjøre de tre beste i chatten og starte på nytt. Med Premium kan du lagre en rapport først, som PDF, tekst eller CSV.',
+              'Du kan avslutte sesongen når du vil, kunngjøre de tre beste i chatten og starte på nytt. Med Premium kan du først lagre en rapport som PDF, tekst eller CSV.',
             ],
           },
         ],
@@ -607,10 +605,10 @@ export const nb: SiteContent = {
         meta: {
           title: 'Rangering for biljard: 8-ball, 9-ball og snooker',
           description:
-            'Lag en ELO-rangering for biljard i klubben, på puben eller på kontoret. Registrer hvem som vant på sekunder, og se hvem som er best ved bordet.',
+            'Lag en ELO-rangering for biljard i klubben, på puben eller på kontoret. Det tar sekunder å registrere hvem som vant, og dere ser hvem som er best ved bordet.',
         },
         headline: { pre: 'Rangering for', big: 'biljard', post: '' },
-        lead: 'ELO Rankings gir biljardgjengen en felles rangering i skyen, uansett om dere spiller 8-ball, 9-ball eller snooker. Når noen registrerer en kamp, oppdateres den live hos alle på lista.',
+        lead: 'ELO Rankings gir biljardgjengen en felles rangering i skyen, uansett om dere spiller 8-ball, 9-ball eller snooker. Når noen registrerer en kamp, oppdateres lista live hos alle.',
         why: {
           h2: 'Hvorfor ELO passer for biljard',
           items: [
@@ -631,7 +629,7 @@ export const nb: SiteContent = {
         steps: {
           h2: 'Slik starter dere',
           items: [
-            { title: 'Lag et scoreboard', body: 'Velg Biljard eller Pool som idrett og gi det et navn. Legg inn spillerne som gjester, eller inviter dem.' },
+            { title: 'Opprett et scoreboard', body: 'Velg Biljard eller Pool som idrett og gi scoreboardet et navn. Legg inn spillerne som gjester, eller inviter dem.' },
             { title: 'Inviter spillerne', body: 'Del en lenke eller en QR-kode, eller heng QR-plakaten ved bordet.' },
             { title: 'Registrer kamper', body: 'Velg de to spillerne og trykk på vinneren. Rangeringen oppdateres med en gang, og alle ser den på telefonen sin.' },
           ],

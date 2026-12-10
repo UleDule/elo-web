@@ -51,7 +51,7 @@ const text: SiteContent = {
     learn: {
       heading: 'En savoir plus',
       eloTitle: 'Comment fonctionne le classement ELO',
-      eloBody: "Une explication avec des graphiques à essayer, le facteur K et un calculateur qui donne les mêmes résultats que l'app.",
+      eloBody: "Comment se calcule l'ELO, des graphiques à essayer toi-même et un calculateur pour tes matchs.",
       sportsHeading: 'ELO Rankings pour ton sport',
     },
     footer: {
@@ -70,7 +70,7 @@ const text: SiteContent = {
 
   elo: {
     meta: {
-      title: 'Classement ELO expliqué, avec calculateur',
+      title: 'Qu\'est-ce que l\'ELO ? Explication et calculateur',
       description:
         "Un ELO montre le niveau d'un joueur face aux autres. Découvre comment les points bougent, le rôle du facteur K et l'origine du système. Essaie le calculateur.",
     },
@@ -104,12 +104,11 @@ const text: SiteContent = {
       h2: 'Comment les points bougent',
       body: [
         "Après chaque match, le résultat est comparé à la prévision. Le gagnant prend des points, et le perdant en perd autant. Si le favori a fait ce qui était attendu, peu de points changent de main. Si c'est le moins bien classé qui gagne, beaucoup de points changent de main.",
-        "C'est ainsi que le nombre se corrige tout seul. Si ton ELO est trop bas, tu gagnes plus souvent que prévu et tu grimpes. S'il est trop haut, tu perds des points jusqu'à ce qu'il soit juste. Après quelques matchs, chacun se retrouve à peu près à sa place.",
-        "Ce qui compte, c'est donc qui tu bats. Une victoire contre le meilleur du groupe rapporte beaucoup de points, une victoire contre un débutant presque aucun.",
+        "C'est ainsi que le nombre se corrige tout seul. Si ton ELO est trop bas, tu gagnes plus souvent que prévu et tu grimpes. S\'il est trop haut, tu perds des points. Plus vous jouez, plus chacun se rapproche de sa vraie place.",
       ],
     },
     formula: {
-      h2: 'La formule',
+      h2: 'La formule ELO',
       intro:
         "Le calcul se fait en deux temps. On calcule d'abord le résultat attendu à partir de l'écart d'ELO. Ensuite, l'ELO est ajusté selon ce qui s'est réellement passé.",
       expectedLabel: 'Résultat attendu',
@@ -151,10 +150,10 @@ const text: SiteContent = {
       winChance: 'Chances de victoire',
       newRating: 'Nouvel ELO',
       change: 'Variation',
-      note: 'Les chances de victoire correspondent au résultat attendu de la formule ci-dessus. En double, utilise la moyenne des ELO de chaque équipe.',
+      note: 'Les chances de victoire correspondent au résultat attendu de la formule ci-dessus, un match nul comptant pour une demi-victoire. En double, utilise la moyenne des ELO de chaque équipe.',
     },
     good: {
-      h2: 'Bon à savoir',
+      h2: 'ELO de départ, match nul et double',
       items: [
         {
           h3: 'ELO de départ',
@@ -184,15 +183,14 @@ const text: SiteContent = {
       recognized: {
         h3: 'Pourquoi est-il si reconnu ?',
         body: [
-          "Le système est simple : une seule formule, et un match se calcule à la calculette. Pourtant, il tient compte de l'adversaire, il annonce à l'avance comment un match devrait se passer, et il se corrige tout seul quand un joueur progresse ou régresse.",
           'Aux échecs, ce nombre est devenu la référence. Les titres en dépendent : le titre de grand maître exige, entre autres, un ELO de 2500.',
         ],
       },
       today: {
         h3: "Bien au-delà de l'échiquier",
         body: [
-          "Aujourd'hui, le même principe est utilisé au tennis, au football, au basket, au billard, dans les jeux de société et dans l'e-sport. Le classement mondial masculin de football repose sur ELO depuis 2018, et celui des femmes aussi. En Allemagne, chaque joueur actif de tennis de table a un nombre comparable depuis 2011.",
-          "En ligne, c'est devenu le quotidien. Les sites d'échecs et de nombreux jeux en ligne utilisent des variantes du système pour le matchmaking : tu es opposé à quelqu'un d'à peu près ton niveau.",
+          "Aujourd'hui, le même principe est utilisé au football, au basket, au billard, dans les jeux de société et dans l'e-sport. Le classement mondial masculin de football repose sur ELO depuis 2018, et celui des femmes aussi. En Allemagne, chaque joueur actif de tennis de table a un nombre comparable depuis 2011.",
+          "Les sites d'échecs et de nombreux jeux en ligne utilisent des variantes du système pour le matchmaking : tu es opposé à quelqu'un d'à peu près ton niveau.",
         ],
       },
       hallPhoto: {
@@ -216,7 +214,7 @@ const text: SiteContent = {
         },
         {
           q: 'Faut-il que tout le monde joue le même nombre de matchs ?',
-          a: "Non. Les points dépendent de l'adversaire et du résultat, pas du nombre de matchs joués. C'est pour ça qu'ELO fonctionne bien dans les groupes où certains jouent plus souvent que d'autres.",
+          a: "Non. Les points dépendent de l'adversaire et du résultat, pas du nombre de matchs joués. C'est pour ça qu'ELO fonctionne bien dans les groupes où certains jouent plus souvent que d\'autres. Mais l\'ELO de quelqu\'un qui a joué peu de matchs est moins sûr.",
         },
         {
           q: "ELO, est-ce la même chose qu'un classement classique ?",
@@ -253,7 +251,7 @@ const text: SiteContent = {
       },
       curve: {
         title: "De l'écart d'ELO aux chances de victoire",
-        caption: 'La formule du résultat attendu, en courbe. Déplace le curseur. Les points sont calculés avec un facteur K de 32.',
+        caption: 'Déplace le curseur et regarde comment l\'écart d\'ELO change les chances de victoire. Les points sont calculés avec un facteur K de 32.',
         slider: "Écart d'ELO",
         above: 'Tu as {n} points de plus que ton adversaire',
         below: 'Tu as {n} points de moins que ton adversaire',
@@ -279,11 +277,11 @@ const text: SiteContent = {
       origin: [
         {
           year: '1960',
-          text: "La fédération américaine des échecs adopte le système. Il est vite considéré comme plus juste et plus précis que l'ancien.",
+          text: "La fédération américaine des échecs adopte le système. Il remplace l'ancien système de points.",
         },
         {
           year: '1970',
-          text: "La Fédération internationale des échecs suit. Jusqu'au milieu des années 1980, Elo calcule lui-même les nombres.",
+          text: "La Fédération internationale des échecs suit. Pendant de nombreuses années, Elo calcule lui-même les nombres.",
         },
         {
           year: "Aujourd'hui",
@@ -305,7 +303,7 @@ const text: SiteContent = {
 
   leaderboard: {
     meta: {
-      title: 'Créer un classement ELO dans le navigateur',
+      title: 'Créer un classement ELO gratuit dans le navigateur',
       description:
         'Crée un classement dans ton navigateur. Ajoute des joueurs, enregistre les matchs et ELO fait le calcul. La liste reste chez toi, avec export et import.',
     },
@@ -448,7 +446,7 @@ const text: SiteContent = {
           items: [
             {
               title: 'Beaucoup de matchs courts',
-              body: "Une soirée de tennis de table donne beaucoup de résultats. ELO se sert de chacun d'eux, donc le classement devient vite fiable.",
+              body: "Une soirée de tennis de table donne beaucoup de résultats. ELO se sert de chacun d'eux, donc le classement prend vite forme.",
             },
             {
               title: 'Présence irrégulière, pas de souci',
@@ -456,7 +454,7 @@ const text: SiteContent = {
             },
             {
               title: 'Défier les meilleurs, ça paie',
-              body: "Une victoire contre quelqu'un de mieux classé rapporte le plus de points. Résultat : plus de matchs serrés, et moins de discussions pour savoir qui est vraiment le meilleur.",
+              body: "Une victoire contre quelqu'un de mieux classé rapporte le plus de points, et une défaite contre lui coûte peu.",
             },
           ],
         },
@@ -481,7 +479,7 @@ const text: SiteContent = {
           {
             h2: 'Au club',
             body: [
-              "Un classement interne donne un fil conducteur aux soirées d'entraînement. Les joueurs voient qui défier, et les nouveaux membres trouvent vite leur niveau.",
+              "Avec un classement interne, les joueurs suivent leur propre progression au fil de la saison. Ils voient qui défier, et les nouveaux membres trouvent leur niveau.",
               'Tu décides qui peut enregistrer des matchs : tous les membres, ou seulement ceux qui gèrent le classement. À la fin de la saison, tu annonces le top 3 dans le chat et tu repars de zéro.',
             ],
           },
@@ -527,7 +525,7 @@ const text: SiteContent = {
             'Crée un classement ELO de baby-foot. Enregistre les matchs en quelques secondes, en simple ou en double, change de partenaire à volonté et vois qui gagne.',
         },
         headline: { pre: 'Classement de', big: 'baby-foot', post: '' },
-        lead: 'Le baby-foot se joue surtout à deux contre deux, avec un partenaire différent à chaque fois. ELO Rankings donne quand même à chaque joueur son propre ELO. Le classement est dans le cloud et se met à jour en direct chez tout le monde.',
+        lead: 'Le baby-foot se joue souvent à deux contre deux, volontiers avec un partenaire différent d\'un match à l\'autre. ELO Rankings donne quand même à chaque joueur son propre ELO. Le classement est dans le cloud et se met à jour en direct chez tout le monde.',
         why: {
           h2: 'Pourquoi ELO convient au baby-foot',
           items: [
@@ -557,7 +555,7 @@ const text: SiteContent = {
           {
             h2: 'Au bureau',
             body: [
-              "Avec un classement, le baby-foot devient plus qu'un passe-temps. Le chat du classement sert à organiser les matchs, et tu peux recevoir une notification quand quelqu'un te dépasse.",
+              "Le classement montre qui est en tête, même à ceux qui n'étaient pas là pour le match de midi. Le chat du classement sert à organiser les matchs, et tu peux recevoir une notification quand quelqu'un te dépasse.",
             ],
           },
         ],

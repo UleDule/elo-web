@@ -27,7 +27,7 @@ export const de: SiteContent = {
     learn: {
       heading: 'Mehr erfahren',
       eloTitle: 'So funktioniert die ELO-Zahl',
-      eloBody: 'Erklärung mit Grafiken zum Ausprobieren, K-Faktor und einem Rechner, der wie die App rechnet.',
+      eloBody: 'Sieh, wie ELO berechnet wird, probiere die Grafiken selbst aus und rechne Spiele mit dem Rechner aus.',
       sportsHeading: 'ELO Rankings für deinen Sport',
     },
     footer: {
@@ -46,7 +46,7 @@ export const de: SiteContent = {
 
   elo: {
     meta: {
-      title: 'ELO-Zahl erklärt, mit ELO-Rechner',
+      title: 'Was ist die ELO-Zahl? Erklärung und ELO-Rechner',
       description:
         'Die ELO-Zahl zeigt, wie gut ein Spieler im Vergleich zu anderen ist. So wandern die Punkte, das bewirkt der K-Faktor, daher kommt das System. Mit ELO-Rechner.',
     },
@@ -80,12 +80,11 @@ export const de: SiteContent = {
       h2: 'So wandern die Punkte',
       body: [
         'Nach jedem Spiel wird das Ergebnis mit der Vorhersage verglichen. Der Sieger bekommt Punkte, der Verlierer gibt genauso viele ab. Hat der Favorit das Erwartete getan, wandern wenige Punkte. Gewinnt der Außenseiter, wandern viele.',
-        'So korrigiert sich die Zahl selbst. Ist deine Wertung zu niedrig, gewinnst du öfter als erwartet und kletterst. Ist sie zu hoch, verlierst du Punkte, bis sie passt. Nach einigen Spielen stehen alle ungefähr dort, wo sie hingehören.',
-        'Deshalb zählt, wen du schlägst. Ein Sieg gegen den Besten der Gruppe bringt viele Punkte, ein Sieg gegen einen Anfänger fast keine.',
+        'So korrigiert sich die Zahl selbst. Ist deine Wertung zu niedrig, gewinnst du öfter als erwartet und kletterst. Ist sie zu hoch, verlierst du Punkte. Je mehr ihr spielt, desto näher kommt jeder dorthin, wo er hingehört.',
       ],
     },
     formula: {
-      h2: 'Die Formel',
+      h2: 'Die ELO-Formel',
       intro: 'Die Rechnung hat zwei Schritte. Zuerst wird aus dem Wertungsunterschied das erwartete Ergebnis berechnet. Dann wird die Wertung an das tatsächliche Ergebnis angepasst.',
       expectedLabel: 'Erwartetes Ergebnis',
       expected: 'E = 1 / (1 + 10^((Wertung des Gegners − deine Wertung) / 400))',
@@ -94,7 +93,7 @@ export const de: SiteContent = {
       legend: [
         'Das Ergebnis ist 1 für einen Sieg, 0,5 für ein Unentschieden und 0 für eine Niederlage.',
         'E ist eine Zahl zwischen 0 und 1. Ein Wert von 0,64 bedeutet, dass du voraussichtlich 64 Prozent der Punkte holst.',
-        'K ist der K-Faktor. Er bestimmt, wie viel ein einzelnes Spiel bewegen kann.',
+        'K ist der K-Faktor. Er bestimmt, wie stark sich die Wertung in einem einzelnen Spiel ändern kann.',
         '400 ist eine feste Skala: Mit 400 Punkten mehr als dein Gegner gewinnst du voraussichtlich etwa zehn von elf Spielen.',
       ],
     },
@@ -126,10 +125,10 @@ export const de: SiteContent = {
       winChance: 'Siegchance',
       newRating: 'Neue Wertung',
       change: 'Änderung',
-      note: 'Die Siegchance ist das erwartete Ergebnis aus der Formel oben. Im Doppel verwendest du den Durchschnitt der Wertungen jedes Teams.',
+      note: 'Die Siegchance ist das erwartete Ergebnis aus der Formel oben, wobei ein Unentschieden als halber Sieg zählt. Im Doppel verwendest du den Durchschnitt der Wertungen jedes Teams.',
     },
     good: {
-      h2: 'Gut zu wissen',
+      h2: 'Startwertung, Unentschieden und Doppel',
       items: [
         {
           h3: 'Startwertung',
@@ -159,15 +158,14 @@ export const de: SiteContent = {
       recognized: {
         h3: 'Warum ist es so anerkannt?',
         body: [
-          'Das System ist einfach: eine Formel, und ein Spiel lässt sich mit dem Taschenrechner ausrechnen. Trotzdem berücksichtigt es, gegen wen du spielst, es sagt vorher, wie ein Spiel voraussichtlich ausgeht, und es korrigiert sich selbst, wenn ein Spieler besser oder schlechter wird.',
           'Im Schach ist die Zahl zum Maßstab schlechthin geworden. An ihr hängen die Titel: Für den Großmeistertitel braucht man unter anderem eine Wertung von 2500.',
         ],
       },
       today: {
         h3: 'Weit über das Schachbrett hinaus',
         body: [
-          'Heute wird dasselbe Prinzip im Tennis, Fußball, Basketball, Billard, bei Brettspielen und im E-Sport verwendet. Die Fußball-Weltrangliste der Männer beruht seit 2018 auf ELO, die der Frauen ebenfalls. Im deutschen Tischtennis hat seit 2011 jeder aktive Spieler mit dem TTR-Wert eine ähnliche Wertungszahl.',
-          'Im Netz ist das längst Alltag. Schachseiten und viele Onlinespiele nutzen Varianten des Systems für das Matchmaking: Du bekommst jemanden zugeteilt, der ungefähr so gut ist wie du.',
+          'Heute wird dasselbe Prinzip im Fußball, Basketball, Billard, bei Brettspielen und im E-Sport verwendet. Die Fußball-Weltrangliste der Männer beruht seit 2018 auf ELO, die der Frauen ebenfalls. Im deutschen Tischtennis hat seit 2011 jeder aktive Spieler mit dem TTR-Wert eine ähnliche Wertungszahl.',
+          'Schachseiten und viele Onlinespiele nutzen Varianten des Systems für das Matchmaking: Du bekommst jemanden zugeteilt, der ungefähr so gut ist wie du.',
         ],
       },
       hallPhoto: {
@@ -190,7 +188,7 @@ export const de: SiteContent = {
         },
         {
           q: 'Müssen alle gleich viele Spiele machen?',
-          a: 'Nein. Die Punkte hängen davon ab, gegen wen du spielst und wie es ausgeht, nicht davon, wie viele Spiele du gemacht hast. Deshalb funktioniert ELO gut in Gruppen, in denen manche öfter spielen als andere.',
+          a: 'Nein. Die Punkte hängen davon ab, gegen wen du spielst und wie es ausgeht, nicht davon, wie viele Spiele du gemacht hast. Deshalb funktioniert ELO gut in Gruppen, in denen manche öfter spielen als andere. Die Wertung von jemandem mit wenigen Spielen ist aber unsicherer.',
         },
         {
           q: 'Ist ELO dasselbe wie eine Ligatabelle?',
@@ -227,7 +225,7 @@ export const de: SiteContent = {
       },
       curve: {
         title: 'Vom Wertungsunterschied zur Siegchance',
-        caption: 'Die Formel für das erwartete Ergebnis, gezeichnet. Zieh am Regler. Die Punkte sind mit K-Faktor 32 gerechnet.',
+        caption: 'Zieh am Regler und sieh, wie der Wertungsunterschied die Siegchance verändert. Die Punkte sind mit K-Faktor 32 gerechnet.',
         slider: 'Wertungsunterschied',
         above: 'Du liegst {n} Punkte über deinem Gegner',
         below: 'Du liegst {n} Punkte unter deinem Gegner',
@@ -253,11 +251,11 @@ export const de: SiteContent = {
       origin: [
         {
           year: '1960',
-          text: 'Der US-Schachverband führt das System ein. Es gilt bald als fairer und genauer als das alte.',
+          text: 'Der US-Schachverband führt das System ein. Es ersetzt das alte Punktesystem.',
         },
         {
           year: '1970',
-          text: 'Der Weltschachverband folgt. Bis Mitte der 1980er-Jahre rechnet Elo die Zahlen selbst aus.',
+          text: 'Der Weltschachverband folgt. Viele Jahre lang rechnet Elo die Zahlen selbst aus.',
         },
         {
           year: 'Heute',
@@ -279,7 +277,7 @@ export const de: SiteContent = {
 
   leaderboard: {
     meta: {
-      title: 'Rangliste mit ELO im Browser erstellen',
+      title: 'Kostenlose Rangliste mit ELO im Browser erstellen',
       description:
         'Erstelle direkt im Browser eine Rangliste mit ELO. Lege Spieler an, trage Spiele ein und sieh die Tabelle. Die Liste bleibt bei dir, mit Export und Import.',
     },
@@ -422,7 +420,7 @@ export const de: SiteContent = {
           items: [
             {
               title: 'Viele kurze Spiele',
-              body: 'Tischtennis liefert an einem Abend viele Ergebnisse. ELO nutzt jedes davon, deshalb wird die Rangliste schnell aussagekräftig.',
+              body: 'Tischtennis liefert an einem Abend viele Ergebnisse. ELO nutzt jedes davon, deshalb nimmt die Rangliste schnell Gestalt an.',
             },
             {
               title: 'Unregelmäßige Teilnahme ist kein Problem',
@@ -430,7 +428,7 @@ export const de: SiteContent = {
             },
             {
               title: 'Herausfordern lohnt sich',
-              body: 'Ein Sieg gegen jemanden weiter oben bringt am meisten. Das sorgt für mehr enge Spiele und weniger Diskussionen darüber, wer eigentlich am besten ist.',
+              body: 'Ein Sieg gegen jemanden weiter oben bringt am meisten, und eine Niederlage gegen ihn kostet wenig.',
             },
           ],
         },
@@ -455,7 +453,7 @@ export const de: SiteContent = {
           {
             h2: 'Im Verein',
             body: [
-              'Eine interne Rangliste gibt den Trainingsabenden einen roten Faden. Die Spieler sehen, wen sie herausfordern sollten, und neue Mitglieder finden schnell ihr Niveau. Das Prinzip kennen viele Vereinsspieler schon vom TTR-Wert, der ebenfalls auf dem ELO-System aufbaut.',
+              'Mit einer internen Rangliste verfolgen die Spieler ihre eigene Entwicklung über die Saison. Sie sehen, wen sie herausfordern sollten, und neue Mitglieder finden ihr Niveau. Das Prinzip kennen viele Vereinsspieler schon vom TTR-Wert, der ebenfalls auf dem ELO-System aufbaut.',
               'Du entscheidest, wer Spiele eintragen darf: alle Mitglieder oder nur, wer die Tabelle verwaltet. Am Ende der Saison gibst du die besten drei im Chat bekannt und startest neu.',
             ],
           },
@@ -501,7 +499,7 @@ export const de: SiteContent = {
             'Erstelle eine ELO-Rangliste für Tischkicker. Trage Einzel und Doppel in Sekunden ein, auch mit wechselnden Partnern, und sieh, wer am Tisch am besten ist.',
         },
         headline: { pre: 'Rangliste für', big: 'Tischkicker', post: '' },
-        lead: 'Tischfußball wird meist zwei gegen zwei gespielt, jedes Mal mit neuen Partnern. ELO Rankings gibt trotzdem jedem Spieler seine eigene Wertung. Die Tabelle liegt in der Cloud, und die Rangliste aktualisiert sich live bei allen, die dabei sind.',
+        lead: 'Tischfußball wird oft zwei gegen zwei gespielt, gern mit wechselnden Partnern. ELO Rankings gibt trotzdem jedem Spieler seine eigene Wertung. Die Tabelle liegt in der Cloud, und die Rangliste aktualisiert sich live bei allen, die dabei sind.',
         why: {
           h2: 'Warum ELO zu Tischkicker passt',
           items: [
@@ -531,7 +529,7 @@ export const de: SiteContent = {
           {
             h2: 'Im Büro',
             body: [
-              'Eine Rangliste macht den Tisch zu mehr als einem Zeitvertreib. Im Chat der Tabelle werden Spiele verabredet, und du kannst dich benachrichtigen lassen, wenn dich jemand überholt.',
+              'Die Rangliste zeigt, wer vorne liegt, auch denen, die beim Mittagsspiel nicht dabei waren. Im Chat der Tabelle werden Spiele verabredet, und du kannst dich benachrichtigen lassen, wenn dich jemand überholt.',
             ],
           },
         ],
