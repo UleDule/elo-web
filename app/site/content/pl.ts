@@ -35,12 +35,12 @@ export const pl: SiteContent = {
     learn: {
       heading: 'Dowiedz się więcej',
       eloTitle: 'Jak działa ranking ELO',
-      eloBody: 'Jak liczy się ELO, wykresy do samodzielnego sprawdzenia i kalkulator do twoich meczów.',
+      eloBody: 'Zobacz, jak liczy się ELO, wypróbuj wykresy i policz swoje mecze w kalkulatorze.',
       sportsHeading: 'ELO Rankings w twojej dyscyplinie',
     },
     footer: {
       tagline: 'Rozstrzygnij, kto lepszy',
-      explore: 'Odkrywaj',
+      explore: 'Na skróty',
       help: 'Pomoc',
     },
   },
@@ -48,15 +48,15 @@ export const pl: SiteContent = {
   home: {
     title: 'ELO Rankings: ranking ELO dla ping-ponga, szachów i rzutek',
     description:
-      "Stwórz ranking ELO dla klubu, biura albo ekipy. Rejestruj mecze w ping-ponga, szachy, rzutki, piłkarzyki i bilard. Za darmo na iPhone'a i Androida.",
-    online: 'Ranking jest w chmurze. Gdy ktoś zarejestruje mecz, aktualizuje się na żywo u wszystkich graczy.',
+      "Stwórz ranking ELO dla klubu, biura lub znajomych. Zapisuj wyniki gier w ping-ponga, szachy, darta, piłkarzyki i bilard. Za darmo na iPhone'a i Androida.",
+    online: 'Tablica jest w chmurze. Gdy ktoś zarejestruje mecz, ranking aktualizuje się na żywo u wszystkich graczy.',
   },
 
   elo: {
     meta: {
       title: 'Jak działa ranking ELO: wzór i kalkulator',
       description:
-        'Ranking ELO pokazuje, jak dobry jest gracz na tle innych. Zobacz, jak wędrują punkty, co robi współczynnik K i skąd wziął się system ELO. Wypróbuj kalkulator.',
+        'Ranking ELO pokazuje, jak dobry jest gracz na tle innych. Zobacz, jak zmieniają się punkty, jak działa współczynnik K i skąd się wziął. Wypróbuj kalkulator.',
     },
     headline: { pre: 'Jak działa', big: 'ranking ELO', post: '' },
     lead: 'ELO to liczba, która pokazuje, jak dobry jest gracz na tle pozostałych. Zależy od tego, z kim wygrywasz i z kim przegrywasz, a nie tylko od tego, jak często wygrywasz.',
@@ -71,29 +71,29 @@ export const pl: SiteContent = {
       items: [
         {
           title: 'Jak dobrze grasz',
-          body: 'ELO to miara siły gry. Na górze jest ten, kto najlepiej radził sobie z pozostałymi w grupie.',
+          body: 'ELO to miara siły gry. Na czele rankingu jest ten, kto najlepiej radził sobie z pozostałymi w grupie.',
         },
         {
           title: 'Kto jest faworytem',
-          body: 'Różnica między ELO dwóch graczy to prognoza. Jeśli masz o 100 punktów więcej niż przeciwnik, według niej wygrasz mniej więcej dwa mecze na trzy.',
+          body: 'Z różnicy między ELO dwóch graczy wynika prognoza. Jeśli masz o 100 punktów więcej niż przeciwnik, według niej wygrasz mniej więcej dwa mecze na trzy.',
         },
         {
           title: 'Kto z kim powinien zagrać',
           body: 'Dwóch graczy o zbliżonym ELO to wyrównany mecz. Dlatego ELO służy też do matchmakingu, czyli dobierania przeciwników tak, żeby wygrać mógł każdy z nich.',
         },
       ],
-      note: 'Ta liczba ma znaczenie tylko w grupie, w której ją wyliczono. Nie da się porównać 1200 w ping-pongu w pracy z 1200 w szachach.',
+      note: 'Ta liczba ma znaczenie tylko w grupie, w której ją wyliczono. Nie da się porównać 1200 w firmowym ping-pongu z 1200 w szachach.',
     },
     how: {
-      h2: 'Jak wędrują punkty',
+      h2: 'Jak zmienia się liczba punktów',
       body: [
-        'Po każdym meczu wynik porównuje się z prognozą. Zwycięzca dostaje punkty, a przegrany traci dokładnie tyle samo. Jeśli faworyt zrobił swoje, wędruje niewiele punktów. Jeśli wygrał gracz niżej notowany, wędruje ich dużo.',
-        'Dzięki temu liczba sama się koryguje. Jeśli twoje ELO jest za niskie, wygrywasz częściej, niż wynika z prognozy, i idziesz w górę. Jeśli jest za wysokie, tracisz punkty. Im więcej meczów gracie, tym bliżej swojego miejsca jest każdy.',
+        'Po każdym meczu wynik porównuje się z prognozą. Zwycięzca dostaje punkty, a przegrany traci dokładnie tyle samo. Jeśli wygrał faworyt, przechodzi niewiele punktów. Jeśli wygrał gracz niżej notowany, przechodzi ich dużo.',
+        'Dzięki temu liczba sama się koryguje. Jeśli twoje ELO jest za niskie, wygrywasz częściej, niż wynika z prognozy, i idziesz w górę. Jeśli jest za wysokie, tracisz punkty. Im więcej meczów gracie, tym lepiej ranking odzwierciedla poziom graczy.',
       ],
     },
     formula: {
       h2: 'Wzór ELO',
-      intro: 'Obliczenia mają dwa kroki. Najpierw z różnicy ELO wylicza się oczekiwany wynik. Potem ELO zmienia się zależnie od tego, co naprawdę się wydarzyło.',
+      intro: 'Obliczenia przebiegają w dwóch etapach. Najpierw na podstawie różnicy ELO oblicza się oczekiwany wynik. Następnie aktualizuje się ELO zgodnie z rzeczywistym wynikiem meczu.',
       expectedLabel: 'Oczekiwany wynik',
       expected: 'E = 1 / (1 + 10^((ELO przeciwnika − twoje ELO) / 400))',
       newLabel: 'Nowe ELO',
@@ -108,14 +108,14 @@ export const pl: SiteContent = {
     kFactor: {
       h2: 'Czym jest współczynnik K?',
       body: [
-        'Współczynnik K określa, o ile jeden mecz może zmienić ELO. Przy wysokim K szybko idzie się w górę i w dół. Przy niskim K ranking jest spokojniejszy i potrzeba więcej meczów, żeby się zmienił.',
-        'Które K wybrać, zależy od tego, jak często gracie. W szachach na najwyższym poziomie współczynnik K wynosi 10, więc ELO najlepszych zmienia się powoli.',
+        'Współczynnik K określa, o ile jeden mecz może zmienić ELO. Im wyższe K, tym większe zmiany punktów po każdym meczu. Przy niższym K ranking jest stabilniejszy i zmienia się wolniej.',
+        'Wybór wartości K zależy od tego, jak często gracie. W szachach na najwyższym poziomie współczynnik K wynosi 10, więc ELO najlepszych graczy zmienia się powoli.',
       ],
-      equalLabel: 'Wygrana z równie dobrym graczem daje',
+      equalLabel: 'Wygrana z graczem o takim samym ELO daje',
       rows: [
         { name: 'Wolny', k: 16, fits: 'Dla grup, które grają dużo i chcą stabilnego rankingu.' },
         { name: 'Normalny', k: 32, fits: 'Najczęstszy wybór. Sprawdza się w większości grup.' },
-        { name: 'Szybki', k: 64, fits: 'Dla grup, które grają rzadko albo chcą, żeby każdy mecz było widać w rankingu.' },
+        { name: 'Szybki', k: 64, fits: 'Dla grup, które grają rzadko albo chcą, żeby każdy mecz mocniej zmieniał ELO.' },
       ],
     },
     calculator: {
@@ -144,11 +144,11 @@ export const pl: SiteContent = {
         },
         {
           h3: 'Remis',
-          body: 'Remis liczy się obu graczom jak pół wygranej. Jeśli mają takie samo ELO, żadne punkty nie wędrują. Jeśli jeden jest wyżej notowany, kilka punktów trafia do drugiego.',
+          body: 'Remis liczy się dla obu graczy jak połowa wygranej. Jeśli mają takie samo ELO, liczba punktów się nie zmienia. W przeciwnym razie kilka punktów zyskuje gracz z niższym ELO.',
         },
         {
           h3: 'Debel',
-          body: 'Debel liczy się zwykle tak: bierze się średnie ELO każdej drużyny, a dwie średnie grają ze sobą, jakby były dwoma graczami. Obaj gracze z drużyny zyskują albo tracą tyle samo punktów, ale każdy nadal ma własne ELO. Dzięki temu możecie zmieniać partnera z meczu na mecz.',
+          body: 'W deblu często stosuje się średnie ELO każdej drużyny. Wynik oblicza się tak, jak w meczu dwóch graczy o tych wartościach ELO. Obaj gracze z drużyny zyskują albo tracą tyle samo punktów, ale każdy zachowuje własne ELO. Dzięki temu możecie zmieniać partnera z meczu na mecz.',
         },
       ],
     },
@@ -156,7 +156,7 @@ export const pl: SiteContent = {
       h2: 'Skąd się wzięło ELO?',
       intro: [
         'ELO to nie skrót, tylko nazwisko. Arpad Elo urodził się na Węgrzech w 1903 roku i jako dziecko wyjechał z rodzicami do Stanów Zjednoczonych. Od 1926 do 1969 roku wykładał fizykę na Uniwersytecie Marquette w Milwaukee, a przy tym był jednym z najsilniejszych szachistów w stanie: mistrzostwo Wisconsin wygrał osiem razy.',
-        'Amerykańska federacja szachowa miała już system punktowy, ale czasem dawał on liczby, które wielu uważało za mylące. Elo stworzył nowy, oparty na statystyce. Różnica między dwiema liczbami mówi w nim, jak często jeden gracz powinien wygrywać z drugim.',
+        'Amerykańska federacja szachowa miała już system punktowy, ale czasem dawał wyniki, które wielu uważało za mylące. Elo opracował nowy system oparty na statystyce. Różnica punktów pozwala w nim oszacować, jak często jeden gracz powinien wygrywać z drugim.',
       ],
       duelPhoto: {
         alt: 'Dwóch szachistów przy szachownicy, przed nimi tabliczki z nazwiskami, za nimi widzowie. Czarno-białe zdjęcie z 1960 roku.',
@@ -173,7 +173,7 @@ export const pl: SiteContent = {
         h3: 'Daleko poza szachownicą',
         body: [
           'Dziś ta sama zasada działa w piłce nożnej, koszykówce, bilardzie, grach planszowych i e-sporcie. Światowy ranking piłkarski mężczyzn opiera się na ELO od 2018 roku, a ranking kobiet też z niego korzysta. W niemieckim tenisie stołowym od 2011 roku każdy aktywny zawodnik ma liczbę wyliczaną w podobny sposób.',
-          'Serwisy szachowe i wiele gier online używają odmian tego systemu do matchmakingu: dostajesz przeciwnika, który gra mniej więcej tak dobrze jak ty.',
+          'Serwisy szachowe i wiele gier online wykorzystują odmiany tego systemu do dobierania przeciwników o podobnym poziomie gry.',
         ],
       },
       hallPhoto: {
@@ -192,15 +192,15 @@ export const pl: SiteContent = {
         },
         {
           q: 'Czy mogę stracić punkty, kiedy wygram?',
-          a: 'Nie. Wygrana nigdy nie daje minusa. Jeśli przeciwnik jest notowany dużo niżej, możesz dostać tylko jeden punkt albo ani jednego, gdy zmiana jest zaokrąglana do pełnych punktów.',
+          a: 'Nie. Za wygraną nie tracisz punktów. Jeśli przeciwnik jest notowany dużo niżej, możesz dostać tylko jeden punkt albo ani jednego, gdy zmiana jest zaokrąglana do pełnych punktów.',
         },
         {
           q: 'Czy wszyscy muszą rozegrać tyle samo meczów?',
-          a: 'Nie. Punkty zależą od tego, z kim grasz i jak ci idzie, a nie od liczby rozegranych meczów. Dlatego ELO dobrze się sprawdza w grupach, w których jedni grają częściej niż inni. ELO kogoś, kto rozegrał mało meczów, jest jednak mniej pewne.',
+          a: 'Nie. Punkty zależą od tego, z kim grasz i jak ci idzie, a nie od liczby rozegranych meczów. Dlatego ELO dobrze się sprawdza w grupach, w których jedni grają częściej niż inni. ELO kogoś, kto rozegrał mało meczów, jest jednak mniej miarodajne.',
         },
         {
           q: 'Czy ELO to to samo co zwykła tabela?',
-          a: 'Nie. Tabela liczy wygrane. ELO bierze pod uwagę, z kim wygrywasz, więc wygrana z najlepszym liczy się dużo bardziej niż wygrana z najniżej notowanym.',
+          a: 'Nie. W zwykłej tabeli każda wygrana jest warta tyle samo. ELO bierze pod uwagę, z kim wygrywasz, więc wygrana z najlepszym liczy się dużo bardziej niż wygrana z najniżej notowanym.',
         },
       ],
     },
@@ -226,9 +226,9 @@ export const pl: SiteContent = {
         prompt: 'Kto wygra? Wybierz jednego z graczy.',
         again: 'Wybieraj dalej i patrz, jak zmieniają się szanse.',
         kLabel: 'Współczynnik K: 32',
-        asExpected: 'Zgodnie z prognozą. Wędruje mało punktów.',
-        upset: 'Niespodzianka. Wędruje dużo punktów.',
-        even: 'Przed meczem szanse były równe. Wędruje około połowy współczynnika K.',
+        asExpected: 'Zgodnie z prognozą. Zwycięzca zyskuje niewiele punktów.',
+        upset: 'Niespodzianka. Zwycięzca zyskuje dużo punktów.',
+        even: 'Przed meczem szanse były równe. Zwycięzca dostaje około połowy współczynnika K.',
         reset: 'Zacznij od nowa',
       },
       curve: {
@@ -248,7 +248,7 @@ export const pl: SiteContent = {
       },
       doubles: {
         title: 'Jak liczy się mecz deblowy',
-        caption: 'Średnie grają ze sobą jak dwóch graczy. ELO każdego gracza z drużyny zmienia się o tyle samo.',
+        caption: 'Średnie ELO drużyn liczy się jak ELO dwóch graczy. Każdy gracz z drużyny zyskuje albo traci tyle samo punktów.',
         teamA: 'Drużyna A',
         teamB: 'Drużyna B',
         average: 'Średnia',
@@ -264,7 +264,7 @@ export const pl: SiteContent = {
           year: '1970',
           text: 'W jej ślady idzie Międzynarodowa Federacja Szachowa. Przez wiele lat Elo sam prowadzi obliczenia.',
         },
-        { year: 'Dziś', text: 'Z tej liczby korzystają sporty i gry na całym świecie, od szachów i piłki nożnej po e-sport.' },
+        { year: 'Dziś', text: 'System ELO wykorzystuje się w sportach i grach na całym świecie, od szachów i piłki nożnej po e-sport.' },
       ],
       ladder: {
         title: 'Miara siły w szachach',
@@ -274,7 +274,7 @@ export const pl: SiteContent = {
         im: 'Mistrz międzynarodowy',
         fm: 'Mistrz FIDE',
         cm: 'Kandydat na mistrza',
-        note: 'Tytuły arcymistrza i mistrza międzynarodowego wymagają też mocnych wyników w turniejach.',
+        note: 'Do tytułu arcymistrza lub mistrza międzynarodowego potrzebne są również dobre wyniki turniejowe.',
       },
     },
   },
@@ -286,7 +286,7 @@ export const pl: SiteContent = {
         'Stwórz ranking prosto w przeglądarce. Dodaj graczy, rejestruj mecze i zobacz tabelę liczoną według ELO. Bez konta, a ranking zapisuje się tylko u ciebie.',
     },
     headline: { pre: 'Stwórz własny', big: 'ranking', post: '' },
-    lead: 'Dodaj graczy i rejestruj, kto wygrał. Tabelę wylicza ten sam wzór ELO, którego używa aplikacja.',
+    lead: 'Dodaj graczy i rejestruj, kto wygrał. Ranking jest obliczany według tego samego wzoru ELO co w aplikacji.',
     navName: 'Własny ranking',
     card: {
       title: 'Stwórz ranking w przeglądarce',
@@ -297,7 +297,7 @@ export const pl: SiteContent = {
       loading: 'Wczytywanie rankingu…',
       unnamed: 'Bez nazwy',
       emptyTitle: 'Stwórz ranking',
-      emptyBody: 'Dodaj co najmniej dwóch graczy, a zarejestrujesz pierwszy mecz. Wszyscy zaczynają od 1000.',
+      emptyBody: 'Dodaj co najmniej dwóch graczy, aby zarejestrować pierwszy mecz. Wszyscy zaczynają od 1000.',
       editHeading: 'Edytuj ranking',
       settings: 'Ustawienia',
       listName: 'Nazwa rankingu',
@@ -314,11 +314,11 @@ export const pl: SiteContent = {
       save: 'Zapisz',
       cancel: 'Anuluj',
       remove: 'Usuń',
-      removeBlocked: 'Gracz ma już mecze, więc nie można go usunąć',
+      removeBlocked: 'Nie można usunąć gracza z zapisanymi meczami',
       errEmpty: 'Wpisz nazwę.',
       errTooLong: 'Nazwa może mieć najwyżej 30 znaków.',
       errDuplicate: 'Gracz o tej nazwie już istnieje.',
-      errFull: 'W rankingu może być najwyżej 100 graczy.',
+      errFull: 'Ranking jest pełny. Mieści najwyżej 100 graczy.',
       newMatch: 'Nowy mecz',
       registerMatch: 'Zarejestruj mecz',
       playerA: 'Gracz A',
@@ -330,7 +330,7 @@ export const pl: SiteContent = {
       confirmMatch: 'Zarejestruj mecz',
       needTwoPlayers: 'Dodaj co najmniej dwóch graczy, aby zarejestrować mecz.',
       pickTwo: 'Wybierz dwóch graczy i zwycięzcę, a zobaczysz zmianę, zanim potwierdzisz.',
-      matchesFull: 'W rankingu może być najwyżej 2000 meczów.',
+      matchesFull: 'Ranking jest pełny. Mieści najwyżej 2000 meczów.',
       doublesNote: 'Tutaj rejestrujesz mecze singlowe. Debel znajdziesz w aplikacji.',
       standings: 'Ranking',
       colRank: 'Poz.',
@@ -338,7 +338,7 @@ export const pl: SiteContent = {
       colRating: 'ELO',
       colRecord: 'W-P',
       colRecordDraw: 'W-R-P',
-      colLast: 'Ostatnio',
+      colLast: 'Zmiana',
       history: 'Historia meczów',
       historyShowing: 'Pokazano ostatnie mecze: {shown} z {total}.',
       beat: '{winner} wygrywa, {loser} przegrywa',
@@ -346,17 +346,17 @@ export const pl: SiteContent = {
       undo: 'Cofnij ostatni mecz',
       noMatches: 'Jeszcze żadnych meczów.',
       data: 'Przenieś lub wyczyść ranking',
-      dataHint: 'Eksport to plik z danymi. Zaimportuj go tutaj, w tej samej albo innej przeglądarce, żeby odzyskać ranking.',
+      dataHint: 'Wyeksportuj ranking do pliku, aby go zachować. Zaimportuj plik tutaj, w tej samej albo innej przeglądarce, żeby odzyskać ranking.',
       exportFile: 'Eksportuj',
       importFile: 'Importuj',
       clear: 'Wyczyść ranking',
       clearConfirm: 'Usunąć wszystkich graczy i wszystkie mecze? Tego nie da się cofnąć.',
       yesClear: 'Tak, wyczyść ranking',
-      importConfirm: 'Zastąpić obecny ranking rankingiem „{name}” (gracze: {players}, mecze: {matches})?',
+      importConfirm: 'Wczytać ranking „{name}” (gracze: {players}, mecze: {matches}) zamiast obecnego?',
       yesReplace: 'Tak, zastąp',
       importErrors: {
         notJson: 'Nie udało się odczytać pliku. Wybierz plik wyeksportowany z tej strony.',
-        tooLarge: 'Plik jest za duży jak na ranking z tej strony.',
+        tooLarge: 'Plik jest za duży, aby go zaimportować.',
         wrongFormat: 'To nie jest ranking wyeksportowany z tej strony.',
         wrongVersion: 'Plik pochodzi z innej wersji i nie da się go tutaj odczytać.',
         tooMany: 'W pliku jest więcej graczy lub meczów, niż może być w rankingu.',
@@ -365,7 +365,7 @@ export const pl: SiteContent = {
     },
     local: {
       h2: 'Ranking jest tylko w twojej przeglądarce',
-      body: 'Wszystko zapisuje się na tym urządzeniu. Nic nie jest nigdzie wysyłane i nikt inny nie widzi rankingu. Jeśli usuniesz dane przeglądarki, ranking zniknie. Wyeksportuj go, jeśli chcesz go zachować albo przenieść.',
+      body: 'Wszystko zapisuje się na tym urządzeniu. Ranking nie jest nigdzie wysyłany i nikt inny go nie widzi. Jeśli usuniesz dane przeglądarki, ranking zniknie. Wyeksportuj go, jeśli chcesz go zachować albo przenieść.',
     },
     app: {
       h2: 'W aplikacji ranking jest w chmurze',
@@ -373,7 +373,7 @@ export const pl: SiteContent = {
       points: [
         'Każdy rejestruje swoje mecze',
         'Zaproś graczy kodem QR albo linkiem',
-        'Własny czat tablicy i powiadomienie, gdy ktoś cię wyprzedzi',
+        'Czat dla graczy i powiadomienie, gdy ktoś cię wyprzedzi',
         'Debel, w którym każdy gracz ma własne ELO',
         'Możesz dołączyć do dowolnej liczby innych tablic',
       ],
@@ -387,7 +387,7 @@ export const pl: SiteContent = {
         },
         {
           q: 'Czy mogę udostępnić ranking innym?',
-          a: 'Możesz wyeksportować ranking do pliku i go wysłać. Odbiorca importuje plik tutaj i dostaje kopię. Potem kopie nie są już ze sobą połączone. Jeśli ten sam ranking ma prowadzić kilka osób, lepsza będzie aplikacja.',
+          a: 'Możesz wyeksportować ranking do pliku i go wysłać. Odbiorca importuje plik tutaj i dostaje kopię. Kopie nie aktualizują się nawzajem. Jeśli ten sam ranking ma prowadzić kilka osób, lepsza będzie aplikacja.',
         },
         {
           q: 'Czy liczy tak samo jak aplikacja?',
@@ -420,14 +420,14 @@ export const pl: SiteContent = {
         headline: { pre: '', big: 'tenis stołowy', post: 'z rankingiem ELO' },
         lead: 'ELO Rankings na bieżąco pokazuje, kto jest najlepszy przy stole. Gracie jak zwykle i rejestrujecie zwycięzcę. Tablica jest w chmurze, więc ranking aktualizuje się na żywo u wszystkich graczy.',
         why: {
-          h2: 'Dlaczego ELO pasuje do tenisa stołowego',
+          h2: 'Dlaczego ELO sprawdza się w tenisie stołowym',
           items: [
             {
               title: 'Dużo krótkich meczów',
-              body: 'W tenisie stołowym jeden wieczór daje wiele wyników. ELO korzysta z każdego z nich, więc ranking szybko nabiera kształtu.',
+              body: 'W tenisie stołowym w jeden wieczór można rozegrać wiele meczów. Każdy wynik wpływa na ELO, dzięki czemu ranking szybko nabiera kształtu.',
             },
             {
-              title: 'Nierówna frekwencja to nie problem',
+              title: 'Nie każdy musi grać równie często',
               body: 'Jedni grają co tydzień, inni raz w miesiącu. Punkty zależą od tego, z kim grasz, a nie od tego, jak często przychodzisz.',
             },
             {
@@ -441,15 +441,15 @@ export const pl: SiteContent = {
           items: [
             {
               title: 'Utwórz tablicę',
-              body: 'Wybierz tenis stołowy i nadaj tablicy nazwę. Graczy możesz dodać samodzielnie jako gości, nie potrzebują do tego konta.',
+              body: 'Wybierz Tenis stołowy i nadaj tablicy nazwę. Graczy możesz dodać samodzielnie jako gości. Nie potrzebują do tego konta.',
             },
             {
               title: 'Zaproś graczy',
-              body: 'Udostępnij link lub kod QR. Możesz też wydrukować plakat QR i powiesić go przy stole.',
+              body: 'Udostępnij link lub kod QR. Możesz też wydrukować plakat z kodem QR i powiesić go przy stole.',
             },
             {
               title: 'Rejestruj mecze',
-              body: 'Wybierz dwóch graczy i dotknij zwycięzcy. Ranking aktualizuje się od razu i każdy widzi go na swoim telefonie.',
+              body: 'Wybierz dwóch graczy i wskaż zwycięzcę. Ranking aktualizuje się od razu i każdy widzi go na swoim telefonie.',
             },
           ],
         },
@@ -464,7 +464,7 @@ export const pl: SiteContent = {
           {
             h2: 'W biurze',
             body: [
-              'Powieś plakat QR przy stole, a ludzie z pracy dołączą sami i nikt nie musi prowadzić listy. Mecz ping-ponga w przerwie na lunch trwa pięć minut, a zarejestrowanie go pięć sekund.',
+              'Powieś plakat z kodem QR przy stole, a koledzy z pracy dołączą sami i nikt nie musi prowadzić listy. Mecz ping-ponga w przerwie na lunch trwa pięć minut, a zarejestrowanie go pięć sekund.',
               'Każda tablica ma własny czat, a gdy ktoś cię wyprzedzi w rankingu, możesz dostać powiadomienie.',
             ],
           },
@@ -479,7 +479,7 @@ export const pl: SiteContent = {
         faq: [
           {
             q: 'Czy to coś kosztuje?',
-            a: 'Z aplikacji korzystasz za darmo i bez reklam. Możesz rejestrować tyle meczów, ile chcesz, mieć jedną własną tablicę online i dołączać do dowolnej liczby innych. Premium jest opcjonalne i daje między innymi wykres ELO oraz statystyki meczów z przeciwnikami.',
+            a: 'Z aplikacji korzystasz za darmo i bez reklam. Możesz rejestrować tyle meczów, ile chcesz, mieć jedną własną tablicę online i dołączać do dowolnej liczby innych. Premium jest opcjonalne i daje między innymi wykres ELO oraz statystyki bezpośrednich pojedynków.',
           },
           {
             q: 'Czy wszyscy muszą pobrać aplikację?',
@@ -505,7 +505,7 @@ export const pl: SiteContent = {
         headline: { pre: '', big: 'piłkarzyki', post: 'z rankingiem ELO' },
         lead: 'W piłkarzyki (futbol stołowy) gra się często dwóch na dwóch, nieraz zmieniając partnera z meczu na mecz. Mimo to w ELO Rankings każdy gracz ma własne ELO. Tablica jest w chmurze, więc ranking aktualizuje się na żywo u wszystkich graczy.',
         why: {
-          h2: 'Dlaczego ELO pasuje do piłkarzyków',
+          h2: 'Dlaczego ELO sprawdza się w piłkarzykach',
           items: [
             {
               title: 'Debel, a każdy ma własne ELO',
@@ -517,7 +517,7 @@ export const pl: SiteContent = {
             },
             {
               title: 'Zdążysz w przerwie',
-              body: 'Wybierz graczy i dotknij zwycięskiej drużyny. Zajmuje to kilka sekund, więc mecze faktycznie trafiają na tablicę.',
+              body: 'Wybierz graczy i dotknij zwycięskiej drużyny. Zajmuje to kilka sekund.',
             },
           ],
         },
@@ -525,8 +525,8 @@ export const pl: SiteContent = {
           h2: 'Jak zacząć',
           items: [
             { title: 'Utwórz tablicę', body: 'Jako sport wybierz Piłkarzyki i włącz debel. Dodaj graczy jako gości albo ich zaproś.' },
-            { title: 'Powieś kod QR', body: 'Wydrukuj plakat QR i powieś go przy stole, a nowi gracze od razu trafią na tablicę.' },
-            { title: 'Rejestruj mecze', body: 'Wybierz czterech graczy i dotknij drużyny, która wygrała. Ranking aktualizuje się od razu i każdy widzi go na swoim telefonie.' },
+            { title: 'Powieś kod QR', body: 'Wydrukuj plakat z kodem QR i powieś go przy stole, a nowi gracze od razu dołączą do tablicy.' },
+            { title: 'Rejestruj mecze', body: 'Wybierz czterech graczy i wskaż zwycięską drużynę. Ranking aktualizuje się od razu i każdy widzi go na swoim telefonie.' },
           ],
         },
         sections: [
@@ -540,7 +540,7 @@ export const pl: SiteContent = {
         faq: [
           {
             q: 'Czy możemy grać i singla, i debla?',
-            a: 'Tak. Jedno i drugie rejestruje się na tej samej tablicy, a każdy mecz liczy się do własnego ELO gracza.',
+            a: 'Tak. Oba rodzaje meczów rejestruje się na tej samej tablicy. Wynik każdego meczu wpływa na indywidualne ELO gracza.',
           },
           {
             q: 'Czy aplikacja zapisuje bramki?',
@@ -557,19 +557,19 @@ export const pl: SiteContent = {
         meta: {
           title: 'Dart (rzutki): ranking ELO dla klubu i ekipy',
           description:
-            'Stwórz ranking ELO w darcie (rzutkach): w klubie, w pubie albo w domu. Zarejestruj zwycięzcę w kilka sekund i śledź ranking przez cały sezon.',
+            'Stwórz ranking ELO dla graczy w darta w klubie, pubie lub domu. Zapisuj wyniki w kilka sekund i śledź ranking przez cały sezon.',
         },
         headline: { pre: '', big: 'dart', post: 'z rankingiem ELO' },
-        lead: 'ELO Rankings daje waszej ekipie od rzutek wspólny ranking w chmurze. Gracie jak zwykle i rejestrujecie, kto wygrał, a ranking aktualizuje się na żywo u wszystkich graczy.',
+        lead: 'ELO Rankings daje waszej ekipie wspólny ranking darta w chmurze. Gracie jak zwykle i rejestrujecie, kto wygrał, a ranking aktualizuje się na żywo u wszystkich graczy.',
         why: {
-          h2: 'Dlaczego ELO pasuje do darta',
+          h2: 'Dlaczego ELO sprawdza się w grze w darta',
           items: [
             {
               title: 'Liczy się, kogo pokonasz',
               body: 'Wygrana z najlepszym w klubie daje więcej niż wygrana z początkującym. Ranking pokazuje siłę gry, a nie tylko liczbę wygranych.',
             },
             {
-              title: 'Nierówna frekwencja nie szkodzi',
+              title: 'Nie każdy musi grać równie często',
               body: 'Nie wszyscy przychodzą co wieczór. ELO działa także wtedy, gdy gracze mają na koncie różną liczbę meczów.',
             },
             {
@@ -581,9 +581,9 @@ export const pl: SiteContent = {
         steps: {
           h2: 'Jak zacząć',
           items: [
-            { title: 'Utwórz tablicę', body: 'Wybierz dart i nadaj tablicy nazwę. Dodaj graczy jako gości albo ich zaproś.' },
-            { title: 'Zaproś graczy', body: 'Udostępnij link lub kod QR albo powieś plakat QR przy tarczy.' },
-            { title: 'Rejestruj mecze', body: 'Wybierz dwóch graczy i dotknij zwycięzcy. Ranking aktualizuje się od razu i każdy widzi go na swoim telefonie.' },
+            { title: 'Utwórz tablicę', body: 'Wybierz Dart i nadaj tablicy nazwę. Dodaj graczy jako gości albo ich zaproś.' },
+            { title: 'Zaproś graczy', body: 'Udostępnij link lub kod QR albo powieś plakat z kodem QR przy tarczy.' },
+            { title: 'Rejestruj mecze', body: 'Wybierz dwóch graczy i wskaż zwycięzcę. Ranking aktualizuje się od razu i każdy widzi go na swoim telefonie.' },
           ],
         },
         sections: [
@@ -596,12 +596,12 @@ export const pl: SiteContent = {
         ],
         faq: [
           {
-            q: 'Czy aplikacja liczy punkty w 501 albo crickecie?',
+            q: 'Czy aplikacja liczy punkty w 501 albo w grze Cricket?',
             a: 'Nie. ELO Rankings rejestruje, kto wygrał mecz, a nie poszczególne rzuty.',
           },
           {
-            q: 'Czy możemy grać debla?',
-            a: 'Tak. Debla rejestruje się na tej samej tablicy, a każdy gracz ma własne ELO.',
+            q: 'Czy można grać w parach?',
+            a: 'Tak. Mecze w parach rejestruje się na tej samej tablicy, a każdy gracz ma własne ELO.',
           },
           {
             q: 'Czy to coś kosztuje?',
@@ -614,12 +614,12 @@ export const pl: SiteContent = {
         meta: {
           title: 'Bilard i snooker: ranking ELO dla klubu i pubu',
           description:
-            'Stwórz ranking ELO w bilardzie: w klubie, w pubie albo w biurze. Zarejestruj zwycięzcę w kilka sekund i zobacz, kto jest najlepszy przy stole.',
+            'Stwórz ranking ELO dla graczy w bilard w klubie, pubie lub biurze. Zapisuj wyniki w kilka sekund i sprawdź, kto prowadzi w rankingu.',
         },
         headline: { pre: '', big: 'bilard', post: 'z rankingiem ELO' },
         lead: 'ELO Rankings daje waszej bilardowej ekipie wspólny ranking w chmurze, niezależnie od tego, czy gracie w ósemkę, dziewiątkę czy snookera. Gdy ktoś zarejestruje mecz, ranking aktualizuje się na żywo u wszystkich graczy.',
         why: {
-          h2: 'Dlaczego ELO pasuje do bilarda',
+          h2: 'Dlaczego ELO sprawdza się w bilardzie',
           items: [
             {
               title: 'Liczy się, kogo pokonasz',
@@ -630,7 +630,7 @@ export const pl: SiteContent = {
               body: 'Do ELO wystarczy wiedzieć, kto wygrał. Możecie mieć osobną tablicę dla każdej odmiany albo jedną wspólną dla wszystkich.',
             },
             {
-              title: 'Nierówna frekwencja nie szkodzi',
+              title: 'Nie każdy musi grać równie często',
               body: 'Jedni grają co tydzień, inni rzadko. Punkty zależą od przeciwnika, a nie od liczby meczów.',
             },
           ],
@@ -639,8 +639,8 @@ export const pl: SiteContent = {
           h2: 'Jak zacząć',
           items: [
             { title: 'Utwórz tablicę', body: 'Jako sport wybierz Bilard albo Pool i nadaj tablicy nazwę. Dodaj graczy jako gości albo ich zaproś.' },
-            { title: 'Zaproś graczy', body: 'Udostępnij link lub kod QR albo powieś plakat QR przy stole.' },
-            { title: 'Rejestruj mecze', body: 'Wybierz dwóch graczy i dotknij zwycięzcy. Ranking aktualizuje się od razu i każdy widzi go na swoim telefonie.' },
+            { title: 'Zaproś graczy', body: 'Udostępnij link lub kod QR albo powieś plakat z kodem QR przy stole.' },
+            { title: 'Rejestruj mecze', body: 'Wybierz dwóch graczy i wskaż zwycięzcę. Ranking aktualizuje się od razu i każdy widzi go na swoim telefonie.' },
           ],
         },
         sections: [
@@ -653,12 +653,12 @@ export const pl: SiteContent = {
         ],
         faq: [
           {
-            q: 'Czy możemy grać debla?',
-            a: 'Tak. Debla rejestruje się na tej samej tablicy, a każdy gracz ma własne ELO.',
+            q: 'Czy można grać w parach?',
+            a: 'Tak. Mecze w parach rejestruje się na tej samej tablicy, a każdy gracz ma własne ELO.',
           },
           {
             q: 'Czy aplikacja zapisuje partie albo punkty?',
-            a: 'Nie. Rejestrujecie tylko to, kto wygrał mecz. O tym, ile partii składa się na mecz, decydujecie wy.',
+            a: 'Nie. Rejestrujecie tylko zwycięzcę meczu. Sami ustalacie, z ilu partii składa się mecz.',
           },
           {
             q: 'Czy to coś kosztuje?',
