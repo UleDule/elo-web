@@ -173,7 +173,7 @@ function Menu({
         )}
       </summary>
       <div
-        className="absolute end-0 top-full mt-2 min-w-48 max-h-[70vh] overflow-y-auto rounded-xl p-1.5 shadow-2xl"
+        className="absolute end-0 top-full mt-2 min-w-48 max-h-[calc(100dvh-5rem)] overflow-y-auto rounded-xl p-1.5 shadow-2xl"
         style={{ background: '#1D1238', border: '1px solid rgba(196,160,255,0.26)' }}
       >
         {children}
@@ -195,18 +195,19 @@ function MenuLink({
   lang?: string
   dir?: 'ltr' | 'rtl'
 }) {
+  // Retningen står på teksten, ikke på lenken: da står alle navnene langs samme kant
+  // som resten av menyen, også det arabiske.
   return (
     <Link
       href={to}
       prefetch={false}
       lang={lang}
-      dir={dir}
       aria-current={current ? 'page' : undefined}
-      className={`block rounded-lg px-3 py-2 text-sm whitespace-nowrap transition-colors ${
+      className={`block rounded-lg px-3 py-2 [@media(max-height:700px)]:py-1.5 text-sm whitespace-nowrap transition-colors ${
         current ? 'bg-primary/15 text-white font-semibold' : 'text-text/85 hover:bg-white/5 hover:text-white'
       }`}
     >
-      {children}
+      {dir ? <span dir={dir}>{children}</span> : children}
     </Link>
   )
 }

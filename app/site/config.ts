@@ -27,8 +27,9 @@ export type Locale = {
   display: 'bebas' | 'oswald' | 'cairo' | 'jp' | 'kr'
 }
 
-// Engelsk først, så resten alfabetisk på eget navn (samme rekkefølge som språkvelgeren
-// på invitasjonssidene).
+// Engelsk først, så resten alfabetisk på eget navn, og arabisk sist: det skrives fra
+// høyre og ble stående alene på motsatt side midt i språkmenyen (eiers ønske 10. des).
+// Språkvelgeren på invitasjonssidene har flagg og egen rekkefølge.
 export const LOCALES: Locale[] = [
   { lang: 'en', path: '', hreflang: 'en', htmlLang: 'en', ogLocale: 'en_US', name: 'English', dir: 'ltr', display: 'bebas' },
   { lang: 'de', path: 'de', hreflang: 'de', htmlLang: 'de', ogLocale: 'de_DE', name: 'Deutsch', dir: 'ltr', display: 'bebas' },
@@ -44,9 +45,9 @@ export const LOCALES: Locale[] = [
   { lang: 'tr', path: 'tr', hreflang: 'tr', htmlLang: 'tr', ogLocale: 'tr_TR', name: 'Türkçe', dir: 'ltr', display: 'bebas' },
   { lang: 'ru', path: 'ru', hreflang: 'ru', htmlLang: 'ru', ogLocale: 'ru_RU', name: 'Русский', dir: 'ltr', display: 'oswald' },
   { lang: 'uk', path: 'uk', hreflang: 'uk', htmlLang: 'uk', ogLocale: 'uk_UA', name: 'Українська', dir: 'ltr', display: 'oswald' },
-  { lang: 'ar', path: 'ar', hreflang: 'ar', htmlLang: 'ar', ogLocale: 'ar_SA', name: 'العربية', dir: 'rtl', display: 'cairo' },
   { lang: 'ja', path: 'ja', hreflang: 'ja', htmlLang: 'ja', ogLocale: 'ja_JP', name: '日本語', dir: 'ltr', display: 'jp' },
   { lang: 'ko', path: 'ko', hreflang: 'ko', htmlLang: 'ko', ogLocale: 'ko_KR', name: '한국어', dir: 'ltr', display: 'kr' },
+  { lang: 'ar', path: 'ar', hreflang: 'ar', htmlLang: 'ar', ogLocale: 'ar_SA', name: 'العربية', dir: 'rtl', display: 'cairo' },
 ]
 
 export const DEFAULT_LOCALE = LOCALES[0]
