@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { SiteFooter } from '@/app/site/components/SiteShell'
+import { Headline, PlainHeadline } from '@/app/site/components/Headline'
+import { SiteShell } from '@/app/site/components/SiteShell'
 import { DEFAULT_LOCALE } from '@/app/site/config'
 
 export const metadata: Metadata = {
@@ -11,52 +12,12 @@ export const metadata: Metadata = {
 
 export default function SupportPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <SiteShell locale={DEFAULT_LOCALE} page={null}>
       {/* Header */}
-      <section className="relative w-full px-4 pt-16 pb-12 overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(135deg, #181622 0%, #2D1B69 50%, #181622 100%)',
-          }}
-        />
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(184,90,255,0.15) 0%, transparent 70%)',
-          }}
-        />
-        <div
-          className="absolute bottom-0 left-0 right-0 h-px"
-          style={{ background: 'rgba(184,90,255,0.15)' }}
-        />
-
-        <div className="relative max-w-3xl mx-auto text-center">
-          <Link href="/" className="inline-flex items-center gap-3 mb-8 group">
-            <img
-              src="/logo/TrofeTransparens.png"
-              alt="ELO Rankings"
-              width={48}
-              height={48}
-              className="drop-shadow-[0_0_24px_rgba(184,90,255,0.8)]"
-            />
-            <span
-              className="text-2xl font-extrabold tracking-tight"
-              style={{
-                background: 'linear-gradient(135deg, #fff 0%, #B85AFF 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              ELO Rankings
-            </span>
-          </Link>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
-            Support
-          </h1>
-          <p className="text-lg text-[#9B95A8]">
+      <section className="w-full px-4 sm:px-6 pt-10 sm:pt-14 text-center">
+        <div className="max-w-3xl mx-auto">
+          <Headline as="h1" text={{ pre: '', big: 'Support', post: '' }} />
+          <p className="mt-4 text-lg text-text/85">
             Find answers to common questions or reach out to us directly.
           </p>
         </div>
@@ -64,9 +25,7 @@ export default function SupportPage() {
 
       {/* FAQ */}
       <section className="w-full max-w-3xl mx-auto px-4 py-16">
-        <h2 className="text-2xl font-bold text-white mb-8">
-          Frequently Asked Questions
-        </h2>
+        <PlainHeadline className="mb-8">Frequently Asked Questions</PlainHeadline>
         <div className="flex flex-col gap-4">
           <FaqCard
             question="How does the ELO system work?"
@@ -143,13 +102,7 @@ export default function SupportPage() {
 
       {/* Contact */}
       <section className="w-full max-w-3xl mx-auto px-4 pb-16">
-        <div
-          className="rounded-2xl p-8 text-center"
-          style={{
-            background: '#1E1B2E',
-            border: '1px solid rgba(184,90,255,0.12)',
-          }}
-        >
+        <div className="site-card p-8 text-center">
           <div
             className="w-12 h-12 rounded-xl mx-auto mb-4 flex items-center justify-center"
             style={{ background: 'rgba(184,90,255,0.1)', color: '#B85AFF' }}
@@ -175,13 +128,7 @@ export default function SupportPage() {
 
       {/* Privacy Policy */}
       <section className="w-full max-w-3xl mx-auto px-4 pb-16">
-        <div
-          className="rounded-2xl p-8 text-center"
-          style={{
-            background: '#1E1B2E',
-            border: '1px solid rgba(184,90,255,0.12)',
-          }}
-        >
+        <div className="site-card p-8 text-center">
           <div
             className="w-12 h-12 rounded-xl mx-auto mb-4 flex items-center justify-center"
             style={{ background: 'rgba(184,90,255,0.1)', color: '#B85AFF' }}
@@ -205,9 +152,7 @@ export default function SupportPage() {
         </div>
       </section>
 
-      {/* Footer */}
-      <SiteFooter locale={DEFAULT_LOCALE} />
-    </div>
+    </SiteShell>
   )
 }
 
@@ -219,15 +164,9 @@ function FaqCard({
   answer: React.ReactNode
 }) {
   return (
-    <div
-      className="rounded-2xl p-6"
-      style={{
-        background: '#1E1B2E',
-        border: '1px solid rgba(184,90,255,0.12)',
-      }}
-    >
-      <h3 className="text-white font-semibold mb-2">{question}</h3>
-      <p className="text-sm text-[#9B95A8] leading-relaxed">{answer}</p>
+    <div className="site-card p-6">
+      <h3 className="text-white font-semibold text-lg">{question}</h3>
+      <p className="mt-2 text-text/85 leading-relaxed">{answer}</p>
     </div>
   )
 }

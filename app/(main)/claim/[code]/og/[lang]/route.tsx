@@ -25,6 +25,7 @@ import type { Dictionary, LangCode } from '@/app/i18n/types'
 const dicts: Record<LangCode, Dictionary> = { en, nb, de, ru, pl, ar, fr, es, tr, ja, ko, vi, uk, it, pt, id, sq }
 
 const SIZE = { width: 1200, height: 630 }
+const ICON_SIZE = 340
 
 // Path-basert språk: /claim/[code]/og/[lang]. Se kommentar i join-versjonen
 // for hvorfor vi bruker Route Handler i stedet for opengraph-image.tsx.
@@ -44,7 +45,7 @@ export async function GET(
   const gameType = claim ? formatGameType(claim.game_type, t.sports) : ''
 
   const logoBuffer = await readFile(
-    join(process.cwd(), 'public', 'logo', 'TrofeTransparens.png'),
+    join(process.cwd(), 'public', 'logo', 'app-icon-512.png'),
   )
   const logoSrc = `data:image/png;base64,${logoBuffer.toString('base64')}`
 
@@ -92,14 +93,15 @@ export async function GET(
           padding: '60px 80px',
         }}
       >
+        {/* Appikonet som flis med avrundede hjørner, som i butikkene */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={logoSrc}
           alt="ELO Rankings"
-          width={420}
-          height={420}
+          width={ICON_SIZE}
+          height={ICON_SIZE}
           style={{
-            objectFit: 'contain',
+            borderRadius: Math.round(ICON_SIZE * 0.23),
             flexShrink: 0,
           }}
         />

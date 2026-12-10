@@ -111,7 +111,7 @@ function organization() {
     '@id': ORGANIZATION_ID,
     name: SITE_NAME,
     url: SITE_URL,
-    logo: absolute('/logo/trofe-512.png'),
+    logo: absolute('/logo/app-icon-512.png'),
   }
 }
 
@@ -140,7 +140,7 @@ function softwareApplication(locale: Locale) {
     offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
     installUrl: [APP_STORE_URL, PLAY_STORE_URL],
     screenshot: absolute(`/phones/${locale.lang}/skjermbilde.jpg`),
-    image: absolute('/logo/trofe-512.png'),
+    image: absolute('/logo/app-icon-512.png'),
     publisher: { '@id': ORGANIZATION_ID },
     inLanguage: LOCALES.map((l) => l.htmlLang),
   }

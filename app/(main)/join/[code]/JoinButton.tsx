@@ -35,14 +35,7 @@ export default function JoinButton({ code, label }: { code: string; label: strin
   }
 
   return (
-    <button
-      onClick={handleClick}
-      className="block w-full text-center rounded-xl py-4 text-base font-bold text-white transition-all hover:brightness-125 active:scale-[0.98]"
-      style={{
-        background: 'linear-gradient(135deg, #B85AFF 0%, #6E4BD7 100%)',
-        boxShadow: '0 0 24px rgba(184,90,255,0.45)',
-      }}
-    >
+    <button type="button" onClick={handleClick} className="inv-join">
       {label}
     </button>
   )

@@ -4,6 +4,7 @@ import QRCode from 'qrcode'
 import { getScoreboard, formatGameType } from '../lib'
 import { PrintButton } from './print-button'
 import { getDictionary } from '@/app/i18n'
+import { AppIcon } from '@/app/site/components/Brand'
 
 // --- metadata ---
 
@@ -49,15 +50,11 @@ export default async function PosterPage({ params, searchParams }: Props) {
       <PrintButton />
 
       <div className="flex flex-col items-center text-center text-black">
-        {/* Logo + app name */}
+        {/* Appikonet og navnet. Ikonet er det samme som i butikkene, så det er lett
+            å kjenne igjen når man søker etter appen. Kanten gjør at den lyse flisen
+            synes på hvitt papir. */}
         <div className="flex items-center gap-3 mb-12">
-          <img
-            src="/logo/TrofeTransparens.png"
-            alt=""
-            width={44}
-            height={44}
-            className="grayscale"
-          />
+          <AppIcon size={48} className="border border-gray-200" />
           <span className="text-2xl font-extrabold tracking-tight">
             ELO Rankings
           </span>

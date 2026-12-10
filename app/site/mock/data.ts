@@ -13,25 +13,27 @@ function cast(names: string[], ratings: number[]): DemoPlayer[] {
   return names.map((name, i) => ({ name, photo: `/demo/${name.toLowerCase()}.webp`, elo: ratings[i] }))
 }
 
-// Ratingene er valgt slik at nummer 2 går forbi nummer 1 med én seier, og nummer 5
-// forbi nummer 4. Da kan scoreboardet i toppen av siden vise kamper som flytter på
-// plassene, og ende der det startet (se SportBoard.tsx).
+// De fire øverste ligger tett. Scoreboardet i toppen av siden viser kamper der nummer 4
+// slår nummer 3, så nummer 2 og til slutt nummer 1 (se SportBoard.tsx). Ratingene er
+// valgt slik at hver seier flytter vinneren nøyaktig én plass opp, og slik at alle står
+// på plassen og ratingen de startet med når alle fire har klatret én gang (tolv kamper).
+// scripts/klatring-kontroll.mjs regner det etter. Endres ratingene, kjøres den på nytt.
 export const SPORT_CAST: Record<SportSlug, DemoPlayer[]> = {
   'table-tennis': cast(
     ['Chen', 'Lucas', 'Emma', 'Oliver', 'Sofia', 'Erik', 'Maria', 'David', 'Lisa'],
-    [1310, 1296, 1215, 1140, 1128, 1062, 1010, 968, 921],
+    [1252, 1238, 1217, 1204, 1128, 1062, 1010, 968, 921],
   ),
   foosball: cast(
     ['David', 'Maria', 'Frank', 'Lisa', 'James', 'Aaliyah', 'Chen', 'Oliver', 'Emma'],
-    [1284, 1270, 1188, 1122, 1110, 1051, 1003, 955, 903],
+    [1240, 1224, 1206, 1187, 1110, 1051, 1003, 955, 903],
   ),
   darts: cast(
     ['Erik', 'Aaliyah', 'Oliver', 'Frank', 'Maria', 'Chen', 'Lucas', 'Sofia', 'James'],
-    [1342, 1328, 1241, 1163, 1151, 1077, 1024, 980, 934],
+    [1294, 1281, 1259, 1243, 1151, 1077, 1024, 980, 934],
   ),
   pool: cast(
     ['Sofia', 'James', 'Lisa', 'David', 'Lucas', 'Emma', 'Frank', 'Aaliyah', 'Erik'],
-    [1298, 1284, 1207, 1131, 1119, 1058, 1006, 962, 915],
+    [1255, 1237, 1222, 1199, 1119, 1058, 1006, 962, 915],
   ),
 }
 
@@ -65,9 +67,6 @@ export type AppStrings = {
   sendInvitation: string
   registerMatch: string
   whoWon: string
-  premium: string
-  /** Lappen ved banneret */
-  ownBanner: string
   /** Idrettens navn i appen, med emojien appen bruker */
   sport: Record<SportSlug, string>
   /** Navnet på scoreboardet i eksempelet */
@@ -88,8 +87,6 @@ export const APP_STRINGS: Record<MockLang, AppStrings> = {
     sendInvitation: 'Send invitasjon',
     registerMatch: 'Registrer kamp',
     whoWon: 'Hvem vant?',
-    premium: 'Premium',
-    ownBanner: 'Eget bannerbilde',
     sport: { 'table-tennis': 'Bordtennis 🏓', foosball: 'Foosball ⚽', darts: 'Dart 🎯', pool: 'Biljard 🎱' },
     listName: { 'table-tennis': 'Lunsjligaen', foosball: 'Kontorcupen', darts: 'Torsdagsdart', pool: 'Biljardgjengen' },
   },
@@ -106,8 +103,6 @@ export const APP_STRINGS: Record<MockLang, AppStrings> = {
     sendInvitation: 'Send invitation',
     registerMatch: 'Register match',
     whoWon: 'Who won?',
-    premium: 'Premium',
-    ownBanner: 'Your own banner image',
     sport: { 'table-tennis': 'Table tennis 🏓', foosball: 'Foosball ⚽', darts: 'Darts 🎯', pool: 'Pool 🎱' },
     listName: { 'table-tennis': 'Lunch League', foosball: 'Office Cup', darts: 'Thursday Darts', pool: 'Pool Night' },
   },
@@ -124,8 +119,6 @@ export const APP_STRINGS: Record<MockLang, AppStrings> = {
     sendInvitation: 'Einladung senden',
     registerMatch: 'Spiel registrieren',
     whoWon: 'Wer hat gewonnen?',
-    premium: 'Premium',
-    ownBanner: 'Eigenes Bannerbild',
     sport: { 'table-tennis': 'Tischtennis 🏓', foosball: 'Tischfußball ⚽', darts: 'Darts 🎯', pool: 'Billard 🎱' },
     listName: { 'table-tennis': 'Mittagsliga', foosball: 'Büro-Cup', darts: 'Donnerstags-Darts', pool: 'Billardrunde' },
   },
@@ -142,8 +135,6 @@ export const APP_STRINGS: Record<MockLang, AppStrings> = {
     sendInvitation: "Envoyer l'invitation",
     registerMatch: 'Enregistrer un match',
     whoWon: 'Qui a gagné ?',
-    premium: 'Premium',
-    ownBanner: 'Ta propre bannière',
     sport: { 'table-tennis': 'Tennis de table 🏓', foosball: 'Baby-foot ⚽', darts: 'Fléchettes 🎯', pool: 'Billard 🎱' },
     listName: { 'table-tennis': 'Ligue du midi', foosball: 'Coupe du bureau', darts: 'Fléchettes du jeudi', pool: 'Soirée billard' },
   },

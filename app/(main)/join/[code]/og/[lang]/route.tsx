@@ -25,6 +25,7 @@ import type { Dictionary, LangCode } from '@/app/i18n/types'
 const dicts: Record<LangCode, Dictionary> = { en, nb, de, ru, pl, ar, fr, es, tr, ja, ko, vi, uk, it, pt, id, sq }
 
 const SIZE = { width: 1200, height: 630 }
+const ICON_SIZE = 340
 
 // Path-basert språk: /join/[code]/og/[lang]. Vi bruker Route Handler her
 // fordi Next.js' opengraph-image.tsx-spesialfil ikke videresender
@@ -43,10 +44,10 @@ export async function GET(
   const playerCount = sb?.players.length ?? 0
   const gameType = sb ? formatGameType(sb.game_type, t.sports) : ''
 
-  // Read the trophy logo from the public folder and inline it as base64
+  // Read the app icon from the public folder and inline it as base64
   // so Satori can render it reliably (no network fetch at render time).
   const logoBuffer = await readFile(
-    join(process.cwd(), 'public', 'logo', 'TrofeTransparens.png'),
+    join(process.cwd(), 'public', 'logo', 'app-icon-512.png'),
   )
   const logoSrc = `data:image/png;base64,${logoBuffer.toString('base64')}`
 
@@ -95,16 +96,17 @@ export async function GET(
           padding: '60px 80px',
         }}
       >
-        {/* Left: trophy logo (no drop-shadow filter — causes visible box
-            artifacts when messengers crop/compress the image) */}
+        {/* Left: the app icon as a rounded tile, as in the stores (no drop-shadow
+            filter — causes visible box artifacts when messengers crop/compress
+            the image) */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={logoSrc}
           alt="ELO Rankings"
-          width={420}
-          height={420}
+          width={ICON_SIZE}
+          height={ICON_SIZE}
           style={{
-            objectFit: 'contain',
+            borderRadius: Math.round(ICON_SIZE * 0.23),
             flexShrink: 0,
           }}
         />

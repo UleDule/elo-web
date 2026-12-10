@@ -1,4 +1,3 @@
-import Image from 'next/image'
 import Link from 'next/link'
 import { dictionaryFor } from '@/app/i18n'
 import {
@@ -15,11 +14,14 @@ import { FLOW, FLOW_TEXT, TONE_INDEX, type Tone } from '@/app/site/colors'
 import { contentFor } from '@/app/site/content'
 import { HOME } from '@/app/site/content/home.generated'
 import { localesFor, type PageKey } from '@/app/site/seo'
+import { AppIcon } from './Brand'
 
 /**
  * Rammen rundt innholdssidene: bakgrunn, topp med meny og språkvelger, og bunn med
  * lenker. Støtte og personvern finnes bare på engelsk, så de lenkene går dit.
  * tone er sidens farge i fargeflyten: den styrer lyset i bakgrunnen og småtekster.
+ * page er null for sider som bare finnes på engelsk (støtte og personvern): da har
+ * toppen ingen språkvelger.
  */
 export function SiteShell({
   locale,
@@ -28,7 +30,7 @@ export function SiteShell({
   children,
 }: {
   locale: Locale
-  page: PageKey
+  page: PageKey | null
   tone?: Tone
   children: React.ReactNode
 }) {
@@ -51,32 +53,28 @@ export function SiteShell({
   )
 }
 
+/** Appikonet og navnet. Lenker til forsiden. */
 function Logo({ locale }: { locale: Locale }) {
   return (
-    <Link href={href(locale)} className="flex items-center gap-2.5 shrink-0">
-      <Image
-        src="/logo/trofe-96.png"
-        alt=""
-        width={40}
-        height={40}
-        unoptimized
-        className="drop-shadow-[0_0_12px_rgba(184,90,255,0.6)]"
-      />
-      <span className="text-lg font-extrabold tracking-tight text-white">{SITE_NAME}</span>
+    <Link href={href(locale)} className="flex items-center gap-2.5 md:gap-3 shrink-0">
+      <AppIcon size={40} />
+      <span className="text-lg md:text-[1.375rem] font-extrabold tracking-tight text-white">{SITE_NAME}</span>
     </Link>
   )
 }
 
-function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) {
+function SiteHeader({ locale, page }: { locale: Locale; page: PageKey | null }) {
   const content = contentFor(locale.lang)
   const t = dictionaryFor(locale.lang)
-  const languages = localesFor(page)
+  const languages = page === null ? [] : localesFor(page)
   const navLink =
     'rounded-lg px-3 py-2 text-sm font-medium text-text/85 hover:text-white hover:bg-white/5 transition-colors'
 
   return (
     <header className="relative z-30 w-full px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 h-16">
+      {/* Høyden er stilt inn sammen med bannerne på idrettssidene (scripts/nettleser/
+          banner_avstand.py): endres den, må den kontrollen kjøres. */}
+      <div className="max-w-6xl mx-auto flex items-center justify-between gap-3 h-16 md:h-[4.5rem]">
         <Logo locale={locale} />
         <nav className="flex items-center gap-1" aria-label={SITE_NAME}>
           {content && (
@@ -111,27 +109,31 @@ function SiteHeader({ locale, page }: { locale: Locale; page: PageKey }) {
               </Menu>
             </>
           )}
-          <Menu
-            label={
-              <>
-                <GlobeIcon />
-                <span>{locale.name}</span>
-              </>
-            }
-            ariaLabel={t.language}
-          >
-            {languages.map((l) => (
-              <MenuLink
-                key={l.lang}
-                href={href(l, page)}
-                current={l.lang === locale.lang}
-                lang={l.htmlLang}
-                dir={l.dir}
-              >
-                {l.name}
-              </MenuLink>
-            ))}
-          </Menu>
+          {page !== null && (
+            <Menu
+              label={
+                <>
+                  {/* Smale telefoner: språkkoden i stedet for navnet, så toppen får plass */}
+                  <GlobeIcon />
+                  <span className="hidden min-[400px]:inline">{locale.name}</span>
+                  <span className="min-[400px]:hidden uppercase">{locale.path || locale.lang}</span>
+                </>
+              }
+              ariaLabel={t.language}
+            >
+              {languages.map((l) => (
+                <MenuLink
+                  key={l.lang}
+                  href={href(l, page)}
+                  current={l.lang === locale.lang}
+                  lang={l.htmlLang}
+                  dir={l.dir}
+                >
+                  {l.name}
+                </MenuLink>
+              ))}
+            </Menu>
+          )}
         </nav>
       </div>
     </header>
@@ -290,7 +292,14 @@ export function SiteFooter({ locale }: { locale: Locale }) {
 
 function GlobeIcon() {
   return (
-    <svg className="w-4 h-4 opacity-80" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+    <svg
+      className="hidden min-[350px]:block w-4 h-4 opacity-80"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      aria-hidden="true"
+    >
       <circle cx="12" cy="12" r="9" />
       <path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" />
     </svg>

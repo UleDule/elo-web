@@ -141,6 +141,42 @@ html[data-display='kr'] .headline-plain {
   transform: rotate(180deg);
 }
 
+/* ---------------------------------------------------------------------------
+   Felles for innholdssidene og invitasjonssidene
+   --------------------------------------------------------------------------- */
+
+/* Appikonet, som i butikkene: flis med avrundede hjørner */
+.app-icon {
+  flex: none;
+  border-radius: 23%;
+}
+
+/* Knappene til butikkene: hvite, så de er det tydeligste på siden */
+.store-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border-radius: 0.875rem;
+  padding: 0.875rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  white-space: nowrap;
+  color: #1a1030;
+  background: #fff;
+  box-shadow: 0 10px 24px rgba(3, 1, 12, 0.35);
+  transition: transform 0.18s ease, background-color 0.18s ease;
+}
+.store-button:hover {
+  transform: translate3d(0, -2px, 0);
+  background: #f1e8ff;
+}
+@media (prefers-reduced-motion: reduce) {
+  .store-button {
+    transition: none;
+  }
+}
+
 /* Tallfeltene i kalkulatoren uten piler */
 .calc-input::-webkit-outer-spin-button,
 .calc-input::-webkit-inner-spin-button {

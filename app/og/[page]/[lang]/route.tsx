@@ -17,6 +17,8 @@ import { LOCALES, SPORTS, type Locale } from '@/app/site/config'
 // ikke fargeovergang i tekst, og trenger skriftene som TTF.
 
 const SIZE = { width: 1200, height: 630 }
+// Appikonet, som flis med avrundede hjørner (som i butikkene)
+const ICON_SIZE = 300
 
 export const dynamicParams = false
 
@@ -82,7 +84,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ page: s
 
   const font = FONTS[locale.display]
   const [logo, fontData] = await Promise.all([
-    readFile(join(process.cwd(), 'public', 'logo', 'trofe-512.png')),
+    readFile(join(process.cwd(), 'public', 'logo', 'app-icon-512.png')),
     readFile(join(process.cwd(), 'public', 'fonts', font.file)),
   ])
   const logoSrc = `data:image/png;base64,${logo.toString('base64')}`
@@ -121,7 +123,13 @@ export async function GET(_req: Request, { params }: { params: Promise<{ page: s
         }}
       >
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={logoSrc} alt="" width={330} height={330} style={{ objectFit: 'contain', flexShrink: 0 }} />
+        <img
+          src={logoSrc}
+          alt=""
+          width={ICON_SIZE}
+          height={ICON_SIZE}
+          style={{ borderRadius: Math.round(ICON_SIZE * 0.23), flexShrink: 0 }}
+        />
 
         <div
           style={{

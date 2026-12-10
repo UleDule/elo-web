@@ -6,8 +6,7 @@ import { SportBoard } from './SportBoard'
 
 /**
  * Telefonen i toppen av en idrettsside: et scoreboard for idretten, med idrettens
- * banner bak toppen og egne spillere. Banneret er en Premium-funksjon i appen, så
- * det står en liten lapp ved det.
+ * banner bak toppen og egne spillere.
  */
 export function SportPhone({
   sport,
@@ -39,9 +38,6 @@ export function SportPhone({
         players={players}
         label={label}
       />
-      <span className="mock-note" style={{ top: '-0.85rem', insetInlineEnd: '-1.25rem' }}>
-        {t.ownBanner} <b>{t.premium}</b>
-      </span>
     </div>
   )
 }

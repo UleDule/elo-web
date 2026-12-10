@@ -10,6 +10,10 @@
   --site-line-strong: rgba(196, 160, 255, 0.32);
   --ok: #4ade80;
   --bad: #f87171;
+  /* K-faktorene: tre trinn av samme lilla (figurene på ELO-siden) */
+  --k-16: #7448e0;
+  --k-32: #a47bff;
+  --k-64: #d9c6ff;
   /* Tonen på siden. Sidene setter --tone og --tone-2 selv (se colors.ts). */
   --tone: #9b6bff;
   --tone-2: #c25cf2;
@@ -174,6 +178,9 @@ a.site-card:hover,
 .mock {
   position: relative;
   container-type: inline-size;
+  /* Lagene i telefonen (kamerahullet, radene som stikker ut) holdes for seg selv,
+     så menyen i toppen av siden alltid ligger over tegningen */
+  isolation: isolate;
 }
 .mock-phone {
   position: relative;
@@ -264,22 +271,80 @@ a.site-card:hover,
   display: flex;
   align-items: center;
   border-radius: 1.2em;
-  background: #26243a;
-  box-shadow: inset 0 0 0 0.1em rgba(85, 84, 118, 0.5);
+  background-color: #26243a;
+  /* Tre skygger i fast rekkefølge, så raden kan gli mellom å ligge i skjermen og å
+     stikke ut: skyggen under, kanten rundt, og kanten innenfor */
+  box-shadow:
+    0 0 0 rgba(6, 3, 20, 0),
+    0 0 0 0 rgba(255, 255, 255, 0),
+    inset 0 0 0 0.1em rgba(85, 84, 118, 0.5);
   overflow: hidden;
-  transition: transform 0.75s cubic-bezier(0.3, 0.9, 0.3, 1);
+  transition:
+    transform 0.75s cubic-bezier(0.3, 0.9, 0.3, 1),
+    box-shadow 0.6s ease,
+    background-color 0.3s ease;
   will-change: transform;
 }
 .app-row-in {
   left: 1.2em;
   right: 1.2em;
 }
-/* Radene som stikker ut av telefonen, som i butikkbildene */
-.app-row-pop {
+/* De fire øverste ligger utenfor skjermen. Fireren ser ut som resten av lista, og de
+   tre første stikker ut av telefonen, som i butikkbildene. */
+.app-row-top {
   left: 50%;
   width: 36.6em;
   transform-origin: 50% 0;
-  box-shadow: 0 1.3em 2.8em rgba(6, 3, 20, 0.6), 0 0 0 0.12em rgba(255, 255, 255, 0.14);
+}
+.app-row-top[data-pop='true'] {
+  box-shadow:
+    0 1.3em 2.8em rgba(6, 3, 20, 0.6),
+    0 0 0 0.12em rgba(255, 255, 255, 0.14),
+    inset 0 0 0 0.1em rgba(85, 84, 118, 0);
+}
+/* Kampen: en skarp ring rundt de to som møtes, så grønn for vinneren og rød for taperen */
+.app-row::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0.22em var(--mark, transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+.app-row[data-mark]::after {
+  opacity: 1;
+}
+.app-row[data-mark='pair'] {
+  --mark: #e3c8ff;
+}
+.app-row[data-mark='win'] {
+  --mark: #4ade80;
+  background-color: #223a36;
+}
+.app-row[data-mark='loss'] {
+  --mark: #f87171;
+  background-color: #3b2639;
+}
+/* VS-merket på skjøten mellom de to som møtes */
+.app-versus {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 5em;
+  height: 5em;
+  margin: -2.5em 0 0 -2.5em;
+  z-index: 25;
+  opacity: 0;
+  transform: translate3d(0, var(--y), 0) scale(calc(var(--s) * 0.4));
+  transition: opacity 0.2s ease, transform 0.3s cubic-bezier(0.5, 0, 0.8, 0.4);
+  pointer-events: none;
+}
+.app-versus[data-on='true'] {
+  opacity: 1;
+  transform: translate3d(0, var(--y), 0) scale(var(--s));
+  transition: opacity 0.15s ease, transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
 .app-rank-box {
   flex: 0 0 5em;
@@ -379,38 +444,11 @@ a.site-card:hover,
   margin-left: -4.1em;
 }
 
-/* Lappen ved siden av telefonen: banneret er en Premium-funksjon */
-.mock-note {
-  position: absolute;
-  z-index: 40;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  border-radius: 999px;
-  padding: 0.4rem 0.5rem 0.4rem 0.85rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  line-height: 1;
-  white-space: nowrap;
-  color: #fff;
-  background: #1d1238;
-  border: 1px solid rgba(255, 210, 63, 0.55);
-  box-shadow: 0 10px 24px rgba(3, 1, 12, 0.5);
-}
-.mock-note b {
-  border-radius: 999px;
-  padding: 0.28rem 0.5rem;
-  font-size: 0.625rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #1a1206;
-  background: linear-gradient(180deg, #ffe58a, #ffc02e);
-}
-
 @media (prefers-reduced-motion: reduce) {
   .app-row,
-  .app-change {
+  .app-row::after,
+  .app-change,
+  .app-versus {
     transition: none;
   }
 }
@@ -1040,27 +1078,8 @@ a.site-card:hover,
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
 }
 
-/* Knappene til butikkene: hvite, så de er det tydeligste på siden */
-.store-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  border-radius: 0.875rem;
-  padding: 0.875rem 1.4rem;
-  font-size: 1rem;
-  font-weight: 600;
-  white-space: nowrap;
-  color: #1a1030;
-  background: #fff;
-  box-shadow: 0 10px 24px rgba(3, 1, 12, 0.35);
-  transition: transform 0.18s ease, background-color 0.18s ease;
-}
-.store-button:hover {
-  transform: translate3d(0, -2px, 0);
-  background: #f1e8ff;
-}
-
+/* Knappene til butikkene (.store-button) ligger i globals.css: invitasjonssidene
+   bruker de samme. */
 @media (prefers-reduced-motion: reduce) {
   .app-caret,
   .app-side-win,
@@ -1070,8 +1089,7 @@ a.site-card:hover,
   .app-tap {
     animation: none;
   }
-  .sport-tile img,
-  .store-button {
+  .sport-tile img {
     transition: none;
   }
 }
@@ -1133,9 +1151,6 @@ a:hover .link-arrow {
 .fig {
   --series-a: #9b6bff;
   --series-b: #eb7a40;
-  --k-16: #7448e0;
-  --k-32: #a47bff;
-  --k-64: #d9c6ff;
   --ink: #f4f1fb;
   --ink-2: #aaa4be;
   --grid: rgba(255, 255, 255, 0.08);
@@ -1219,83 +1234,6 @@ a:hover .link-arrow {
   width: 0.8rem;
   height: 2px;
   border-radius: 2px;
-}
-
-/* Søylene: seier oppover, tap nedover */
-.beats {
-  position: relative;
-  display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
-}
-.beats-col {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  outline: none;
-}
-.beats-up,
-.beats-down {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  width: 100%;
-  height: 6.4rem;
-}
-.beats-up {
-  justify-content: flex-end;
-  border-bottom: 1px solid var(--axis);
-}
-.beats-up i,
-.beats-down i {
-  display: block;
-  width: 22px;
-  transition: filter 0.15s ease;
-}
-.beats-up i {
-  border-radius: 4px 4px 0 0;
-  background: var(--ok);
-}
-.beats-down i {
-  border-radius: 0 0 4px 4px;
-  background: var(--bad);
-}
-.beats-val {
-  padding: 0.2rem 0;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--ink);
-  font-variant-numeric: tabular-nums;
-}
-.beats-x {
-  margin-top: 0.35rem;
-  font-size: 0.8125rem;
-  color: var(--ink-2);
-  font-variant-numeric: tabular-nums;
-}
-.beats-col[data-own='true'] .beats-x {
-  font-weight: 700;
-  color: var(--ink);
-}
-.beats-col .tip {
-  left: 50%;
-  top: 0.25rem;
-  transform: translate(-50%, 0);
-}
-.beats-col:hover i,
-.beats-col:focus-visible i {
-  filter: brightness(1.18);
-}
-.beats-col:hover .tip,
-.beats-col:focus-visible .tip {
-  opacity: 1;
-  visibility: visible;
-}
-.beats-axis {
-  margin-top: 0.5rem;
-  text-align: center;
-  font-size: 0.8125rem;
-  color: var(--ink-2);
 }
 
 /* Linjediagram: linjene tegnes i en SVG som strekkes, og all tekst er vanlig
@@ -1835,14 +1773,349 @@ a:hover .link-arrow {
 
 @media (prefers-reduced-motion: reduce) {
   .chance-bar i,
-  .duel-side,
-  .beats-up i,
-  .beats-down i {
+  .duel-side {
     transition: none;
   }
   .pop-in {
     animation: none;
   }
+}
+
+/* Tre kort øverst på ELO-siden: hva tallet forteller, hvert med en liten figur */
+.tells {
+  display: grid;
+  gap: 1rem;
+}
+@media (min-width: 768px) {
+  .tells {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.tell {
+  display: flex;
+  flex-direction: column;
+}
+.tell-art {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.9rem;
+  min-height: 10.6rem;
+  margin-bottom: 1.25rem;
+  border-radius: 1rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.22);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+.tell-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #fff;
+}
+.tell-body {
+  margin-top: 0.4rem;
+  font-size: 1rem;
+  line-height: 1.6;
+  color: rgba(232, 228, 240, 0.88);
+}
+/* Kort 1: en liten rangering */
+.tell-rank {
+  display: grid;
+  gap: 0.4rem;
+  font-family: var(--font-app), var(--font-inter), system-ui, sans-serif;
+}
+.tell-row {
+  display: grid;
+  grid-template-columns: 1.4rem 1.9rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.6rem;
+  border-radius: 0.7rem;
+  padding: 0.3rem 0.7rem 0.3rem 0.5rem;
+  color: #fff;
+  background: #26243a;
+  box-shadow: inset 0 0 0 1px rgba(124, 121, 168, 0.45);
+}
+.tell-row b {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-align: center;
+  color: #bb96ff;
+}
+.tell-row[data-rank='1'] b {
+  color: #ffd700;
+}
+.tell-row[data-rank='2'] b {
+  color: #d8d8d8;
+}
+.tell-row[data-rank='3'] b {
+  color: #d99548;
+}
+.tell-row img {
+  width: 1.9rem;
+  height: 1.9rem;
+  border-radius: 0.45rem;
+  object-fit: cover;
+}
+.tell-row span {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+.tell-row em {
+  font-size: 1rem;
+  font-style: normal;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+/* Kort 2 og 3: to spillere, og sjansen mellom dem */
+.tell-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-app), var(--font-inter), system-ui, sans-serif;
+}
+.tell-face {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+  color: #fff;
+}
+.tell-face[data-side='b'] {
+  flex-direction: row-reverse;
+  text-align: end;
+}
+.tell-face img {
+  flex: none;
+  width: 2.9rem;
+  height: 2.9rem;
+  border-radius: 0.65rem;
+  object-fit: cover;
+  box-shadow: 0 0 0 2px #1a1330, 0 0 0 4px var(--c);
+}
+.tell-face span {
+  display: grid;
+  min-width: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--ink-2);
+}
+.tell-face b {
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+}
+.tell-vs {
+  width: 2.1rem;
+  height: 2.1rem;
+}
+.tell-art .chance-head {
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* K-faktoren: de tre vanlige valgene */
+.kchoices {
+  margin-top: 1.5rem;
+}
+.kchoices-label {
+  font-size: 0.875rem;
+  color: rgba(232, 228, 240, 0.7);
+}
+.kchoices ul {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 0.6rem;
+}
+@media (min-width: 640px) {
+  .kchoices ul {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.kchoices li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  align-content: start;
+  gap: 0.2rem 0.75rem;
+  border-radius: 1rem;
+  padding: 0.95rem 1.1rem 1rem;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.028) 100%);
+  border: 1px solid var(--site-line);
+}
+.kchoices-name {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: #fff;
+}
+.kchoices-name i {
+  align-self: center;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 2px;
+}
+.kchoices-name span {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: rgba(232, 228, 240, 0.65);
+}
+.kchoices li b {
+  font-size: 1.35rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  color: var(--ok);
+}
+.kchoices li p {
+  grid-column: 1 / -1;
+  margin-top: 0.3rem;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: rgba(232, 228, 240, 0.85);
+}
+
+/* Målestokken i sjakk: en stige der avstandene er riktige */
+.ladder {
+  position: relative;
+  height: 18.5rem;
+  margin-block: 1.75rem 0.75rem;
+}
+.ladder-axis {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 4.1rem;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--axis);
+}
+.ladder-axis i {
+  position: absolute;
+  inset-inline-start: -0.3rem;
+  width: 0.3rem;
+  height: 1px;
+  background: var(--axis);
+}
+.ladder li {
+  position: absolute;
+  inset-inline: 0;
+  display: grid;
+  grid-template-columns: 3.4rem 1.5rem minmax(0, 1fr);
+  align-items: center;
+  height: 1.5rem;
+  margin-top: -0.75rem;
+}
+.ladder li b {
+  font-family: var(--font-headline), var(--font-inter), sans-serif;
+  font-size: 1.45rem;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-align: end;
+  color: #fff;
+}
+.ladder li i {
+  justify-self: center;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: var(--series-a);
+  box-shadow: 0 0 0 3px var(--fig-surface);
+}
+.ladder li span {
+  padding-inline-start: 0.35rem;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: #fff;
+}
+/* Toppen: gull, og teksten får gå over flere linjer nedover */
+.ladder li[data-top] {
+  align-items: start;
+}
+.ladder li[data-top] b {
+  font-size: 1.9rem;
+  margin-top: -0.2rem;
+  color: #ffc244;
+}
+.ladder li[data-top] i {
+  margin-top: 0.35rem;
+  background: #ffc244;
+}
+.ladder li[data-top] span {
+  padding-top: 0.05rem;
+  max-width: 36rem;
+  text-wrap: balance;
+}
+.ladder-note {
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-2);
+}
+
+/* Bilde med bildetekst og kreditering */
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1.25rem;
+  border: 1px solid var(--site-line);
+  background: #1c1430;
+}
+.photo figcaption {
+  margin-top: 0.75rem;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: rgba(232, 228, 240, 0.88);
+}
+.photo-caption {
+  display: block;
+}
+.photo-credit {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: rgba(232, 228, 240, 0.55);
+  overflow-wrap: anywhere;
+}
+.photo-credit a {
+  text-decoration: underline;
+  text-decoration-color: rgba(232, 228, 240, 0.3);
+  text-underline-offset: 2px;
+}
+.photo-credit a:hover {
+  color: #fff;
+}
+
+/* Slik regner appen: korte punkter i nedlastingsfeltet */
+.app-points {
+  display: grid;
+  gap: 0.6rem 2rem;
+  text-align: start;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: rgba(232, 228, 240, 0.92);
+}
+@media (min-width: 640px) {
+  .app-points {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.app-points li {
+  display: grid;
+  grid-template-columns: 1.15rem minmax(0, 1fr);
+  gap: 0.6rem;
+}
+.app-points svg {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin-top: 0.1rem;
+  fill: var(--tone-2);
 }
 
 /* ===========================================================================

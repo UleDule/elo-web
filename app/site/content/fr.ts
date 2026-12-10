@@ -71,38 +71,46 @@ const text: SiteContent = {
     meta: {
       title: 'Classement ELO expliqué, avec calculateur',
       description:
-        "Ce qu'est le classement ELO, comment les points bougent après chaque match, le rôle du facteur K, et un calculateur avec la même formule que l'app.",
+        "Un ELO montre le niveau d'un joueur par rapport aux autres. Découvre comment les points bougent, le rôle du facteur K et l'origine du système, et essaie le calculateur.",
     },
     headline: { pre: 'Le classement ELO', big: 'expliqué', post: '' },
-    lead: "ELO est un système qui classe les joueurs d'après leurs résultats. Le gagnant prend des points au perdant, et il en prend d'autant plus que son adversaire est mieux classé.",
+    lead: "Un ELO est un nombre qui montre le niveau d'un joueur par rapport aux autres. Il se calcule d'après les joueurs que tu bats et ceux contre qui tu perds, pas seulement d'après ton nombre de victoires.",
     toCalculator: 'Aller au calculateur',
-    how: {
-      h2: 'Comment fonctionne ELO',
-      body: [
-        'Chaque joueur a un nombre, son ELO. Dans ELO Rankings, tout le monde commence à 1000. Après chaque match, des points passent du perdant au gagnant, si bien que le total du groupe reste le même.',
-        "Le nombre de points échangés dépend de la surprise que représente le résultat. Si le favori bat un joueur moins bien classé, peu de points changent de main. Si c'est le moins bien classé qui gagne, beaucoup de points changent de main.",
-        "Ce qui compte, c'est donc qui tu bats, et pas seulement combien de fois tu gagnes. Celui qui gagne dix matchs contre des débutants ne dépasse pas celui qui bat les meilleurs.",
-      ],
+    players: {
+      a: 'Emma',
+      b: 'Lucas',
+      wins: (name) => `${name} gagne`,
     },
-    example: {
-      h2: 'Un exemple chiffré',
-      intro:
-        "Emma a un ELO de 1100 et Lucas de 1000. Ils jouent avec un facteur K de 32. D'après ces ELO, le système s'attend à ce qu'Emma gagne environ deux matchs sur trois.",
-      playerA: 'Emma',
-      playerB: 'Lucas',
-      colPlayer: 'Joueur',
-      colBefore: 'Avant le match',
-      colChance: 'Chances de victoire',
-      ifAWins: (a) => `${a} gagne`,
-      ifBWins: (b) => `${b} gagne`,
-      ifDraw: 'Match nul',
-      outro:
-        "La favorite gagne peu de points en faisant ce qui était attendu. Le moins bien classé en gagne beaucoup s'il crée la surprise. En cas de match nul, quelques points vont au joueur le moins bien classé.",
+    tells: {
+      h2: 'Ce que dit le nombre',
+      items: [
+        {
+          title: 'Ton niveau',
+          body: "L'ELO est une mesure de la force de jeu. Tout en haut, on trouve celui qui s'en est le mieux sorti face aux autres joueurs du groupe.",
+        },
+        {
+          title: 'Qui est favori',
+          body: "L'écart entre deux ELO est une prévision. Avec 100 points de plus que ton adversaire, tu devrais gagner environ deux matchs sur trois.",
+        },
+        {
+          title: 'Qui devrait jouer contre qui',
+          body: "Deux joueurs d'ELO proche donnent un match équilibré. C'est pour ça qu'ELO sert aussi au matchmaking : organiser des matchs qui peuvent basculer d'un côté comme de l'autre.",
+        },
+      ],
+      note: "Le nombre n'a de sens que dans le groupe où il a été calculé. 1200 au ping-pong au bureau et 1200 aux échecs ne se comparent pas.",
+    },
+    how: {
+      h2: 'Comment les points bougent',
+      body: [
+        "Après chaque match, le résultat est comparé à la prévision. Le gagnant prend des points, et le perdant en perd autant. Si le favori a fait ce qui était attendu, peu de points changent de main. Si c'est le moins bien classé qui gagne, beaucoup de points changent de main.",
+        "C'est ainsi que le nombre se corrige tout seul. Si ton ELO est trop bas, tu gagnes plus souvent que prévu et tu grimpes. S'il est trop haut, tu perds des points jusqu'à ce qu'il soit juste. Après quelques matchs, chacun se retrouve à peu près à sa place.",
+        "Ce qui compte, c'est donc qui tu bats. Une victoire contre le meilleur du groupe rapporte beaucoup de points, une victoire contre un débutant presque aucun.",
+      ],
     },
     formula: {
       h2: 'La formule',
       intro:
-        "On calcule d'abord le résultat attendu à partir de l'écart d'ELO. Ensuite, l'ELO est ajusté selon ce qui s'est réellement passé.",
+        "Le calcul se fait en deux temps. On calcule d'abord le résultat attendu à partir de l'écart d'ELO. Ensuite, l'ELO est ajusté selon ce qui s'est réellement passé.",
       expectedLabel: 'Résultat attendu',
       expected: "E = 1 / (1 + 10^((ELO de l'adversaire − ton ELO) / 400))",
       newLabel: 'Nouvel ELO',
@@ -110,59 +118,26 @@ const text: SiteContent = {
       legend: [
         'Le résultat vaut 1 pour une victoire, 0,5 pour un match nul et 0 pour une défaite.',
         'E est un nombre entre 0 et 1. Un E de 0,64 veut dire que tu devrais prendre 64 % des points.',
-        'K est le facteur K. ELO Rankings arrondit la variation au point près.',
-        "400 est une échelle fixe : avec 400 points d'écart, le meilleur devrait gagner environ dix matchs sur onze.",
+        "K est le facteur K. Il détermine de combien un seul match peut faire bouger l'ELO.",
+        '400 est une échelle fixe : avec 400 points de plus que ton adversaire, tu devrais gagner environ dix matchs sur onze.',
       ],
     },
     kFactor: {
       h2: "Qu'est-ce que le facteur K ?",
       body: [
         "Le facteur K détermine de combien un seul match peut faire bouger l'ELO. Avec un K élevé, ça monte et ça descend vite. Avec un K faible, le classement est plus stable et il faut plus de matchs pour qu'il change.",
-        'Dans ELO Rankings, tu choisis le facteur K pour chaque classement, et tu peux le modifier plus tard.',
+        "Le bon K dépend de la fréquence à laquelle vous jouez. Aux échecs de haut niveau, le facteur K est de 10 : l'ELO des meilleurs bouge donc lentement.",
       ],
-      colName: "Nom dans l'app",
-      colK: 'K',
-      colEqual: 'Points pour une victoire contre un joueur de même niveau',
-      colFits: 'Convient quand',
+      equalLabel: 'Une victoire contre un joueur de même niveau rapporte',
       rows: [
-        { name: 'Lent', k: 16, fits: 'le groupe joue beaucoup et que le classement doit rester stable' },
-        { name: 'Normal', k: 32, fits: "tu hésites. C'est le réglage par défaut" },
-        { name: 'Rapide', k: 64, fits: 'vous jouez rarement, ou voulez que chaque match se fasse sentir' },
+        { name: 'Lent', k: 16, fits: 'Pour les groupes qui jouent beaucoup et veulent un classement stable.' },
+        { name: 'Normal', k: 32, fits: 'Le choix habituel. Convient à la plupart des groupes.' },
+        { name: 'Rapide', k: 64, fits: 'Pour les groupes qui jouent rarement, ou qui veulent que chaque match se fasse sentir.' },
       ],
     },
-    more: [
-      {
-        h2: 'ELO de départ',
-        body: [
-          "Tous les nouveaux joueurs d'un classement commencent à 1000. Le nombre en lui-même ne veut rien dire. C'est l'écart entre les joueurs qui compte.",
-          'Un nouveau joueur qui est fort grimpe vite, car les victoires contre des joueurs mieux classés rapportent beaucoup de points. Avec Premium, tu peux choisir un autre ELO de départ pour le classement, entre 100 et 3000.',
-        ],
-      },
-      {
-        h2: 'Match nul',
-        body: [
-          "Un match nul compte comme une demi-victoire pour chacun. Si les deux joueurs ont le même ELO, aucun point ne change de main. Si l'un est mieux classé, quelques points vont à l'autre.",
-          'Tu choisis toi-même si le classement autorise les matchs nuls. Au tennis de table et aux fléchettes, ça a rarement du sens. Aux échecs et au baby-foot, ça peut convenir.',
-        ],
-      },
-      {
-        h2: 'Double',
-        body: [
-          "En double, on fait la moyenne des ELO de chaque équipe, et les deux moyennes s'affrontent comme s'il s'agissait de deux joueurs. Les deux joueurs d'une même équipe gagnent ou perdent le même nombre de points.",
-          "Chaque joueur garde son propre ELO, même en double. Vous pouvez donc changer de partenaire d'un match à l'autre et obtenir quand même un classement individuel.",
-        ],
-      },
-      {
-        h2: "D'où vient ELO ?",
-        body: [
-          "Le système a été créé pour les échecs par Arpad Elo, professeur de physique. La fédération américaine des échecs l'a adopté en 1960 et la Fédération internationale des échecs en 1970.",
-          "Aujourd'hui, le même principe est utilisé dans de nombreux sports et jeux, du tennis de table à l'e-sport. Le nom vient donc d'une personne et n'est pas un sigle, même s'il est souvent écrit en majuscules.",
-        ],
-      },
-    ],
     calculator: {
       h2: 'Calculateur ELO',
-      intro: "Saisis deux ELO et choisis le résultat. Le calculateur utilise la même formule et le même arrondi que l'app.",
+      intro: 'Saisis deux ELO, choisis le résultat et le facteur K, et regarde ce que donne le match.',
       playerA: 'Joueur A',
       playerB: 'Joueur B',
       rating: 'ELO',
@@ -177,38 +152,89 @@ const text: SiteContent = {
       change: 'Variation',
       note: 'Les chances de victoire correspondent au résultat attendu de la formule ci-dessus. En double, utilise la moyenne des ELO de chaque équipe.',
     },
+    good: {
+      h2: 'Bon à savoir',
+      items: [
+        {
+          h3: 'ELO de départ',
+          body: "Tout le monde commence au même nombre, par exemple 1000. Le nombre en lui-même ne veut rien dire. C'est l'écart entre les joueurs qui compte. Un nouveau joueur qui est fort grimpe vite, car les victoires contre des joueurs mieux classés rapportent beaucoup de points.",
+        },
+        {
+          h3: 'Match nul',
+          body: "Un match nul compte comme une demi-victoire pour chacun. Si les deux joueurs ont le même ELO, aucun point ne change de main. Si l'un est mieux classé, quelques points vont à l'autre.",
+        },
+        {
+          h3: 'Double',
+          body: "En double, on fait souvent la moyenne des ELO de chaque équipe, et les deux moyennes s'affrontent comme s'il s'agissait de deux joueurs. Les deux joueurs d'une équipe reçoivent la même variation, mais chacun garde son propre ELO. Vous pouvez donc changer de partenaire d'un match à l'autre.",
+        },
+      ],
+    },
+    history: {
+      h2: "D'où vient ELO ?",
+      intro: [
+        "ELO n'est pas un sigle, mais un nom de famille. Arpad Elo est né en Hongrie en 1903 et a émigré aux États-Unis avec ses parents quand il était enfant. Il a enseigné la physique à l'université Marquette de Milwaukee de 1926 à 1969, et il était aussi l'un des meilleurs joueurs d'échecs de l'État : il a remporté huit fois le championnat du Wisconsin.",
+        "La fédération américaine des échecs avait déjà un système de points, mais il donnait parfois des nombres que beaucoup jugeaient trompeurs. Elo en a construit un nouveau sur des bases statistiques : l'écart entre deux nombres dit à quelle fréquence l'un devrait battre l'autre.",
+      ],
+      duelPhoto: {
+        alt: "Deux joueurs d'échecs devant un échiquier, avec des panneaux à leur nom et des spectateurs derrière eux. Photo en noir et blanc de 1960.",
+        caption:
+          "Bobby Fischer (à gauche) face au champion du monde Mikhaïl Tal à l'Olympiade d'échecs de Leipzig en 1960, l'année où la fédération américaine des échecs a adopté le système d'Elo.",
+      },
+      recognized: {
+        h3: 'Pourquoi est-il si reconnu ?',
+        body: [
+          "Le système est simple : une seule formule, et un match se calcule à la calculette. Pourtant, il tient compte de l'adversaire, il annonce à l'avance comment un match devrait se passer, et il se corrige tout seul quand un joueur progresse ou régresse.",
+          'Aux échecs, ce nombre est devenu la référence. Les titres en dépendent : le titre de grand maître exige, entre autres, un ELO de 2500.',
+        ],
+      },
+      today: {
+        h3: "Bien au-delà de l'échiquier",
+        body: [
+          "Aujourd'hui, le même principe est utilisé au tennis, au football, au basket, au billard, dans les jeux de société et dans l'e-sport. Le classement mondial masculin de football repose sur ELO depuis 2018, et celui des femmes aussi. En Allemagne, chaque joueur actif de tennis de table a un nombre comparable depuis 2011.",
+          "En ligne, c'est devenu le quotidien. Les sites d'échecs et de nombreux jeux en ligne utilisent des variantes du système pour le matchmaking : tu es opposé à quelqu'un d'à peu près ton niveau.",
+        ],
+      },
+      hallPhoto: {
+        alt: "Une grande salle avec de longues rangées de tables d'échecs et plusieurs centaines de joueurs.",
+        caption:
+          "L'Olympiade d'échecs de Samarcande en 2026. La Fédération internationale des échecs utilise le système d'Elo depuis 1970.",
+      },
+      photoBy: 'Photo',
+      cropped: 'recadrée',
+    },
     faq: {
       h2: 'Questions fréquentes',
       items: [
         {
           q: "Qu'est-ce qu'un bon ELO ?",
-          a: "Ça dépend du groupe. L'ELO n'a de sens que par rapport aux autres joueurs du même classement. Si tu es au-dessus de l'ELO de départ de 1000, tu as gagné plus que prévu.",
+          a: "Ça dépend du groupe. Le nombre n'a de sens que par rapport aux autres joueurs. Si tu es au-dessus de l'ELO de départ, tu as pris plus de points que tu n'en as donné.",
         },
         {
           q: 'Est-ce que je peux perdre des points en gagnant ?',
-          a: 'Non. Une victoire ne fait jamais perdre de points. Contre un joueur beaucoup moins bien classé, elle peut rapporter 0 ou 1 point.',
+          a: "Non. Une victoire ne fait jamais perdre de points. Contre un joueur beaucoup moins bien classé, elle peut ne rapporter qu'un point, voire aucun quand la variation est arrondie au point près.",
         },
         {
           q: 'Faut-il que tout le monde joue le même nombre de matchs ?',
           a: "Non. Les points dépendent de l'adversaire et du résultat, pas du nombre de matchs joués. C'est pour ça qu'ELO fonctionne bien dans les groupes où certains jouent plus souvent que d'autres.",
         },
         {
-          q: 'Quel facteur K choisir ?',
-          a: 'Normal (32) convient à la plupart des groupes. Choisis Rapide (64) si vous jouez rarement, et Lent (16) si vous jouez beaucoup et voulez un classement stable.',
-        },
-        {
-          q: 'ELO fonctionne-t-il pour le double et les équipes ?',
-          a: "Oui. ELO Rankings utilise la moyenne des ELO de chaque équipe, et les deux joueurs de l'équipe reçoivent la même variation.",
-        },
-        {
           q: "ELO, est-ce la même chose qu'un classement classique ?",
-          a: "Non. Un classement classique compte les victoires. ELO tient compte de l'adversaire battu : une victoire contre le meilleur compte plus que plusieurs victoires contre les moins bien classés.",
+          a: "Non. Un classement classique compte les victoires. ELO tient compte de l'adversaire battu : une victoire contre le meilleur compte bien plus qu'une victoire contre le moins bien classé.",
         },
       ],
     },
-    cta: {
+    app: {
       h2: 'Essaie avec ton propre groupe',
-      body: 'ELO Rankings calcule tout pour toi. Crée un classement, invite les joueurs avec un QR code et enregistre les matchs en quelques gestes.',
+      body: "L'app ELO Rankings calcule tout ça pour toi. Crée un classement, invite les joueurs avec un QR code et enregistre les matchs en quelques gestes.",
+      pointsHeading: "Comment l'app calcule",
+      points: [
+        'Tout le monde commence à 1000. Avec Premium, tu peux choisir un autre nombre.',
+        'Tu choisis le facteur K pour chaque classement : Lent, Normal ou Rapide.',
+        'La variation est arrondie au point près.',
+        'Tu décides si les matchs nuls sont autorisés.',
+        'En double, on prend la moyenne de chaque équipe.',
+        'Le calculateur de cette page calcule de la même façon.',
+      ],
     },
     figures: {
       win: 'En cas de victoire',
@@ -224,24 +250,13 @@ const text: SiteContent = {
         even: 'Match équilibré au départ. Environ la moitié du facteur K change de main.',
         reset: 'Recommencer',
       },
-      beats: {
-        title: "Ce qui compte, c'est qui tu bats",
-        caption:
-          'Tu as un ELO de 1000 et tu joues avec un facteur K de 32. Plus ton adversaire est bien classé, plus tu gagnes de points en cas de victoire et moins tu en perds en cas de défaite.',
-        axis: "ELO de l'adversaire",
-      },
       curve: {
         title: "De l'écart d'ELO aux chances de victoire",
-        caption: 'Déplace le curseur pour voir ce que donne la formule. Les points sont calculés avec un facteur K de 32.',
+        caption: 'La formule du résultat attendu, en courbe. Déplace le curseur. Les points sont calculés avec un facteur K de 32.',
         slider: "Écart d'ELO",
         above: 'Tu as {n} points de plus que ton adversaire',
         below: 'Tu as {n} points de moins que ton adversaire',
         equal: 'Vous avez le même ELO',
-        tableCaption: 'Repères avec un facteur K de 32',
-        colDiff: "Écart d'ELO",
-        colChance: 'Chances du favori',
-        colFavorite: 'Le favori gagne',
-        colUnderdog: 'Le moins bien classé gagne',
       },
       kChart: {
         title: 'Les mêmes dix matchs, trois facteurs K',
@@ -261,10 +276,29 @@ const text: SiteContent = {
         bWins: "L'équipe B gagne",
       },
       origin: [
-        { year: '1960', text: "La fédération américaine des échecs adopte le système d'Arpad Elo." },
-        { year: '1970', text: 'La Fédération internationale des échecs suit.' },
-        { year: "Aujourd'hui", text: "Le même principe est utilisé dans les sports et les jeux, du tennis de table à l'e-sport." },
+        {
+          year: '1960',
+          text: "La fédération américaine des échecs adopte le système. Il est vite considéré comme plus juste et plus précis que l'ancien.",
+        },
+        {
+          year: '1970',
+          text: "La Fédération internationale des échecs suit. Jusqu'au milieu des années 1980, Elo calcule lui-même les nombres.",
+        },
+        {
+          year: "Aujourd'hui",
+          text: "Le nombre est utilisé dans les sports et les jeux du monde entier, des échecs au football en passant par l'e-sport.",
+        },
       ],
+      ladder: {
+        title: 'La référence aux échecs',
+        caption: 'Les ELO exigés pour les titres de la Fédération internationale des échecs, et le plus haut ELO jamais atteint.',
+        top: 'Plus haut ELO de tous les temps : Magnus Carlsen, en 2014 et 2019',
+        gm: 'Grand maître international',
+        im: 'Maître international',
+        fm: 'Maître FIDE',
+        cm: 'Candidat maître',
+        note: 'Les titres de grand maître et de maître international exigent aussi de bons résultats en tournoi.',
+      },
     },
   },
 

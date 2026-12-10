@@ -36,23 +36,24 @@ export type CommonContent = {
 export type EloContent = {
   meta: { title: string; description: string }
   headline: Headline
-  /** Svaret først: hva ELO er, i to setninger */
+  /** Hovedpoenget først: hva en rating er, i to setninger */
   lead: string
   toCalculator: string
-  how: { h2: string; body: string[] }
-  example: {
-    h2: string
-    intro: string
-    playerA: string
-    playerB: string
-    colPlayer: string
-    colBefore: string
-    colChance: string
-    ifAWins: (a: string) => string
-    ifBWins: (b: string) => string
-    ifDraw: string
-    outro: string
+  /** Spillerne i duellen og figurene */
+  players: {
+    a: string
+    b: string
+    /** Teksten skjermlesere får på knappen: "Emma vinner" */
+    wins: (name: string) => string
   }
+  /** Rett under toppen: tre ting tallet forteller, hvert med en liten figur */
+  tells: {
+    h2: string
+    items: { title: string; body: string }[]
+    /** Tallet gjelder bare i gruppa det er regnet ut i */
+    note: string
+  }
+  how: { h2: string; body: string[] }
   formula: {
     h2: string
     intro: string
@@ -65,13 +66,10 @@ export type EloContent = {
   kFactor: {
     h2: string
     body: string[]
-    colName: string
-    colK: string
-    colEqual: string
-    colFits: string
+    /** Over de tre valgene: "Seier mot en like god spiller gir" */
+    equalLabel: string
     rows: { name: string; k: 16 | 32 | 64; fits: string }[]
   }
-  more: { h2: string; body: string[] }[]
   calculator: {
     h2: string
     intro: string
@@ -89,8 +87,24 @@ export type EloContent = {
     change: string
     note: string
   }
+  /** Startrating, uavgjort og doubles: ett avsnitt hver. Doubles står sist, foran figuren. */
+  good: { h2: string; items: { h3: string; body: string }[] }
+  /** Historien: hvem Arpad Elo var, og hvorfor tallet hans brukes overalt */
+  history: {
+    h2: string
+    intro: string[]
+    duelPhoto: { alt: string; caption: string }
+    recognized: { h3: string; body: string[] }
+    today: { h3: string; body: string[] }
+    hallPhoto: { alt: string; caption: string }
+    /** Foran navnet på fotografen: "Foto" */
+    photoBy: string
+    /** Etter lisensen, når bildet er beskåret */
+    cropped: string
+  }
   faq: { h2: string; items: { q: string; a: string }[] }
-  cta: { h2: string; body: string }
+  /** Appen som referanse, helt til slutt på siden */
+  app: { h2: string; body: string; pointsHeading: string; points: string[] }
   /** Tekstene i figurene. Tallene regnes ut i koden (elo.ts), ikke her. */
   figures: {
     /** Foran en endring: "Seier gir +12" */
@@ -108,9 +122,7 @@ export type EloContent = {
       even: string
       reset: string
     }
-    /** Søylene som viser at det teller hvem du slår */
-    beats: { title: string; caption: string; axis: string }
-    /** Kurven fra ratingforskjell til vinnersjanse, og tabellen under */
+    /** Kurven fra ratingforskjell til vinnersjanse */
     curve: {
       title: string
       caption: string
@@ -120,11 +132,6 @@ export type EloContent = {
       /** {n} */
       below: string
       equal: string
-      tableCaption: string
-      colDiff: string
-      colChance: string
-      colFavorite: string
-      colUnderdog: string
     }
     /** De samme ti kampene med tre K-faktorer */
     kChart: { title: string; caption: string; axis: string; start: string }
@@ -139,6 +146,17 @@ export type EloContent = {
     }
     /** Tidslinja under "Hvor kommer ELO fra?" */
     origin: { year: string; text: string }[]
+    /** Stigen med ratingkravene i sjakk. Tallene står i koden. */
+    ladder: {
+      title: string
+      caption: string
+      top: string
+      gm: string
+      im: string
+      fm: string
+      cm: string
+      note: string
+    }
   }
 }
 

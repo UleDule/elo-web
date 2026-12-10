@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
-import { SiteFooter } from '@/app/site/components/SiteShell'
+import { Headline } from '@/app/site/components/Headline'
+import { SiteShell } from '@/app/site/components/SiteShell'
 import { DEFAULT_LOCALE } from '@/app/site/config'
 
 export const metadata: Metadata = {
@@ -11,52 +11,12 @@ export const metadata: Metadata = {
 
 export default function PrivacyPage() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <SiteShell locale={DEFAULT_LOCALE} page={null}>
       {/* Header */}
-      <section className="relative w-full px-4 pt-16 pb-12 overflow-hidden">
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(135deg, #181622 0%, #2D1B69 50%, #181622 100%)',
-          }}
-        />
-        <div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] rounded-full"
-          style={{
-            background:
-              'radial-gradient(circle, rgba(184,90,255,0.15) 0%, transparent 70%)',
-          }}
-        />
-        <div
-          className="absolute bottom-0 left-0 right-0 h-px"
-          style={{ background: 'rgba(184,90,255,0.15)' }}
-        />
-
-        <div className="relative max-w-3xl mx-auto text-center">
-          <Link href="/" className="inline-flex items-center gap-3 mb-8 group">
-            <img
-              src="/logo/TrofeTransparens.png"
-              alt="ELO Rankings"
-              width={48}
-              height={48}
-              className="drop-shadow-[0_0_24px_rgba(184,90,255,0.8)]"
-            />
-            <span
-              className="text-2xl font-extrabold tracking-tight"
-              style={{
-                background: 'linear-gradient(135deg, #fff 0%, #B85AFF 100%)',
-                WebkitBackgroundClip: 'text',
-                WebkitTextFillColor: 'transparent',
-              }}
-            >
-              ELO Rankings
-            </span>
-          </Link>
-          <h1 className="text-3xl sm:text-4xl font-extrabold text-white mb-4">
-            Privacy Policy
-          </h1>
-          <p className="text-sm text-[#9B95A8]">
+      <section className="w-full px-4 sm:px-6 pt-10 sm:pt-14 text-center">
+        <div className="max-w-3xl mx-auto">
+          <Headline as="h1" text={{ pre: '', big: 'Privacy Policy', post: '' }} />
+          <p className="mt-4 text-sm text-muted">
             Last updated: November 2026
           </p>
         </div>
@@ -66,14 +26,14 @@ export default function PrivacyPage() {
       <section className="w-full max-w-3xl mx-auto px-4 py-16 flex flex-col gap-6">
         <PolicyCard title="What information we collect">
           <p className="mb-3">When you sign in with Google or Apple, we receive:</p>
-          <ul className="list-disc list-inside space-y-1 mb-4">
+          <ul className="list-disc ps-5 space-y-1 mb-4">
             <li>Your email address</li>
             <li>Your name (when provided by the sign-in provider)</li>
             <li>A unique provider account ID used to recognize you on return visits</li>
           </ul>
           <p className="mb-3">When you sign up with email and password, we store your email address and a securely hashed password.</p>
           <p className="mb-3">When you use the app, the following may be created or stored:</p>
-          <ul className="list-disc list-inside space-y-1">
+          <ul className="list-disc ps-5 space-y-1">
             <li>Profile information: display name, optional country, profile picture (optional, uploaded manually)</li>
             <li>App language preference, derived from your device locale at sign-up</li>
             <li>Scoreboards you create or join, including invited members and guest players</li>
@@ -86,7 +46,7 @@ export default function PrivacyPage() {
             <li>Anonymous usage signals used to decide when to prompt for an app rating</li>
           </ul>
           <p className="mt-4 mb-3">If you buy Premium, we also store purchase information linked to your account:</p>
-          <ul className="list-disc list-inside space-y-1">
+          <ul className="list-disc ps-5 space-y-1">
             <li>Which product you bought (monthly subscription or lifetime)</li>
             <li>Purchase, renewal and expiry dates, whether it is a free trial, and whether the subscription will renew</li>
             <li>Price and currency, and which store the purchase was made in</li>
@@ -96,7 +56,7 @@ export default function PrivacyPage() {
 
         <PolicyCard title="How we use your information">
           <p className="mb-3">We use this information only to:</p>
-          <ul className="list-disc list-inside space-y-1">
+          <ul className="list-disc ps-5 space-y-1">
             <li>Identify your account and let you sign back in</li>
             <li>Display your profile and statistics inside the app</li>
             <li>Calculate ELO ratings and synchronize scoreboards in real time across devices</li>
@@ -109,7 +69,7 @@ export default function PrivacyPage() {
 
         <PolicyCard title="Third-party services">
           <p className="mb-3">ELO Rankings relies on the following processors to deliver core functionality:</p>
-          <ul className="list-disc list-inside space-y-1">
+          <ul className="list-disc ps-5 space-y-1">
             <li><strong>Supabase</strong>: authentication, database, real-time sync, file storage</li>
             <li><strong>Google Sign-In</strong> and <strong>Apple Sign In</strong>: optional account providers</li>
             <li><strong>Resend</strong>: transactional emails (invitations, account-related messages)</li>
@@ -121,7 +81,7 @@ export default function PrivacyPage() {
         </PolicyCard>
 
         <PolicyCard title="Data storage & retention">
-          <ul className="list-disc list-inside space-y-1">
+          <ul className="list-disc ps-5 space-y-1">
             <li>Data is stored on Supabase infrastructure inside the EU (eu-north-1)</li>
             <li>Offline scoreboards (created without signing in) stay on your device only and are never sent to our servers</li>
             <li>You can change or remove your profile picture at any time</li>
@@ -132,7 +92,7 @@ export default function PrivacyPage() {
 
         <PolicyCard title="Your rights">
           <p className="mb-3">Under GDPR and similar regulations, you have the right to:</p>
-          <ul className="list-disc list-inside space-y-1">
+          <ul className="list-disc ps-5 space-y-1">
             <li>Access the personal data we hold about you</li>
             <li>Correct inaccurate data (most fields are editable directly in the app)</li>
             <li>Request deletion of your account and personal data</li>
@@ -154,7 +114,7 @@ export default function PrivacyPage() {
         <PolicyCard title="Delete your account">
           <p className="mb-3">You can delete your ELO Rankings account directly in the app: open your profile, scroll to the bottom, and tap <strong>Delete Account</strong>. Deletion is processed automatically and confirmed on screen.</p>
           <p className="mb-3">If you cannot access the app, you can request deletion by email instead:</p>
-          <ul className="list-disc list-inside space-y-1 mb-4">
+          <ul className="list-disc ps-5 space-y-1 mb-4">
             <li>Send an email to <a href="mailto:contact.nordicworks@gmail.com" className="text-[#B85AFF] hover:underline">contact.nordicworks@gmail.com</a></li>
             <li>Use the subject &quot;Delete my account&quot;</li>
             <li>Include your registered email address</li>
@@ -180,9 +140,7 @@ export default function PrivacyPage() {
         </p>
       </section>
 
-      {/* Footer */}
-      <SiteFooter locale={DEFAULT_LOCALE} />
-    </div>
+    </SiteShell>
   )
 }
 
@@ -194,15 +152,9 @@ function PolicyCard({
   children: React.ReactNode
 }) {
   return (
-    <div
-      className="rounded-2xl p-6"
-      style={{
-        background: '#1E1B2E',
-        border: '1px solid rgba(184,90,255,0.12)',
-      }}
-    >
+    <div className="site-card p-6">
       <h2 className="text-lg font-semibold text-white mb-3">{title}</h2>
-      <div className="text-sm text-[#9B95A8] leading-relaxed">{children}</div>
+      <div className="text-[0.9375rem] text-text/85 leading-relaxed">{children}</div>
     </div>
   )
 }

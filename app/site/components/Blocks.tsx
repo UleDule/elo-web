@@ -3,6 +3,7 @@ import { dictionaryFor } from '@/app/i18n'
 import type { Locale } from '@/app/site/config'
 import { contentFor } from '@/app/site/content'
 import { HOME } from '@/app/site/content/home.generated'
+import { AppIcon } from './Brand'
 import { Headline, PlainHeadline } from './Headline'
 import { Arrow } from './SportTiles'
 import { DownloadQr, StoreButtons } from './StoreButtons'
@@ -80,21 +81,27 @@ export function TextSection({
   )
 }
 
-/** Nedlastingsfeltet nederst på ELO-siden og idrettssidene. */
+/**
+ * Nedlastingsfeltet nederst på sidene: appikonet, en overskrift og butikkene.
+ * children står mellom teksten og knappene (ELO-siden: slik regner appen).
+ */
 export function DownloadBand({
   locale,
   heading,
   body,
+  children,
 }: {
   locale: Locale
   heading?: string
   body?: string
+  children?: React.ReactNode
 }) {
   const content = contentFor(locale.lang)
   const t = dictionaryFor(locale.lang)
   const store = HOME[locale.lang]
   return (
     <section className="download-band px-6 py-12 sm:px-12 sm:py-14 flex flex-col items-center text-center">
+      <AppIcon size={64} className="mb-6" />
       {heading ? (
         <PlainHeadline>{heading}</PlainHeadline>
       ) : (
@@ -103,6 +110,7 @@ export function DownloadBand({
       <p className="mt-5 max-w-2xl text-base sm:text-lg leading-relaxed text-text/90">
         {body ?? content?.common.download.body ?? store.worksFor}
       </p>
+      {children}
       <div className="mt-8 flex items-center gap-8">
         <StoreButtons className="justify-center" />
         <DownloadQr label={content?.common.download.scan ?? t.download} />

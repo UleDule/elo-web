@@ -46,37 +46,45 @@ export const en: SiteContent = {
     meta: {
       title: 'ELO Rating Explained, with Calculator',
       description:
-        'What an ELO rating is, how points move after each match, what the K-factor does, and a calculator that uses the same formula as the ELO Rankings app.',
+        'An ELO rating shows how good a player is compared with the others. See how points move, what the K-factor does and where the system comes from, and try the calculator.',
     },
     headline: { pre: 'ELO rating', big: 'explained', post: '' },
-    lead: 'ELO is a system that ranks players by their match results. The winner takes points from the loser, and you gain more points the higher your opponent is rated.',
+    lead: 'An ELO rating is a number that shows how good a player is compared with the others. It is worked out from who you beat and who you lose to, not just how often you win.',
     toCalculator: 'Go to the calculator',
-    how: {
-      h2: 'How ELO works',
-      body: [
-        'Every player has a number, their rating. In ELO Rankings everyone starts at 1000. After each match, points move from the loser to the winner, so the total in the group stays the same.',
-        'How many points move depends on how surprising the result was. When the favorite beats a lower-rated player, few points move. When the lower-rated player wins, many do.',
-        'That is why it matters who you beat, not just how often you win. Someone who wins ten matches against beginners will not pass the player who beats the best.',
-      ],
+    players: {
+      a: 'Emma',
+      b: 'Lucas',
+      wins: (name) => `${name} wins`,
     },
-    example: {
-      h2: 'A worked example',
-      intro:
-        'Emma is rated 1100 and Lucas is rated 1000. They play with a K-factor of 32. From the ratings, ELO expects Emma to win about two matches out of three.',
-      playerA: 'Emma',
-      playerB: 'Lucas',
-      colPlayer: 'Player',
-      colBefore: 'Before the match',
-      colChance: 'Win chance',
-      ifAWins: (a) => `${a} wins`,
-      ifBWins: (b) => `${b} wins`,
-      ifDraw: 'Draw',
-      outro:
-        'The favorite gets little for doing what was expected. The underdog gets a lot for an upset. In a draw, a few points go to the lower-rated player.',
+    tells: {
+      h2: 'What the number tells you',
+      items: [
+        {
+          title: 'How good you are',
+          body: 'The rating is a yardstick for playing strength. At the top is the player who has done best against the others in the group.',
+        },
+        {
+          title: 'Who the favorite is',
+          body: 'The gap between two ratings is a prediction. Rated 100 points above your opponent, you are expected to win about two matches out of three.',
+        },
+        {
+          title: 'Who should play whom',
+          body: 'Two players with similar ratings make an even match. That is why ELO is also used for matchmaking: setting up matches that could go either way.',
+        },
+      ],
+      note: 'The number only means something within the group it was calculated in. 1200 in office table tennis and 1200 in chess cannot be compared.',
+    },
+    how: {
+      h2: 'How the points move',
+      body: [
+        'After each match, the result is compared with the prediction. The winner gains points, and the loser gives up the same number. When the favorite does what was expected, few points move. When the lower-rated player wins, many do.',
+        'This is how the number corrects itself. If your rating is too low, you win more often than expected and climb. If it is too high, you lose points until it fits. After a few matches, everyone sits about where they belong.',
+        'That is why it matters who you beat. A win against the best player in the group is worth a lot of points, a win against a beginner almost none.',
+      ],
     },
     formula: {
       h2: 'The formula',
-      intro: 'First the expected result is worked out from the rating difference. Then the rating is adjusted based on what actually happened.',
+      intro: 'The calculation has two steps. First the expected result is worked out from the rating difference. Then the rating is adjusted based on what actually happened.',
       expectedLabel: 'Expected result',
       expected: 'E = 1 / (1 + 10^((opponent rating − your rating) / 400))',
       newLabel: 'New rating',
@@ -84,59 +92,26 @@ export const en: SiteContent = {
       legend: [
         'Result is 1 for a win, 0.5 for a draw and 0 for a loss.',
         'E is a number between 0 and 1. A value of 0.64 means you are expected to take 64 percent of the points.',
-        'K is the K-factor. ELO Rankings rounds the change to whole points.',
-        '400 is a fixed scale: a 400-point gap means the stronger player is expected to win about ten matches out of eleven.',
+        'K is the K-factor. It decides how much a single match can move.',
+        '400 is a fixed scale: rated 400 points above your opponent, you are expected to win about ten matches out of eleven.',
       ],
     },
     kFactor: {
       h2: 'What is the K-factor?',
       body: [
         'The K-factor decides how much a single match can move the rating. With a high K, ratings rise and fall quickly. With a low K, the ranking is steadier and takes more matches to change.',
-        'In ELO Rankings you choose the K-factor per scoreboard, and you can change it later.',
+        'Which K fits depends on how often you play. In top-level chess the K-factor is 10, so the ratings of the best players move slowly.',
       ],
-      colName: 'Name in the app',
-      colK: 'K',
-      colEqual: 'Points for beating an equally rated player',
-      colFits: 'Use it when',
+      equalLabel: 'Beating an equally rated player gives',
       rows: [
-        { name: 'Slow', k: 16, fits: 'the group plays a lot and the ranking should stay stable' },
-        { name: 'Normal', k: 32, fits: 'you are not sure. This is the default' },
-        { name: 'Fast', k: 64, fits: 'you play rarely, or want every match to be felt' },
+        { name: 'Slow', k: 16, fits: 'For groups that play a lot and want a stable ranking.' },
+        { name: 'Normal', k: 32, fits: 'The usual choice. Suits most groups.' },
+        { name: 'Fast', k: 64, fits: 'For groups that play rarely, or want every match to be felt.' },
       ],
     },
-    more: [
-      {
-        h2: 'Starting rating',
-        body: [
-          'Every new player on a scoreboard starts at 1000. The number itself means nothing. What matters is the gap between players.',
-          'A strong new player climbs quickly, because wins against higher-rated players are worth a lot of points. With Premium you can choose a different starting rating for the scoreboard, between 100 and 3000.',
-        ],
-      },
-      {
-        h2: 'Draws',
-        body: [
-          'A draw counts as half a win for both players. If they are rated the same, no points move. If one is rated higher, a few points go to the other.',
-          'You decide whether the scoreboard allows draws. They rarely make sense in table tennis or darts, but they can in chess and foosball.',
-        ],
-      },
-      {
-        h2: 'Doubles',
-        body: [
-          'In doubles, the ratings on each team are averaged, and the two averages meet as if they were two players. Both players on a team gain or lose the same number of points.',
-          'Each player keeps an individual rating in doubles too. You can switch partners from match to match and still get a ranking of individual players.',
-        ],
-      },
-      {
-        h2: 'Where does ELO come from?',
-        body: [
-          'The system was created for chess by the physics professor Arpad Elo. The US Chess Federation adopted it in 1960 and the international chess federation in 1970.',
-          'Today the same principle is used in many sports and games, from table tennis to esports. The name comes from a person and is not an abbreviation, although it is often written in capital letters.',
-        ],
-      },
-    ],
     calculator: {
       h2: 'ELO calculator',
-      intro: 'Enter two ratings and pick a result. The calculator uses the same formula and rounding as the app.',
+      intro: 'Enter two ratings, pick a result and a K-factor, and see what the match gives.',
       playerA: 'Player A',
       playerB: 'Player B',
       rating: 'Rating',
@@ -151,38 +126,88 @@ export const en: SiteContent = {
       change: 'Change',
       note: 'The win chance is the expected result from the formula above. For doubles, use the average rating of each team.',
     },
+    good: {
+      h2: 'Good to know',
+      items: [
+        {
+          h3: 'Starting rating',
+          body: 'Everyone starts at the same number, for example 1000. The number itself means nothing. What matters is the gap between players. A strong new player climbs quickly, because wins against higher-rated players are worth a lot of points.',
+        },
+        {
+          h3: 'Draws',
+          body: 'A draw counts as half a win for both players. If they are rated the same, no points move. If one is rated higher, a few points go to the other.',
+        },
+        {
+          h3: 'Doubles',
+          body: 'A common way to rate doubles is to average the ratings on each team and let the two averages meet as if they were two players. Both players on a team get the same change, but each keeps an individual rating. So you can switch partners from match to match.',
+        },
+      ],
+    },
+    history: {
+      h2: 'Where does ELO come from?',
+      intro: [
+        'ELO is not an abbreviation but a surname. Arpad Elo was born in Hungary in 1903 and moved to the United States with his parents as a child. He taught physics at Marquette University in Milwaukee from 1926 to 1969, and was also one of the strongest chess players in the state: he won the Wisconsin championship eight times.',
+        'The US Chess Federation already had a points system, but it sometimes produced numbers that many considered misleading. Elo built a new one on statistics, where the gap between two numbers says how often one player is expected to beat the other.',
+      ],
+      duelPhoto: {
+        alt: 'Two chess players at a board with name signs in front of them and spectators behind. Black-and-white photo from 1960.',
+        caption:
+          "Bobby Fischer (left) against world champion Mikhail Tal at the Chess Olympiad in Leipzig in 1960, the year the US Chess Federation adopted Elo's system.",
+      },
+      recognized: {
+        h3: 'Why is it so widely trusted?',
+        body: [
+          'The system is simple: one formula, and you can work out a match on a pocket calculator. Yet it takes into account who you play, it says in advance how a match is expected to go, and it corrects itself when a player gets better or worse.',
+          'In chess the number has become the yardstick itself. The titles hang on it: the grandmaster title requires, among other things, a rating of 2500.',
+        ],
+      },
+      today: {
+        h3: 'Far beyond the chessboard',
+        body: [
+          "Today the same principle is used in tennis, soccer, basketball, pool, board games and esports. The men's world ranking in soccer has been based on ELO since 2018, and the women's ranking is too. In German table tennis, every active player has had a similar rating number since 2011.",
+          'Online, this has become everyday life. Chess sites and many online games use versions of the system for matchmaking: you are paired with someone about as good as you.',
+        ],
+      },
+      hallPhoto: {
+        alt: 'A large hall with long rows of chess tables and several hundred players.',
+        caption: "The Chess Olympiad in Samarkand in 2026. The international chess federation has used Elo's system since 1970.",
+      },
+      photoBy: 'Photo',
+      cropped: 'cropped',
+    },
     faq: {
       h2: 'Frequently asked questions',
       items: [
         {
           q: 'What is a good ELO rating?',
-          a: 'It depends on the group. A rating only means something compared with the others on the same scoreboard. If you are above the starting rating of 1000, you have won more than expected.',
+          a: 'It depends on the group. The number only means something compared with the others who play. If you are above the starting rating, you have taken more points than you have given away.',
         },
         {
           q: 'Can I lose points when I win?',
-          a: 'No. A win never costs you points. Against a player rated far below you, the win may be worth 0 or 1 point.',
+          a: 'No. A win never costs you points. Against a player rated far below you, the win may be worth just one point, or none when the change is rounded to whole points.',
         },
         {
           q: 'Does everyone need to play the same number of matches?',
           a: 'No. Points depend on who you play and how it goes, not on how many matches you have played. That is why ELO works well in groups where some play more often than others.',
         },
         {
-          q: 'Which K-factor should I choose?',
-          a: 'Normal (32) suits most groups. Choose Fast (64) if you play rarely, and Slow (16) if you play a lot and want a steady ranking.',
-        },
-        {
-          q: 'Does ELO work for doubles and teams?',
-          a: 'Yes. ELO Rankings uses the average rating of each team, and both players on the team get the same change.',
-        },
-        {
           q: 'Is ELO the same as a league table?',
-          a: 'No. A league table counts wins. ELO takes into account who you beat, so one win against the best player counts for more than several wins against the lowest rated.',
+          a: 'No. A league table counts wins. ELO takes into account who you beat, so a win against the best player counts for far more than a win against the lowest rated.',
         },
       ],
     },
-    cta: {
+    app: {
       h2: 'Try it with your own group',
-      body: 'ELO Rankings does the math for you. Create a scoreboard, invite the players with a QR code, and log matches in a few taps.',
+      body: 'The ELO Rankings app does all of this for you. Create a scoreboard, invite the players with a QR code, and log matches in a few taps.',
+      pointsHeading: 'How the app calculates',
+      points: [
+        'Everyone starts at 1000. With Premium you can pick another number.',
+        'You choose the K-factor per scoreboard: Slow, Normal or Fast.',
+        'The change is rounded to whole points.',
+        'You decide whether draws are allowed.',
+        'Doubles use the average rating of each team.',
+        'The calculator on this page works the same way.',
+      ],
     },
     figures: {
       win: 'If you win',
@@ -198,24 +223,13 @@ export const en: SiteContent = {
         even: 'Evenly matched. About half the K-factor moves.',
         reset: 'Start over',
       },
-      beats: {
-        title: 'It matters who you beat',
-        caption:
-          'You are rated 1000 and play with a K-factor of 32. The higher your opponent is rated, the more you gain for a win and the less you lose for a loss.',
-        axis: "Opponent's rating",
-      },
       curve: {
         title: 'From rating difference to win chance',
-        caption: 'Drag the slider to see what the formula gives. Points are calculated with a K-factor of 32.',
+        caption: 'The formula for the expected result, drawn. Drag the slider. Points are calculated with a K-factor of 32.',
         slider: 'Rating difference',
         above: 'You are rated {n} points above your opponent',
         below: 'You are rated {n} points below your opponent',
         equal: 'You are rated the same',
-        tableCaption: 'Rules of thumb with a K-factor of 32',
-        colDiff: 'Rating difference',
-        colChance: "Favorite's win chance",
-        colFavorite: 'Favorite wins',
-        colUnderdog: 'Underdog wins',
       },
       kChart: {
         title: 'The same ten matches, three K-factors',
@@ -234,10 +248,26 @@ export const en: SiteContent = {
         bWins: 'Team B wins',
       },
       origin: [
-        { year: '1960', text: 'The US Chess Federation adopts the system created by Arpad Elo.' },
-        { year: '1970', text: 'The international chess federation follows.' },
-        { year: 'Today', text: 'The same principle is used in sports and games, from table tennis to esports.' },
+        {
+          year: '1960',
+          text: 'The US Chess Federation adopts the system. It is soon seen as both fairer and more accurate than the old one.',
+        },
+        {
+          year: '1970',
+          text: 'The international chess federation follows. Until the mid-1980s, Elo works out the numbers himself.',
+        },
+        { year: 'Today', text: 'The number is used in sports and games all over the world, from chess and soccer to esports.' },
       ],
+      ladder: {
+        title: 'The yardstick in chess',
+        caption: 'The rating requirements for the titles of the international chess federation, and the highest rating anyone has had.',
+        top: 'Highest rating ever: Magnus Carlsen, in 2014 and 2019',
+        gm: 'Grandmaster',
+        im: 'International Master',
+        fm: 'FIDE Master',
+        cm: 'Candidate Master',
+        note: 'Grandmaster and International Master also require strong tournament results.',
+      },
     },
   },
 

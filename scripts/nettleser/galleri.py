@@ -2,7 +2,8 @@
 Bruk: python galleri.py <ut-mappe> [bilde,bilde]
 Ta bildene av det ferdige bygget (npx next build, så npx next start -p 3457, og ELO_WEB satt til den adressen).
 PC: 1440 bred. Telefon: 390 bred med dobbel tetthet (780 px), som de gamle bildene.
-Bevegelse er slått av i nettleseren, så scoreboardene står i ro og alt innhold er framme."""
+Bevegelse er slått av i nettleseren, så scoreboardene står i ro og alt innhold er framme.
+Med miljøvariabelen ELO_INVITE (koden til en testliste) blir invitasjonssiden med."""
 import os
 import sys
 from pathlib import Path
@@ -31,7 +32,17 @@ SIDER = [
     ("dart-no", "/no/darts", [1440]),
     ("biljard-no", "/no/pool", [1440]),
     ("dart-en", "/darts", [1440]),
+    ("stotte-en", "/support", [1440]),
 ]
+
+# Invitasjonssiden trenger en ekte invitasjonskode. Den står ikke i fila: sett
+# miljøvariabelen ELO_INVITE til koden til en testliste, så blir bildene med.
+INVITASJON = os.environ.get('ELO_INVITE')
+if INVITASJON:
+    SIDER += [
+        ("invitasjon-no", f"/join/{INVITASJON}?lang=nb", [1440, 390]),
+        ("invitasjon-ar", f"/join/{INVITASJON}?lang=ar", [390]),
+    ]
 
 # Rankinglista med innhold: spillere og kamper lagt inn gjennom siden selv
 SPILLERE = ["Emma", "Lucas", "Chen", "Sofia", "Erik", "Maria"]

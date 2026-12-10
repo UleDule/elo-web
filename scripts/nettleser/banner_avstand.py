@@ -131,7 +131,7 @@ JS = r"""
       if (Math.hypot(x - mx, y - my) > r) continue;
       alle++;
       if (x < 0 || x >= bredde || y < 0 || y >= innerHeight) continue;
-      if (document.elementsFromPoint(x, y).some(e => e.closest('.mock-phone, .mock-note'))) continue;
+      if (document.elementsFromPoint(x, y).some(e => e.closest('.mock-phone'))) continue;
       synlige++;
     }
     ut.ballSynlig = synlige / alle;

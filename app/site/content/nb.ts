@@ -46,37 +46,45 @@ export const nb: SiteContent = {
     meta: {
       title: 'ELO-rating forklart, med kalkulator',
       description:
-        'Hva en ELO-rating er, hvordan poengene flyttes etter hver kamp, hva K-faktoren gjør, og en kalkulator som bruker samme formel som appen ELO Rankings.',
+        'En ELO-rating viser hvor god en spiller er i forhold til de andre. Se hvordan poengene flyttes, hva K-faktoren gjør og hvor systemet kommer fra, og prøv kalkulatoren.',
     },
     headline: { pre: 'ELO-rating', big: 'forklart', post: '' },
-    lead: 'ELO er et system som rangerer spillere ut fra kampresultater. Vinneren tar poeng fra taperen, og du får flere poeng jo høyere ranket motstanderen er.',
+    lead: 'En ELO-rating er et tall som viser hvor god en spiller er i forhold til de andre. Den regnes ut fra hvem du vinner og taper mot, ikke bare hvor ofte du vinner.',
     toCalculator: 'Gå til kalkulatoren',
-    how: {
-      h2: 'Slik fungerer ELO',
-      body: [
-        'Alle spillere har et tall, ratingen. I ELO Rankings starter alle på 1000. Etter hver kamp flyttes poeng fra taperen til vinneren, så summen i gruppa er den samme.',
-        'Hvor mange poeng som flyttes, kommer an på hvor overraskende resultatet var. Slår favoritten en lavere ranket spiller, flyttes få poeng. Vinner den lavest rankede, flyttes mange.',
-        'Derfor teller det hvem du slår, ikke bare hvor ofte du vinner. Den som vinner ti kamper mot nybegynnere, går ikke forbi den som slår de beste.',
-      ],
+    players: {
+      a: 'Emma',
+      b: 'Lucas',
+      wins: (name) => `${name} vinner`,
     },
-    example: {
-      h2: 'Et regneeksempel',
-      intro:
-        'Emma har 1100 i rating og Lucas har 1000. De spiller med K-faktor 32. Ut fra ratingene forventer ELO at Emma vinner rundt to av tre kamper.',
-      playerA: 'Emma',
-      playerB: 'Lucas',
-      colPlayer: 'Spiller',
-      colBefore: 'Før kampen',
-      colChance: 'Vinnersjanse',
-      ifAWins: (a) => `${a} vinner`,
-      ifBWins: (b) => `${b} vinner`,
-      ifDraw: 'Uavgjort',
-      outro:
-        'Favoritten får lite for å gjøre det som var ventet. Utfordreren får mye for en overraskelse. Ved uavgjort går noen få poeng til den som var lavest ranket.',
+    tells: {
+      h2: 'Hva tallet forteller',
+      items: [
+        {
+          title: 'Hvor god du er',
+          body: 'Ratingen er en målestokk for spillestyrke. Øverst står den som har gjort det best mot de andre i gruppa.',
+        },
+        {
+          title: 'Hvem som er favoritt',
+          body: 'Forskjellen mellom to ratinger er en spådom. Med 100 poeng mer enn motstanderen er du ventet å vinne rundt to av tre kamper.',
+        },
+        {
+          title: 'Hvem som bør møtes',
+          body: 'To spillere med omtrent lik rating gir en jevn kamp. Derfor brukes ELO også til matchmaking: å sette opp kamper som kan gå begge veier.',
+        },
+      ],
+      note: 'Tallet gjelder bare i gruppa det er regnet ut i. 1200 i bordtennis på jobben og 1200 i sjakk kan ikke sammenlignes.',
+    },
+    how: {
+      h2: 'Slik flyttes poengene',
+      body: [
+        'Etter hver kamp sammenlignes resultatet med spådommen. Vinneren får poeng, og taperen mister like mange. Gjorde favoritten det som var ventet, flyttes få poeng. Vant den lavest rankede, flyttes mange.',
+        'Slik retter tallet seg selv. Er ratingen din for lav, vinner du oftere enn ventet og klatrer. Er den for høy, mister du poeng til den stemmer. Etter noen kamper ligger alle omtrent der de hører hjemme.',
+        'Derfor teller det hvem du slår. En seier mot den beste i gruppa gir mange poeng, en seier mot en nybegynner nesten ingen.',
+      ],
     },
     formula: {
       h2: 'Formelen',
-      intro: 'Først regnes forventet resultat ut fra forskjellen i rating. Så justeres ratingen etter hva som faktisk skjedde.',
+      intro: 'Regnestykket har to steg. Først regnes forventet resultat ut fra forskjellen i rating. Så justeres ratingen etter hva som faktisk skjedde.',
       expectedLabel: 'Forventet resultat',
       expected: 'E = 1 / (1 + 10^((motstanderens rating − din rating) / 400))',
       newLabel: 'Ny rating',
@@ -84,59 +92,26 @@ export const nb: SiteContent = {
       legend: [
         'Resultat er 1 for seier, 0,5 for uavgjort og 0 for tap.',
         'E er et tall mellom 0 og 1. Er E 0,64, er du ventet å ta 64 prosent av poengene.',
-        'K er K-faktoren. ELO Rankings runder endringen til hele poeng.',
-        '400 er en fast skala: 400 poeng i forskjell betyr at den beste er ventet å vinne rundt ti av elleve kamper.',
+        'K er K-faktoren. Den bestemmer hvor mye én kamp kan flytte.',
+        '400 er en fast skala: med 400 poeng mer enn motstanderen er du ventet å vinne rundt ti av elleve kamper.',
       ],
     },
     kFactor: {
       h2: 'Hva er K-faktoren?',
       body: [
-        'K-faktoren bestemmer hvor mye én kamp kan flytte ratingen. Med høy K går det fort opp og ned. Med lav K er rangeringen roligere og krever flere kamper for å endre seg.',
-        'I ELO Rankings velger du K-faktor per scoreboard, og du kan endre den senere.',
+        'K-faktoren bestemmer hvor mye én kamp kan flytte ratingen. Med høy K går det fort opp og ned. Med lav K er rangeringen roligere og trenger flere kamper for å endre seg.',
+        'Hvilken K som passer, kommer an på hvor ofte dere spiller. I toppsjakk er K-faktoren 10, så ratingen til de beste flytter seg sakte.',
       ],
-      colName: 'Navn i appen',
-      colK: 'K',
-      colEqual: 'Poeng for seier mot en like god spiller',
-      colFits: 'Passer når',
+      equalLabel: 'Seier mot en like god spiller gir',
       rows: [
-        { name: 'Treg', k: 16, fits: 'gruppa spiller mye, og rangeringen skal ligge stabilt' },
-        { name: 'Normal', k: 32, fits: 'du er usikker. Dette er standardvalget' },
-        { name: 'Rask', k: 64, fits: 'dere spiller sjelden, eller vil at hver kamp skal merkes' },
+        { name: 'Treg', k: 16, fits: 'For grupper som spiller mye og vil ha en stabil rangering.' },
+        { name: 'Normal', k: 32, fits: 'Det vanlige valget. Passer for de fleste.' },
+        { name: 'Rask', k: 64, fits: 'For grupper som spiller sjelden, eller vil at hver kamp skal merkes.' },
       ],
     },
-    more: [
-      {
-        h2: 'Startrating',
-        body: [
-          'Alle nye spillere på et scoreboard starter på 1000. Tallet i seg selv betyr ingenting. Det er avstanden mellom spillerne som sier noe.',
-          'En ny spiller som er god, klatrer raskt, fordi seire mot høyere rankede gir mange poeng. Med Premium kan du velge en annen startrating for scoreboardet, mellom 100 og 3000.',
-        ],
-      },
-      {
-        h2: 'Uavgjort',
-        body: [
-          'Uavgjort teller som en halv seier for begge. Er spillerne like gode, flyttes ingen poeng. Er den ene høyere ranket, går noen poeng til den andre.',
-          'Du velger selv om scoreboardet skal tillate uavgjort. I bordtennis og dart gir det sjelden mening, i sjakk og bordfotball kan det passe.',
-        ],
-      },
-      {
-        h2: 'Doubles',
-        body: [
-          'I doubles (dobbel) regnes snittet av ratingene på hvert lag, og de to snittene møtes som om det var to spillere. Begge på samme lag får like mange poeng opp eller ned.',
-          'Hver spiller har sin egen rating også i doubles. Dere kan derfor bytte makker fra kamp til kamp og likevel få en rangering av enkeltspillere.',
-        ],
-      },
-      {
-        h2: 'Hvor kommer ELO fra?',
-        body: [
-          'Systemet er laget av fysikkprofessoren Arpad Elo for sjakk. Det amerikanske sjakkforbundet tok det i bruk i 1960 og det internasjonale sjakkforbundet i 1970.',
-          'I dag brukes samme prinsipp i mange idretter og spill, fra bordtennis til e-sport. Navnet kommer altså fra en person og er ikke en forkortelse, selv om det ofte skrives med store bokstaver.',
-        ],
-      },
-    ],
     calculator: {
       h2: 'ELO-kalkulator',
-      intro: 'Skriv inn to ratinger og velg resultat. Kalkulatoren bruker samme formel og avrunding som appen.',
+      intro: 'Skriv inn to ratinger, velg resultat og K-faktor, og se hva kampen gir.',
       playerA: 'Spiller A',
       playerB: 'Spiller B',
       rating: 'Rating',
@@ -151,38 +126,88 @@ export const nb: SiteContent = {
       change: 'Endring',
       note: 'Vinnersjansen er forventet resultat fra formelen over. I doubles bruker du snittet av ratingene på hvert lag.',
     },
+    good: {
+      h2: 'Greit å vite',
+      items: [
+        {
+          h3: 'Startrating',
+          body: 'Alle begynner på samme tall, for eksempel 1000. Selve tallet betyr ingenting. Det er avstanden mellom spillerne som teller. En ny spiller som er god, klatrer raskt, fordi seire mot høyere rankede gir mange poeng.',
+        },
+        {
+          h3: 'Uavgjort',
+          body: 'Uavgjort teller som en halv seier for begge. Er spillerne like gode, flyttes ingen poeng. Er den ene høyere ranket, går noen få poeng til den andre.',
+        },
+        {
+          h3: 'Doubles',
+          body: 'En vanlig måte å regne doubles (dobbel) på er å ta snittet av ratingene på hvert lag og la de to snittene møtes som om de var to spillere. Begge på laget får samme endring, men hver spiller har fortsatt sin egen rating. Dere kan derfor bytte makker fra kamp til kamp.',
+        },
+      ],
+    },
+    history: {
+      h2: 'Hvor kommer ELO fra?',
+      intro: [
+        'ELO er ikke en forkortelse, men et etternavn. Arpad Elo ble født i Ungarn i 1903 og flyttet til USA med foreldrene som barn. Han underviste i fysikk ved Marquette University i Milwaukee fra 1926 til 1969, og var samtidig en av de sterkeste sjakkspillerne i delstaten: han vant mesterskapet i Wisconsin åtte ganger.',
+        'Det amerikanske sjakkforbundet hadde allerede et poengsystem, men det ga noen ganger tall som mange mente var misvisende. Elo laget et nytt med statistikk i bunnen, der forskjellen mellom to tall sier hvor ofte den ene er ventet å slå den andre.',
+      ],
+      duelPhoto: {
+        alt: 'To sjakkspillere ved et brett med navneskilt foran seg, og tilskuere bak dem. Svart-hvitt-bilde fra 1960.',
+        caption:
+          'Bobby Fischer (til venstre) mot verdensmester Mikhail Tal under sjakk-OL i Leipzig i 1960, året da det amerikanske sjakkforbundet tok i bruk systemet til Elo.',
+      },
+      recognized: {
+        h3: 'Hvorfor er det så anerkjent?',
+        body: [
+          'Systemet er enkelt: én formel, og du kan regne ut en kamp på en lommekalkulator. Likevel tar det hensyn til hvem du møter, det sier på forhånd hvordan en kamp ventes å gå, og det retter seg selv når en spiller blir bedre eller dårligere.',
+          'I sjakk er tallet blitt selve målestokken. Titlene henger på det: stormestertittelen krever blant annet en rating på 2500.',
+        ],
+      },
+      today: {
+        h3: 'Langt utenfor sjakkbrettet',
+        body: [
+          'I dag brukes samme prinsipp i tennis, fotball, basketball, biljard, brettspill og e-sport. Verdensrankingen i fotball for herrer har bygd på ELO siden 2018, og kvinnenes ranking gjør det samme. I tysk bordtennis har alle aktive spillere hatt et lignende ratingtall siden 2011.',
+          'På nett er dette blitt hverdagen. Sjakksider og mange nettspill bruker varianter av systemet til matchmaking: du settes opp mot noen som er omtrent like god som deg.',
+        ],
+      },
+      hallPhoto: {
+        alt: 'En stor hall med lange rader av sjakkbord og flere hundre spillere.',
+        caption: 'Sjakk-OL i Samarkand i 2026. Det internasjonale sjakkforbundet har brukt systemet til Elo siden 1970.',
+      },
+      photoBy: 'Foto',
+      cropped: 'beskåret',
+    },
     faq: {
       h2: 'Vanlige spørsmål',
       items: [
         {
           q: 'Hva er en god ELO-rating?',
-          a: 'Det kommer an på gruppa. Ratingen sier bare noe sammenlignet med de andre på samme scoreboard. Ligger du over startratingen på 1000, har du vunnet mer enn ventet.',
+          a: 'Det kommer an på gruppa. Tallet sier bare noe sammenlignet med de andre som er med. Ligger du over startratingen, har du tatt flere poeng enn du har gitt fra deg.',
         },
         {
           q: 'Kan jeg miste poeng når jeg vinner?',
-          a: 'Nei. En seier gir aldri minus. Mot en spiller som er ranket mye lavere, kan seieren gi 0 eller 1 poeng.',
+          a: 'Nei. En seier gir aldri minus. Mot en spiller som er ranket mye lavere, kan seieren gi bare ett poeng, eller ingen når endringen rundes til hele poeng.',
         },
         {
           q: 'Må alle spille like mange kamper?',
           a: 'Nei. Poengene kommer an på hvem du møter og hvordan det går, ikke på hvor mange kamper du har spilt. Derfor fungerer ELO godt i grupper der noen spiller oftere enn andre.',
         },
         {
-          q: 'Hvilken K-faktor bør jeg velge?',
-          a: 'Normal (32) passer for de fleste. Velg Rask (64) hvis dere spiller sjelden, og Treg (16) hvis dere spiller mye og vil ha en rolig rangering.',
-        },
-        {
-          q: 'Fungerer ELO for doubles og lag?',
-          a: 'Ja. ELO Rankings bruker snittet av ratingene på hvert lag, og begge på laget får samme endring.',
-        },
-        {
           q: 'Er ELO det samme som en vanlig tabell?',
-          a: 'Nei. En tabell teller seire. ELO tar hensyn til hvem du vant over, så én seier mot den beste teller mer enn flere seire mot de lavest rankede.',
+          a: 'Nei. En tabell teller seire. ELO tar hensyn til hvem du vant over, så en seier mot den beste teller mye mer enn en seier mot den lavest rankede.',
         },
       ],
     },
-    cta: {
+    app: {
       h2: 'Prøv det med din egen gjeng',
-      body: 'ELO Rankings regner ut alt for deg. Lag et scoreboard, inviter spillerne med en QR-kode, og registrer kamper med noen få trykk.',
+      body: 'Appen ELO Rankings regner ut alt dette for deg. Lag et scoreboard, inviter spillerne med en QR-kode, og registrer kamper med noen få trykk.',
+      pointsHeading: 'Slik regner appen',
+      points: [
+        'Alle starter på 1000. Med Premium kan du velge et annet tall.',
+        'Du velger K-faktor per scoreboard: Treg, Normal eller Rask.',
+        'Endringen rundes til hele poeng.',
+        'Du bestemmer selv om uavgjort er lov.',
+        'Doubles regnes med snittet av hvert lag.',
+        'Kalkulatoren på denne siden regner på samme måte.',
+      ],
     },
     figures: {
       win: 'Seier gir',
@@ -198,24 +223,13 @@ export const nb: SiteContent = {
         even: 'Jevnt på forhånd. Rundt halve K-faktoren flyttes.',
         reset: 'Start på nytt',
       },
-      beats: {
-        title: 'Det teller hvem du slår',
-        caption:
-          'Du har 1000 i rating og spiller med K-faktor 32. Jo høyere motstanderen er ranket, jo mer får du for å vinne og jo mindre mister du på å tape.',
-        axis: 'Motstanderens rating',
-      },
       curve: {
         title: 'Fra ratingforskjell til vinnersjanse',
-        caption: 'Dra i glidebryteren og se hva formelen gir. Poengene er regnet med K-faktor 32.',
+        caption: 'Formelen for forventet resultat, tegnet. Dra i glidebryteren. Poengene er regnet med K-faktor 32.',
         slider: 'Forskjell i rating',
         above: 'Du har {n} poeng mer enn motstanderen',
         below: 'Du har {n} poeng mindre enn motstanderen',
         equal: 'Dere har lik rating',
-        tableCaption: 'Tommelfingerregler med K-faktor 32',
-        colDiff: 'Forskjell i rating',
-        colChance: 'Favorittens vinnersjanse',
-        colFavorite: 'Favoritten vinner',
-        colUnderdog: 'Utfordreren vinner',
       },
       kChart: {
         title: 'Samme ti kamper, tre K-faktorer',
@@ -234,10 +248,26 @@ export const nb: SiteContent = {
         bWins: 'Lag B vinner',
       },
       origin: [
-        { year: '1960', text: 'Det amerikanske sjakkforbundet tar i bruk systemet til Arpad Elo.' },
-        { year: '1970', text: 'Det internasjonale sjakkforbundet følger etter.' },
-        { year: 'I dag', text: 'Samme prinsipp brukes i idretter og spill, fra bordtennis til e-sport.' },
+        {
+          year: '1960',
+          text: 'Det amerikanske sjakkforbundet tar i bruk systemet. Det blir raskt regnet som både mer rettferdig og mer presist enn det gamle.',
+        },
+        {
+          year: '1970',
+          text: 'Det internasjonale sjakkforbundet følger etter. Fram til midten av 1980-tallet regner Elo ut tallene selv.',
+        },
+        { year: 'I dag', text: 'Tallet brukes i idretter og spill over hele verden, fra sjakk og fotball til e-sport.' },
       ],
+      ladder: {
+        title: 'Målestokken i sjakk',
+        caption: 'Ratingkravene til titlene i det internasjonale sjakkforbundet, og den høyeste ratingen noen har hatt.',
+        top: 'Høyeste rating noen gang: Magnus Carlsen, i 2014 og 2019',
+        gm: 'Stormester',
+        im: 'Internasjonal mester',
+        fm: 'FIDE-mester',
+        cm: 'Kandidatmester',
+        note: 'Stormester og internasjonal mester krever også sterke resultater i turneringer.',
+      },
     },
   },
 

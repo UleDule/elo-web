@@ -511,18 +511,101 @@ def dart():
 # ---------------------------------------------------------------------------
 # Biljard: grønn duk, kuler og en kø
 # ---------------------------------------------------------------------------
-def kule(x, y, r, farge, nummer=None, stripe=False):
+# Kulene ligger vendt hver sin vei, som på et ekte bord: tallet står i en hvit flekk
+# et sted på kula og kan peke mot kameraet, ut til siden eller nesten bort. Alt regnes
+# ut som på en kule sett rett forfra: x mot høyre, y opp og z mot kameraet.
+KULE_FLEKK = math.asin(0.40)   # fra midten av tallflekken til kanten av den, som vinkel
+KULE_STRIPE = math.asin(0.56)  # halve bredden på stripa, som vinkel fra midten av stripa
+
+
+def kule_vend(lengde, bredde, vri):
+    """Retningen tallet peker, og hva som er høyre og opp for tallet. Vinkler i grader:
+    (0, 0) peker rett mot kameraet, lengde dreier tallet mot høyre og bredde oppover.
+    vri dreier tallet rundt sin egen retning (mot klokka)."""
+    lo, br, vr = (math.radians(v) for v in (lengde, bredde, vri))
+    n = (math.sin(lo) * math.cos(br), math.sin(br), math.cos(lo) * math.cos(br))
+    ost = (math.cos(lo), 0.0, -math.sin(lo))
+    nord = (-math.sin(lo) * math.sin(br), math.cos(br), -math.cos(lo) * math.sin(br))
+    hoyre = tuple(math.cos(vr) * o + math.sin(vr) * q for o, q in zip(ost, nord))
+    opp = tuple(-math.sin(vr) * o + math.cos(vr) * q for o, q in zip(ost, nord))
+    return n, hoyre, opp
+
+
+def kule_felt(x, y, r, n, vinkel, farge):
+    """Et rundt felt på kula (tallflekken, eller den hvite enden på en stripet kule) slik
+    det ser ut fra kameraet. n peker mot midten av feltet, og vinkel er hvor langt feltet
+    når fra midten. Feltet tegnes innenfor kulas omriss (det klippes der), så et felt som
+    går rundt kanten kan tegnes for stort utover."""
+    sa, ca = math.sin(vinkel), math.cos(vinkel)
+    nx, ny, nz = n
+    if nz <= -sa + 1e-6:
+        return ""  # helt på baksiden
+    flat = math.hypot(nx, ny)
+    if nz >= sa - 1e-6:
+        # Hele feltet er synlig: en ellipse, trykt flat i retningen ut mot kanten
+        cx, cy = x + r * ca * nx, y - r * ca * ny
+        if flat < 1e-6:
+            return f'<circle cx="{cx:.1f}" cy="{cy:.1f}" r="{r * sa:.1f}" fill="{farge}"/>'
+        rot = math.degrees(math.atan2(-ny, nx))
+        return (f'<ellipse cx="{cx:.1f}" cy="{cy:.1f}" rx="{r * sa * nz:.1f}" ry="{r * sa:.1f}" '
+                f'transform="rotate({rot:.1f} {cx:.1f} {cy:.1f})" fill="{farge}"/>')
+    # Feltet går rundt kanten. u ligger langs kanten og v peker mot kameraet, så randen
+    # er synlig der sin(t) er over en grense.
+    u = (-ny / flat, nx / flat, 0.0)
+    v = (-nz * nx / flat, -nz * ny / flat, flat)
+    grense = max(-1.0, min(1.0, -ca * nz / (sa * flat)))
+    t1 = math.asin(grense)
+    t2 = math.pi - t1
+    punkter = []
+    for i in range(41):
+        t = t1 + (t2 - t1) * i / 40
+        px = ca * nx + sa * (math.cos(t) * u[0] + math.sin(t) * v[0])
+        py = ca * ny + sa * (math.cos(t) * u[1] + math.sin(t) * v[1])
+        punkter.append((x + r * px, y - r * py))
+    # Tilbake utenom omrisset, forbi punktet på kanten som ligger nærmest midten av feltet
+    midt = math.atan2(-ny, nx)
+
+    def fra_midt(punkt):
+        d = math.atan2(punkt[1] - y, punkt[0] - x) - midt
+        return (d + math.pi) % (2 * math.pi) - math.pi
+
+    d2, d1 = fra_midt(punkter[-1]), fra_midt(punkter[0])
+    for i in range(13):
+        d = midt + d2 + (d1 - d2) * i / 12
+        punkter.append((x + 1.5 * r * math.cos(d), y + 1.5 * r * math.sin(d)))
+    return f'<polygon points="{pkt(*punkter)}" fill="{farge}"/>'
+
+
+def kule_tall(x, y, r, n, hoyre, opp, nummer):
+    """Tallet i flekken, lagt på kula: det følger flaten, så det blir smalere mot kanten."""
+    if n[2] < 0.22:
+        return ""
+    m = (hoyre[0], -hoyre[1], -opp[0], opp[1], x + r * n[0], y - r * n[1])
+    return (f'<text transform="matrix({m[0]:.3f} {m[1]:.3f} {m[2]:.3f} {m[3]:.3f} {m[4]:.1f} {m[5]:.1f})" y="{r * 0.02:.1f}" '
+            f'font-family="Arial, Helvetica, sans-serif" font-size="{r * 0.56:.0f}" font-weight="700" fill="#15171C" '
+            f'text-anchor="middle" dominant-baseline="central">{nummer}</text>')
+
+
+def kule(x, y, r, farge, nummer=None, stripe=False, vend=(0, 0, 0)):
+    """En biljardkule. vend er (lengde, bredde, vri) for tallet, se kule_vend. På en
+    stripet kule går stripa rundt kula gjennom tallet, og tallet står rett på stripa."""
+    n, hoyre, opp = kule_vend(*vend)
+    bak = tuple(-k for k in n)
     ut = [f'<ellipse cx="{x + r * 0.42:.1f}" cy="{y + r * 0.62:.1f}" rx="{r * 1.02:.1f}" ry="{r * 0.5:.1f}" fill="#02160D" opacity="0.5" filter="url(#b4)"/>']
+    klipp = f"kule{x:.0f}x{y:.0f}"
+    ut.append(f'<clipPath id="{klipp}"><circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}"/></clipPath><g clip-path="url(#{klipp})">')
+    ut.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{farge}"/>')
     if stripe:
-        ut.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="#F4F1E8"/>')
-        xl, xr, yt, yb = x - r * 0.893, x + r * 0.893, y - r * 0.45, y + r * 0.45
-        ut.append(f'<path d="M{xl:.1f} {yt:.1f} Q{x:.1f} {y - r * 0.66:.1f} {xr:.1f} {yt:.1f} A{r:.1f} {r:.1f} 0 0 1 {xr:.1f} {yb:.1f} '
-                  f'Q{x:.1f} {y + r * 0.74:.1f} {xl:.1f} {yb:.1f} A{r:.1f} {r:.1f} 0 0 1 {xl:.1f} {yt:.1f} Z" fill="{farge}"/>')
-    else:
-        ut.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="{farge}"/>')
+        # Kula er hvit med en farget stripe: de to hvite endene ligger på hver sin side av stripa
+        for ende in (opp, tuple(-k for k in opp)):
+            ut.append(kule_felt(x, y, r, ende, math.pi / 2 - KULE_STRIPE, "#F4F1E8"))
     if nummer is not None:
-        ut.append(f'<circle cx="{x + r * 0.1:.1f}" cy="{y + r * 0.06:.1f}" r="{r * 0.4:.1f}" fill="#F7F5EE"/>')
-        ut.append(f'<text x="{x + r * 0.1:.1f}" y="{y + r * 0.08:.1f}" font-family="Arial, Helvetica, sans-serif" font-size="{r * 0.56:.0f}" font-weight="700" fill="#15171C" text-anchor="middle" dominant-baseline="central">{nummer}</text>')
+        # Tallet står to steder, rett overfor hverandre
+        ut.append(kule_felt(x, y, r, n, KULE_FLEKK, "#F7F5EE"))
+        ut.append(kule_felt(x, y, r, bak, KULE_FLEKK, "#F7F5EE"))
+        ut.append(kule_tall(x, y, r, n, hoyre, opp, nummer))
+        ut.append(kule_tall(x, y, r, bak, tuple(-k for k in hoyre), opp, nummer))
+    ut.append("</g>")
     # Skygge nede til høyre og blankt lys oppe til venstre
     ut.append(f'<circle cx="{x:.1f}" cy="{y:.1f}" r="{r:.1f}" fill="url(#kuleskygge)"/>')
     ut.append(f'<ellipse cx="{x - r * 0.4:.1f}" cy="{y - r * 0.5:.1f}" rx="{r * 0.25:.1f}" ry="{r * 0.15:.1f}" fill="#FFFFFF" opacity="0.85" transform="rotate(-36 {x - r * 0.4:.1f} {y - r * 0.5:.1f})"/>')
@@ -567,15 +650,26 @@ def biljard():
     # Hodepunktet på duken
     o.append('<circle cx="560" cy="520" r="5" fill="#F2FBF5" opacity="0.6"/>')
     # Kulene: trekanten er nettopp sprengt
+    # Hver kule: plass, farge, tall, stripet eller hel, og hvilken vei tallet vender
+    # (lengde, bredde, vri, se kule_vend). Noen viser tallet mot kameraet, andre har det
+    # ut mot siden eller oppå, slik kuler blir liggende etter et støt.
     r = 37
     kuler = [
-        (1012, 474, "#F2C230", 1, False), (1094, 432, "#2456C8", 2, False), (1108, 520, "#D7263D", 3, False),
-        (1190, 470, "#15171C", 8, False), (1216, 386, "#F08A24", 13, True), (1232, 572, "#6B3FA0", 4, False),
-        (1318, 468, "#1E8B4D", 14, True), (1340, 610, "#7A1F2B", 7, False), (1420, 398, "#F2C230", 9, True),
-        (1452, 540, "#2456C8", 10, True), (930, 620, "#D7263D", 11, True), (806, 398, "#F08A24", 5, False),
+        (1012, 474, "#F2C230", 1, False, (-16, -12, -14)),
+        (1094, 432, "#2456C8", 2, False, (54, -6, 24)),
+        (1108, 520, "#D7263D", 3, False, (22, 44, -8)),
+        (1190, 470, "#15171C", 8, False, (14, 4, -10)),
+        (1216, 386, "#F08A24", 13, True, (-46, -16, 40)),
+        (1232, 572, "#6B3FA0", 4, False, (-52, -24, -30)),
+        (1318, 468, "#1E8B4D", 14, True, (66, -10, 62)),
+        (1340, 610, "#7A1F2B", 7, False, (58, 24, 12)),
+        (1420, 398, "#F2C230", 9, True, (30, 30, -40)),
+        (1452, 540, "#2456C8", 10, True, (40, -30, 75)),
+        (930, 620, "#D7263D", 11, True, (20, -12, 16)),
+        (806, 398, "#F08A24", 5, False, (38, -14, -22)),
     ]
-    for x, y, farge, nr, stripe in sorted(kuler, key=lambda k: k[1]):
-        o.append(kule(x, y, r * (0.78 + (y - 380) / 620), farge, nr, stripe))
+    for x, y, farge, nr, stripe, vend in sorted(kuler, key=lambda k: k[1]):
+        o.append(kule(x, y, r * (0.78 + (y - 380) / 620), farge, nr, stripe, vend))
     # Den hvite og køen
     hx, hy = 620, 596
     o.append(f'<g transform="translate({hx - 58} {hy + 34}) rotate(159)">'

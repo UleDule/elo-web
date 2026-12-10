@@ -47,37 +47,45 @@ export const de: SiteContent = {
     meta: {
       title: 'ELO-Zahl erklärt, mit ELO-Rechner',
       description:
-        'Was die ELO-Zahl ist, wie nach jedem Spiel Punkte wandern und was der K-Faktor bewirkt. Dazu ein ELO-Rechner mit derselben Formel wie die App ELO Rankings.',
+        'Die ELO-Zahl zeigt, wie gut ein Spieler im Vergleich zu den anderen ist. So wandern die Punkte, das bewirkt der K-Faktor, daher kommt das System. Mit ELO-Rechner.',
     },
     headline: { pre: 'Die ELO-Zahl', big: 'erklärt', post: '' },
-    lead: 'ELO ist ein System, das Spieler anhand ihrer Ergebnisse einstuft. Der Sieger bekommt Punkte vom Verlierer, und zwar umso mehr, je höher der Gegner eingestuft ist.',
+    lead: 'Die ELO-Zahl zeigt, wie gut ein Spieler im Vergleich zu den anderen ist. Sie ergibt sich daraus, gegen wen du gewinnst und verlierst, und nicht nur daraus, wie oft du gewinnst.',
     toCalculator: 'Zum ELO-Rechner',
-    how: {
-      h2: 'So funktioniert ELO',
-      body: [
-        'Jeder Spieler hat eine Zahl, die Wertung. In ELO Rankings starten alle bei 1000. Nach jedem Spiel wandern Punkte vom Verlierer zum Sieger, die Summe in der Gruppe bleibt also gleich.',
-        'Wie viele Punkte wandern, hängt davon ab, wie überraschend das Ergebnis war. Schlägt der Favorit einen niedriger eingestuften Spieler, wandern wenige Punkte. Gewinnt der Außenseiter, wandern viele.',
-        'Deshalb zählt, wen du schlägst, und nicht nur, wie oft du gewinnst. Wer zehn Spiele gegen Anfänger gewinnt, überholt nicht den, der die Besten schlägt.',
-      ],
+    players: {
+      a: 'Emma',
+      b: 'Lukas',
+      wins: (name) => `${name} gewinnt`,
     },
-    example: {
-      h2: 'Ein Rechenbeispiel',
-      intro:
-        'Emma hat eine Wertung von 1100, Lukas von 1000. Sie spielen mit K-Faktor 32. Anhand der Wertungen erwartet ELO, dass Emma etwa zwei von drei Spielen gewinnt.',
-      playerA: 'Emma',
-      playerB: 'Lukas',
-      colPlayer: 'Spieler',
-      colBefore: 'Vor dem Spiel',
-      colChance: 'Siegchance',
-      ifAWins: (a) => `${a} gewinnt`,
-      ifBWins: (b) => `${b} gewinnt`,
-      ifDraw: 'Unentschieden',
-      outro:
-        'Die Favoritin bekommt wenig dafür, das Erwartete zu tun. Der Außenseiter bekommt viel für eine Überraschung. Bei einem Unentschieden gehen ein paar Punkte an den niedriger eingestuften Spieler.',
+    tells: {
+      h2: 'Was die Zahl verrät',
+      items: [
+        {
+          title: 'Wie gut du bist',
+          body: 'Die Wertung ist ein Maßstab für die Spielstärke. Ganz oben steht, wer sich gegen die anderen in der Gruppe am besten geschlagen hat.',
+        },
+        {
+          title: 'Wer Favorit ist',
+          body: 'Der Abstand zwischen zwei Wertungen ist eine Vorhersage. Mit 100 Punkten mehr als dein Gegner gewinnst du voraussichtlich etwa zwei von drei Spielen.',
+        },
+        {
+          title: 'Wer gegen wen spielen sollte',
+          body: 'Zwei Spieler mit ähnlicher Wertung ergeben ein ausgeglichenes Spiel. Deshalb wird ELO auch für Matchmaking genutzt: Spiele ansetzen, die in beide Richtungen ausgehen können.',
+        },
+      ],
+      note: 'Die Zahl sagt nur innerhalb der Gruppe etwas aus, in der sie berechnet wurde. 1200 im Tischtennis im Büro und 1200 im Schach lassen sich nicht vergleichen.',
+    },
+    how: {
+      h2: 'So wandern die Punkte',
+      body: [
+        'Nach jedem Spiel wird das Ergebnis mit der Vorhersage verglichen. Der Sieger bekommt Punkte, der Verlierer gibt genauso viele ab. Hat der Favorit das Erwartete getan, wandern wenige Punkte. Gewinnt der Außenseiter, wandern viele.',
+        'So korrigiert sich die Zahl selbst. Ist deine Wertung zu niedrig, gewinnst du öfter als erwartet und kletterst. Ist sie zu hoch, verlierst du Punkte, bis sie passt. Nach einigen Spielen stehen alle ungefähr dort, wo sie hingehören.',
+        'Deshalb zählt, wen du schlägst. Ein Sieg gegen den Besten der Gruppe bringt viele Punkte, ein Sieg gegen einen Anfänger fast keine.',
+      ],
     },
     formula: {
       h2: 'Die Formel',
-      intro: 'Zuerst wird aus dem Wertungsunterschied das erwartete Ergebnis berechnet. Dann wird die Wertung an das tatsächliche Ergebnis angepasst.',
+      intro: 'Die Rechnung hat zwei Schritte. Zuerst wird aus dem Wertungsunterschied das erwartete Ergebnis berechnet. Dann wird die Wertung an das tatsächliche Ergebnis angepasst.',
       expectedLabel: 'Erwartetes Ergebnis',
       expected: 'E = 1 / (1 + 10^((Wertung des Gegners − deine Wertung) / 400))',
       newLabel: 'Neue Wertung',
@@ -85,59 +93,26 @@ export const de: SiteContent = {
       legend: [
         'Das Ergebnis ist 1 für einen Sieg, 0,5 für ein Unentschieden und 0 für eine Niederlage.',
         'E ist eine Zahl zwischen 0 und 1. Ein Wert von 0,64 bedeutet, dass du voraussichtlich 64 Prozent der Punkte holst.',
-        'K ist der K-Faktor. ELO Rankings rundet die Änderung auf ganze Punkte.',
-        '400 ist eine feste Skala: Bei 400 Punkten Unterschied gewinnt der Stärkere voraussichtlich etwa zehn von elf Spielen.',
+        'K ist der K-Faktor. Er bestimmt, wie viel ein einzelnes Spiel bewegen kann.',
+        '400 ist eine feste Skala: Mit 400 Punkten mehr als dein Gegner gewinnst du voraussichtlich etwa zehn von elf Spielen.',
       ],
     },
     kFactor: {
       h2: 'Was ist der K-Faktor?',
       body: [
         'Der K-Faktor bestimmt, wie stark ein einzelnes Spiel die Wertung verändern kann. Mit hohem K geht es schnell auf und ab. Mit niedrigem K ist die Rangliste ruhiger und braucht mehr Spiele, um sich zu ändern.',
-        'In ELO Rankings wählst du den K-Faktor pro Tabelle und kannst ihn später ändern.',
+        'Welches K passt, hängt davon ab, wie oft ihr spielt. Im Spitzenschach liegt der K-Faktor bei 10, die Wertung der Besten bewegt sich also langsam.',
       ],
-      colName: 'Name in der App',
-      colK: 'K',
-      colEqual: 'Punkte für einen Sieg gegen einen gleich starken Spieler',
-      colFits: 'Passt, wenn',
+      equalLabel: 'Ein Sieg gegen einen gleich starken Spieler bringt',
       rows: [
-        { name: 'Langsam', k: 16, fits: 'die Gruppe viel spielt und die Rangliste stabil bleiben soll' },
-        { name: 'Normal', k: 32, fits: 'du unsicher bist. Das ist die Voreinstellung' },
-        { name: 'Schnell', k: 64, fits: 'ihr selten spielt oder jedes Spiel spürbar sein soll' },
+        { name: 'Langsam', k: 16, fits: 'Für Gruppen, die viel spielen und eine stabile Rangliste wollen.' },
+        { name: 'Normal', k: 32, fits: 'Die übliche Wahl. Passt für die meisten.' },
+        { name: 'Schnell', k: 64, fits: 'Für Gruppen, die selten spielen oder jedes Spiel spüren wollen.' },
       ],
     },
-    more: [
-      {
-        h2: 'Startwertung',
-        body: [
-          'Alle neuen Spieler einer Tabelle starten bei 1000. Die Zahl selbst bedeutet nichts. Aussagekräftig ist der Abstand zwischen den Spielern.',
-          'Ein starker neuer Spieler klettert schnell, weil Siege gegen höher eingestufte Spieler viele Punkte bringen. Mit Premium kannst du für die Tabelle eine andere Start-ELO wählen, zwischen 100 und 3000.',
-        ],
-      },
-      {
-        h2: 'Unentschieden',
-        body: [
-          'Ein Unentschieden zählt für beide als halber Sieg. Sind die Spieler gleich eingestuft, wandern keine Punkte. Ist einer höher eingestuft, gehen ein paar Punkte an den anderen.',
-          'Du entscheidest selbst, ob die Tabelle Unentschieden zulässt. Im Tischtennis und bei Darts ergibt das selten Sinn, bei Schach und Tischkicker kann es passen.',
-        ],
-      },
-      {
-        h2: 'Doppel',
-        body: [
-          'Im Doppel wird für jedes Team der Durchschnitt der Wertungen gebildet, und die beiden Durchschnitte treten gegeneinander an, als wären es zwei Spieler. Beide Spieler eines Teams gewinnen oder verlieren gleich viele Punkte.',
-          'Auch im Doppel hat jeder Spieler seine eigene Wertung. Ihr könnt also von Spiel zu Spiel den Partner wechseln und bekommt trotzdem eine Rangliste der einzelnen Spieler.',
-        ],
-      },
-      {
-        h2: 'Woher kommt ELO?',
-        body: [
-          'Das System wurde vom Physikprofessor Arpad Elo für Schach entwickelt. Der US-Schachverband führte es 1960 ein, der Weltschachverband 1970.',
-          'Heute wird dasselbe Prinzip in vielen Sportarten und Spielen verwendet, vom Tischtennis bis zum E-Sport. Der Name stammt also von einer Person und ist keine Abkürzung, auch wenn er oft in Großbuchstaben geschrieben wird.',
-        ],
-      },
-    ],
     calculator: {
       h2: 'ELO-Rechner',
-      intro: 'Gib zwei Wertungen ein und wähle das Ergebnis. Der Rechner verwendet dieselbe Formel und Rundung wie die App.',
+      intro: 'Gib zwei Wertungen ein, wähle Ergebnis und K-Faktor und sieh, was das Spiel bringt.',
       playerA: 'Spieler A',
       playerB: 'Spieler B',
       rating: 'Wertung',
@@ -152,38 +127,88 @@ export const de: SiteContent = {
       change: 'Änderung',
       note: 'Die Siegchance ist das erwartete Ergebnis aus der Formel oben. Im Doppel verwendest du den Durchschnitt der Wertungen jedes Teams.',
     },
+    good: {
+      h2: 'Gut zu wissen',
+      items: [
+        {
+          h3: 'Startwertung',
+          body: 'Alle beginnen mit derselben Zahl, zum Beispiel 1000. Die Zahl selbst bedeutet nichts. Aussagekräftig ist der Abstand zwischen den Spielern. Ein starker neuer Spieler klettert schnell, weil Siege gegen höher eingestufte Spieler viele Punkte bringen.',
+        },
+        {
+          h3: 'Unentschieden',
+          body: 'Ein Unentschieden zählt für beide als halber Sieg. Sind die Spieler gleich eingestuft, wandern keine Punkte. Ist einer höher eingestuft, gehen ein paar Punkte an den anderen.',
+        },
+        {
+          h3: 'Doppel',
+          body: 'Üblich ist, im Doppel für jedes Team den Durchschnitt der Wertungen zu bilden und die beiden Durchschnitte gegeneinander antreten zu lassen, als wären es zwei Spieler. Beide Spieler eines Teams bekommen dieselbe Änderung, aber jeder behält seine eigene Wertung. Ihr könnt also von Spiel zu Spiel den Partner wechseln.',
+        },
+      ],
+    },
+    history: {
+      h2: 'Woher kommt ELO?',
+      intro: [
+        'ELO ist keine Abkürzung, sondern ein Nachname. Arpad Elo wurde 1903 in Ungarn geboren und zog als Kind mit seinen Eltern in die USA. Von 1926 bis 1969 unterrichtete er Physik an der Marquette University in Milwaukee und war zugleich einer der stärksten Schachspieler des Bundesstaats: Die Meisterschaft von Wisconsin gewann er achtmal.',
+        'Der US-Schachverband hatte bereits ein Punktesystem, das aber manchmal Zahlen lieferte, die viele für irreführend hielten. Elo baute ein neues auf Statistik auf: Der Abstand zwischen zwei Zahlen sagt, wie oft der eine den anderen voraussichtlich schlägt.',
+      ],
+      duelPhoto: {
+        alt: 'Zwei Schachspieler an einem Brett mit Namensschildern, dahinter Zuschauer. Schwarz-Weiß-Foto von 1960.',
+        caption:
+          'Bobby Fischer (links) gegen Weltmeister Michail Tal bei der Schacholympiade 1960 in Leipzig, dem Jahr, in dem der US-Schachverband das System von Elo einführte.',
+      },
+      recognized: {
+        h3: 'Warum ist es so anerkannt?',
+        body: [
+          'Das System ist einfach: eine Formel, und ein Spiel lässt sich mit dem Taschenrechner ausrechnen. Trotzdem berücksichtigt es, gegen wen du spielst, es sagt vorher, wie ein Spiel voraussichtlich ausgeht, und es korrigiert sich selbst, wenn ein Spieler besser oder schlechter wird.',
+          'Im Schach ist die Zahl zum Maßstab schlechthin geworden. An ihr hängen die Titel: Für den Großmeistertitel braucht man unter anderem eine Wertung von 2500.',
+        ],
+      },
+      today: {
+        h3: 'Weit über das Schachbrett hinaus',
+        body: [
+          'Heute wird dasselbe Prinzip im Tennis, Fußball, Basketball, Billard, bei Brettspielen und im E-Sport verwendet. Die Fußball-Weltrangliste der Männer beruht seit 2018 auf ELO, die der Frauen ebenfalls. Im deutschen Tischtennis hat seit 2011 jeder aktive Spieler mit dem TTR-Wert eine ähnliche Wertungszahl.',
+          'Im Netz ist das längst Alltag. Schachseiten und viele Onlinespiele nutzen Varianten des Systems für das Matchmaking: Du bekommst jemanden zugeteilt, der ungefähr so gut ist wie du.',
+        ],
+      },
+      hallPhoto: {
+        alt: 'Eine große Halle mit langen Reihen von Schachtischen und mehreren hundert Spielern.',
+        caption: 'Die Schacholympiade 2026 in Samarkand. Der Weltschachverband nutzt das System von Elo seit 1970.',
+      },
+      photoBy: 'Foto',
+      cropped: 'zugeschnitten',
+    },
     faq: {
       h2: 'Häufige Fragen',
       items: [
         {
           q: 'Was ist eine gute ELO-Zahl?',
-          a: 'Das hängt von der Gruppe ab. Die Wertung sagt nur etwas im Vergleich zu den anderen in derselben Tabelle aus. Liegst du über der Startwertung von 1000, hast du mehr gewonnen als erwartet.',
+          a: 'Das hängt von der Gruppe ab. Die Zahl sagt nur etwas im Vergleich zu den anderen aus, die mitspielen. Liegst du über der Startwertung, hast du mehr Punkte geholt als abgegeben.',
         },
         {
           q: 'Kann ich Punkte verlieren, wenn ich gewinne?',
-          a: 'Nein. Ein Sieg kostet nie Punkte. Gegen einen deutlich niedriger eingestuften Spieler kann der Sieg 0 oder 1 Punkt bringen.',
+          a: 'Nein. Ein Sieg kostet nie Punkte. Gegen einen deutlich niedriger eingestuften Spieler kann der Sieg nur einen Punkt bringen, oder keinen, wenn die Änderung auf ganze Punkte gerundet wird.',
         },
         {
           q: 'Müssen alle gleich viele Spiele machen?',
           a: 'Nein. Die Punkte hängen davon ab, gegen wen du spielst und wie es ausgeht, nicht davon, wie viele Spiele du gemacht hast. Deshalb funktioniert ELO gut in Gruppen, in denen manche öfter spielen als andere.',
         },
         {
-          q: 'Welchen K-Faktor soll ich wählen?',
-          a: 'Normal (32) passt für die meisten. Wähle Schnell (64), wenn ihr selten spielt, und Langsam (16), wenn ihr viel spielt und eine ruhige Rangliste wollt.',
-        },
-        {
-          q: 'Funktioniert ELO für Doppel und Teams?',
-          a: 'Ja. ELO Rankings verwendet den Durchschnitt der Wertungen jedes Teams, und beide Spieler des Teams bekommen dieselbe Änderung.',
-        },
-        {
           q: 'Ist ELO dasselbe wie eine Ligatabelle?',
-          a: 'Nein. Eine Ligatabelle zählt Siege. ELO berücksichtigt, gegen wen du gewonnen hast. Ein Sieg gegen den Besten zählt also mehr als mehrere Siege gegen die am niedrigsten eingestuften Spieler.',
+          a: 'Nein. Eine Ligatabelle zählt Siege. ELO berücksichtigt, gegen wen du gewonnen hast. Ein Sieg gegen den Besten zählt also viel mehr als ein Sieg gegen den am niedrigsten eingestuften Spieler.',
         },
       ],
     },
-    cta: {
+    app: {
       h2: 'Probier es mit deiner eigenen Gruppe',
-      body: 'ELO Rankings rechnet alles für dich aus. Erstelle eine Tabelle, lade die Spieler per QR-Code ein und trage Spiele mit wenigen Fingertipps ein.',
+      body: 'Die App ELO Rankings rechnet das alles für dich aus. Erstelle eine Tabelle, lade die Spieler per QR-Code ein und trage Spiele mit wenigen Fingertipps ein.',
+      pointsHeading: 'So rechnet die App',
+      points: [
+        'Alle starten bei 1000. Mit Premium kannst du eine andere Zahl wählen.',
+        'Du wählst den K-Faktor pro Tabelle: Langsam, Normal oder Schnell.',
+        'Die Änderung wird auf ganze Punkte gerundet.',
+        'Du entscheidest, ob Unentschieden erlaubt sind.',
+        'Im Doppel zählt der Durchschnitt jedes Teams.',
+        'Der Rechner auf dieser Seite rechnet genauso.',
+      ],
     },
     figures: {
       win: 'Bei Sieg',
@@ -199,24 +224,13 @@ export const de: SiteContent = {
         even: 'Vorher ausgeglichen. Etwa der halbe K-Faktor wandert.',
         reset: 'Neu starten',
       },
-      beats: {
-        title: 'Es zählt, wen du schlägst',
-        caption:
-          'Du hast eine Wertung von 1000 und spielst mit K-Faktor 32. Je höher dein Gegner eingestuft ist, desto mehr bekommst du für einen Sieg und desto weniger verlierst du bei einer Niederlage.',
-        axis: 'Wertung des Gegners',
-      },
       curve: {
         title: 'Vom Wertungsunterschied zur Siegchance',
-        caption: 'Zieh am Regler und sieh, was die Formel ergibt. Die Punkte sind mit K-Faktor 32 gerechnet.',
+        caption: 'Die Formel für das erwartete Ergebnis, gezeichnet. Zieh am Regler. Die Punkte sind mit K-Faktor 32 gerechnet.',
         slider: 'Wertungsunterschied',
         above: 'Du liegst {n} Punkte über deinem Gegner',
         below: 'Du liegst {n} Punkte unter deinem Gegner',
         equal: 'Ihr habt die gleiche Wertung',
-        tableCaption: 'Faustregeln mit K-Faktor 32',
-        colDiff: 'Wertungsunterschied',
-        colChance: 'Siegchance des Favoriten',
-        colFavorite: 'Favorit gewinnt',
-        colUnderdog: 'Außenseiter gewinnt',
       },
       kChart: {
         title: 'Dieselben zehn Spiele, drei K-Faktoren',
@@ -236,10 +250,29 @@ export const de: SiteContent = {
         bWins: 'Team B gewinnt',
       },
       origin: [
-        { year: '1960', text: 'Der US-Schachverband führt das System von Arpad Elo ein.' },
-        { year: '1970', text: 'Der Weltschachverband folgt.' },
-        { year: 'Heute', text: 'Dasselbe Prinzip wird in Sportarten und Spielen verwendet, vom Tischtennis bis zum E-Sport.' },
+        {
+          year: '1960',
+          text: 'Der US-Schachverband führt das System ein. Es gilt bald als fairer und genauer als das alte.',
+        },
+        {
+          year: '1970',
+          text: 'Der Weltschachverband folgt. Bis Mitte der 1980er-Jahre rechnet Elo die Zahlen selbst aus.',
+        },
+        {
+          year: 'Heute',
+          text: 'Die Zahl wird weltweit in Sportarten und Spielen verwendet, vom Schach über Fußball bis zum E-Sport.',
+        },
       ],
+      ladder: {
+        title: 'Der Maßstab im Schach',
+        caption: 'Die Wertungen, die der Weltschachverband für seine Titel verlangt, und die höchste Wertung, die je erreicht wurde.',
+        top: 'Höchste Wertung aller Zeiten: Magnus Carlsen, 2014 und 2019',
+        gm: 'Großmeister',
+        im: 'Internationaler Meister',
+        fm: 'FIDE-Meister',
+        cm: 'Meisterkandidat',
+        note: 'Großmeister und Internationaler Meister verlangen außerdem starke Turnierergebnisse.',
+      },
     },
   },
 

@@ -1,64 +1,85 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import { colon, href, type Locale } from '@/app/site/config'
+import { href, type Locale } from '@/app/site/config'
 import { contentFor } from '@/app/site/content'
 import { Breadcrumbs, DownloadBand, FaqList, TextSection } from '@/app/site/components/Blocks'
 import { Calculator } from '@/app/site/components/Calculator'
 import { Curve } from '@/app/site/components/elo/Curve'
 import { Doubles } from '@/app/site/components/elo/Doubles'
 import { Duel } from '@/app/site/components/elo/Duel'
-import { BeatsChart, KChart, RuleTable, Timeline } from '@/app/site/components/elo/Figures'
+import {
+  KChart,
+  KChoices,
+  Ladder,
+  Photo,
+  TellCards,
+  Timeline,
+  type Face,
+  type PhotoSource,
+} from '@/app/site/components/elo/Figures'
 import { Headline, PlainHeadline } from '@/app/site/components/Headline'
 import { JsonLd } from '@/app/site/components/JsonLd'
 import { Reveal } from '@/app/site/components/Reveal'
 import { SiteShell } from '@/app/site/components/SiteShell'
 import { Arrow } from '@/app/site/components/SportTiles'
-import { formatChange, singles } from '@/app/site/elo'
 import { poppins } from '@/app/site/mock/fonts'
+import { CheckIcon } from '@/app/site/mock/icons'
 import { contentJsonLd, withBrand } from '@/app/site/seo'
 
-// ELO-siden: svaret først og en duell leseren kan prøve, så forklaringen med en
-// figur til hver del, kalkulatoren (#calculator) og resten.
-// Alle tall i teksten, figurene og tabellene regnes ut med elo.ts, samme funksjon
-// som kalkulatoren bruker, så de aldri kan vise ulike tall.
-const EXAMPLE_A = 1100
-const EXAMPLE_B = 1000
-const EXAMPLE_K = 32
+// ELO-siden. Hovedpoenget står øverst: tallet er en målestokk for hvor god en spiller
+// er i forhold til de andre. Så kommer hver ting én gang: hvordan poengene flyttes,
+// formelen, K-faktoren, kalkulatoren (#calculator), det som er greit å vite og
+// historien. Appen nevnes først helt til slutt, som referanse.
+// Alle tall i figurene regnes ut med elo.ts, samme funksjon som kalkulatoren bruker.
 
 // Spillerne i figurene: demospillerne fra appbildene
-const PHOTO_A = '/demo/emma.webp'
-const PHOTO_B = '/demo/lucas.webp'
-const TEAM_B = [
-  { name: 'Chen', photo: '/demo/chen.webp', rating: 1150 },
-  { name: 'Sofia', photo: '/demo/sofia.webp', rating: 1050 },
-] as const
+const face = (name: string, rating: number): Face => ({ name, photo: `/demo/${name.toLowerCase()}.webp`, rating })
+const CHEN = face('Chen', 1150)
+const SOFIA = face('Sofia', 1050)
+const OLIVER = face('Oliver', 1040)
+const RATING_A = 1100
+const RATING_B = 1000
 
-// Avsnittene under "more" som har en figur: doubles og opprinnelsen
-const DOUBLES_SECTION = 2
-const ORIGIN_SECTION = 3
+// Bildene i historien, fra Wikimedia Commons. Begge er beskåret.
+const PHOTOS: Record<'duel' | 'hall', PhotoSource> = {
+  duel: {
+    src: '/history/fischer-tal-1960.webp',
+    width: 768,
+    height: 576,
+    author: 'Bundesarchiv, Bild 183-76052-0335 / Kohls, Ulrich',
+    source:
+      'https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_183-76052-0335,_Schacholympiade,_Tal_(UdSSR)_gegen_Fischer_(USA).jpg',
+    licence: 'CC BY-SA 3.0 DE',
+    licenceUrl: 'https://creativecommons.org/licenses/by-sa/3.0/de/deed.en',
+  },
+  hall: {
+    src: '/history/chess-olympiad-2026.webp',
+    width: 1306,
+    height: 717,
+    author: 'Yunfan Zhao / lichess.org',
+    source: 'https://commons.wikimedia.org/wiki/File:2026_Chess_Olympiad_Playing_Hall.jpg',
+    licence: 'CC BY-SA 4.0',
+    licenceUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+  },
+}
+
+const PROSE = 'mt-4 text-lg leading-relaxed text-text/90'
+const SUBHEAD = 'text-xl font-bold text-white'
 
 export function EloPage({ locale }: { locale: Locale }) {
   const content = contentFor(locale.lang)
   if (!content) notFound()
   const t = content.elo
   const f = t.figures
+  const h = t.history
   const crumbs = [
     { name: content.common.nav.home, path: href(locale) },
     { name: content.common.nav.eloRating, path: href(locale, 'elo-rating') },
   ]
-  const percent = new Intl.NumberFormat(locale.htmlLang, { style: 'percent', maximumFractionDigits: 0 })
-
-  const aWins = singles(EXAMPLE_A, EXAMPLE_B, EXAMPLE_K, 'a')
-  const bWins = singles(EXAMPLE_A, EXAMPLE_B, EXAMPLE_K, 'b')
-  const draw = singles(EXAMPLE_A, EXAMPLE_B, EXAMPLE_K, 'draw')
-  // "Passer når" med liten forbokstav, til listen under tabellen på smale skjermer
-  const fitsLead = t.kFactor.colFits.charAt(0).toLocaleLowerCase(locale.htmlLang) + t.kFactor.colFits.slice(1)
-  const scenarios = [
-    { label: t.example.ifAWins(t.example.playerA), r: aWins },
-    { label: t.example.ifBWins(t.example.playerB), r: bWins },
-    { label: t.example.ifDraw, r: draw },
-  ]
+  const playerA = { ...face(t.players.a, RATING_A), photo: '/demo/emma.webp' }
+  const playerB = { ...face(t.players.b, RATING_B), photo: '/demo/lucas.webp' }
   const kNames = Object.fromEntries(t.kFactor.rows.map((row) => [row.k, row.name])) as Record<16 | 32 | 64, string>
+  const credit = { photoBy: h.photoBy, cropped: h.cropped }
 
   return (
     <SiteShell locale={locale} page="elo-rating">
@@ -74,7 +95,7 @@ export function EloPage({ locale }: { locale: Locale }) {
       />
 
       <article className="w-full px-4 sm:px-6">
-        {/* Toppen: svaret, og duellen som viser det */}
+        {/* Toppen: hovedpoenget, og duellen som viser det */}
         <header className="max-w-6xl mx-auto pt-6 sm:pt-10 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14 items-center">
           <div>
             <Breadcrumbs items={crumbs} />
@@ -94,59 +115,29 @@ export function EloPage({ locale }: { locale: Locale }) {
           <Duel
             className={`${poppins.variable} w-full max-w-md mx-auto`}
             numberLocale={locale.htmlLang}
-            a={{ name: t.example.playerA, photo: PHOTO_A, rating: EXAMPLE_A, wins: t.example.ifAWins(t.example.playerA) }}
-            b={{ name: t.example.playerB, photo: PHOTO_B, rating: EXAMPLE_B, wins: t.example.ifBWins(t.example.playerB) }}
+            a={{ ...playerA, wins: t.players.wins(t.players.a) }}
+            b={{ ...playerB, wins: t.players.wins(t.players.b) }}
             labels={{ ...f.duel, chance: f.chance }}
           />
         </header>
 
-        <div className="max-w-3xl mx-auto mt-20 flex flex-col gap-20">
-          <TextSection heading={t.how.h2} body={t.how.body}>
-            <Reveal className="mt-8">
-              <BeatsChart t={f} />
-            </Reveal>
-          </TextSection>
+        {/* Det tallet forteller: styrke, favoritt og jevne kamper */}
+        <section className="max-w-6xl mx-auto mt-16 sm:mt-24">
+          <PlainHeadline className="mb-6">{t.tells.h2}</PlainHeadline>
+          <TellCards
+            className={poppins.variable}
+            t={t.tells}
+            chanceLabel={f.chance}
+            ranking={[CHEN, playerA, playerB]}
+            favorite={[playerA, playerB]}
+            even={[SOFIA, OLIVER]}
+            numberLocale={locale.htmlLang}
+          />
+          <p className="mt-5 max-w-3xl text-base leading-relaxed text-text/80">{t.tells.note}</p>
+        </section>
 
-          <TextSection heading={t.example.h2} body={[t.example.intro]}>
-            <div className="site-card mt-6 overflow-x-auto">
-              <table className="w-full text-start text-base">
-                <thead>
-                  <tr className="text-sm text-muted">
-                    <th scope="col" className="px-3 sm:px-5 py-3.5 font-medium text-start">
-                      {t.example.colPlayer}
-                    </th>
-                    <th scope="col" className="px-3 sm:px-5 py-3.5 font-semibold text-white text-end">
-                      {t.example.playerA}
-                    </th>
-                    <th scope="col" className="px-3 sm:px-5 py-3.5 font-semibold text-white text-end">
-                      {t.example.playerB}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="tabular-nums">
-                  <ExampleRow label={t.example.colBefore} a={String(EXAMPLE_A)} b={String(EXAMPLE_B)} />
-                  <ExampleRow
-                    label={t.example.colChance}
-                    a={percent.format(aWins.expectedA)}
-                    b={percent.format(aWins.expectedB)}
-                  />
-                  {scenarios.map((s) => (
-                    <ExampleRow
-                      key={s.label}
-                      label={s.label}
-                      a={formatChange(s.r.changeA)}
-                      b={formatChange(s.r.changeB)}
-                      afterA={s.r.newA}
-                      afterB={s.r.newB}
-                      toneA={s.r.changeA}
-                      toneB={s.r.changeB}
-                    />
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <p className="mt-6 text-lg leading-relaxed text-text/90">{t.example.outro}</p>
-          </TextSection>
+        <div className="max-w-3xl mx-auto mt-20 flex flex-col gap-20">
+          <TextSection heading={t.how.h2} body={t.how.body} />
 
           <TextSection heading={t.formula.h2} body={[t.formula.intro]}>
             <div className="mt-6 flex flex-col gap-3">
@@ -158,62 +149,13 @@ export function EloPage({ locale }: { locale: Locale }) {
                 <li key={line}>{line}</li>
               ))}
             </ul>
-            <Reveal className="mt-8 flex flex-col gap-4">
-              <Curve
-                numberLocale={locale.htmlLang}
-                labels={{ ...f.curve, chance: f.chance, win: f.win, loss: f.loss }}
-              />
-              <RuleTable t={f} numberLocale={locale.htmlLang} />
+            <Reveal className="mt-8">
+              <Curve numberLocale={locale.htmlLang} labels={{ ...f.curve, chance: f.chance, win: f.win, loss: f.loss }} />
             </Reveal>
           </TextSection>
 
           <TextSection heading={t.kFactor.h2} body={t.kFactor.body}>
-            <div className="site-card mt-6 overflow-x-auto">
-              <table className="w-full text-base">
-                <thead>
-                  <tr className="text-sm text-muted">
-                    <th scope="col" className="px-5 py-3.5 font-medium text-start">
-                      {t.kFactor.colName}
-                    </th>
-                    <th scope="col" className="px-5 py-3.5 font-medium text-end">
-                      {t.kFactor.colK}
-                    </th>
-                    <th scope="col" className="px-5 py-3.5 font-medium text-end">
-                      {t.kFactor.colEqual}
-                    </th>
-                    <th scope="col" className="px-5 py-3.5 font-medium text-start hidden sm:table-cell">
-                      {t.kFactor.colFits}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {t.kFactor.rows.map((row) => (
-                    <tr key={row.k} className="border-t border-white/5">
-                      <th scope="row" className="px-5 py-4 font-semibold text-white text-start">
-                        {row.name}
-                      </th>
-                      <td className="px-5 py-4 text-end tabular-nums">{row.k}</td>
-                      <td className="px-5 py-4 text-end tabular-nums font-semibold text-green">
-                        {formatChange(singles(1000, 1000, row.k, 'a').changeA)}
-                      </td>
-                      <td className="px-5 py-4 text-start text-text/85 hidden sm:table-cell">{row.fits}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            {/* På smale skjermer står "passer når" under tabellen */}
-            <ul className="mt-4 flex flex-col gap-2 text-base text-text/85 sm:hidden">
-              {t.kFactor.rows.map((row) => (
-                <li key={row.k}>
-                  <span className="font-semibold text-white">
-                    {row.name}
-                    {colon(locale.htmlLang)}
-                  </span>{' '}
-                  {fitsLead} {row.fits}
-                </li>
-              ))}
-            </ul>
+            <KChoices t={t.kFactor} />
             <Reveal className="mt-8">
               <KChart t={f} names={kNames} />
             </Reveal>
@@ -233,81 +175,83 @@ export function EloPage({ locale }: { locale: Locale }) {
             </Link>
           </section>
 
-          {t.more.map((section, i) => (
-            <TextSection key={section.h2} heading={section.h2} body={section.body}>
-              {i === DOUBLES_SECTION && (
-                <Reveal className="mt-8">
-                  <Doubles
-                    className={poppins.variable}
-                    numberLocale={locale.htmlLang}
-                    teamA={[
-                      { name: t.example.playerA, photo: PHOTO_A, rating: EXAMPLE_A },
-                      { name: t.example.playerB, photo: PHOTO_B, rating: EXAMPLE_B },
-                    ]}
-                    teamB={[{ ...TEAM_B[0] }, { ...TEAM_B[1] }]}
-                    labels={{ ...f.doubles, chance: f.chance }}
-                  />
-                </Reveal>
-              )}
-              {i === ORIGIN_SECTION && (
-                <Reveal className="mt-9">
-                  <Timeline items={f.origin} />
-                </Reveal>
-              )}
-            </TextSection>
-          ))}
+          {/* Startrating, uavgjort og doubles: ett avsnitt hver */}
+          <section>
+            <PlainHeadline className="mb-6">{t.good.h2}</PlainHeadline>
+            <div className="flex flex-col gap-7">
+              {t.good.items.map((item) => (
+                <div key={item.h3}>
+                  <h3 className={SUBHEAD}>{item.h3}</h3>
+                  <p className="mt-2 text-lg leading-relaxed text-text/90">{item.body}</p>
+                </div>
+              ))}
+            </div>
+            <Reveal className="mt-8">
+              <Doubles
+                className={poppins.variable}
+                numberLocale={locale.htmlLang}
+                teamA={[playerA, playerB]}
+                teamB={[CHEN, SOFIA]}
+                labels={{ ...f.doubles, chance: f.chance }}
+              />
+            </Reveal>
+          </section>
+
+          {/* Historien: hvem Arpad Elo var, og hvorfor tallet hans brukes overalt */}
+          <section>
+            <PlainHeadline className="mb-5">{h.h2}</PlainHeadline>
+            {h.intro.map((p) => (
+              <p key={p} className={PROSE}>
+                {p}
+              </p>
+            ))}
+            <Reveal className="mt-8">
+              <Photo photo={PHOTOS.duel} alt={h.duelPhoto.alt} caption={h.duelPhoto.caption} {...credit} />
+            </Reveal>
+            <Reveal className="mt-10">
+              <Timeline items={f.origin} />
+            </Reveal>
+
+            <h3 className={`mt-12 ${SUBHEAD}`}>{h.recognized.h3}</h3>
+            {h.recognized.body.map((p) => (
+              <p key={p} className={PROSE}>
+                {p}
+              </p>
+            ))}
+            <Reveal className="mt-8">
+              <Ladder t={f.ladder} />
+            </Reveal>
+
+            <h3 className={`mt-12 ${SUBHEAD}`}>{h.today.h3}</h3>
+            {h.today.body.map((p) => (
+              <p key={p} className={PROSE}>
+                {p}
+              </p>
+            ))}
+            <Reveal className="mt-8">
+              <Photo photo={PHOTOS.hall} alt={h.hallPhoto.alt} caption={h.hallPhoto.caption} {...credit} />
+            </Reveal>
+          </section>
 
           <FaqList heading={t.faq.h2} items={t.faq.items} />
 
-          <DownloadBand locale={locale} heading={t.cta.h2} body={t.cta.body} />
+          {/* Appen som referanse: slik regner den, og hvor den lastes ned */}
+          <DownloadBand locale={locale} heading={t.app.h2} body={t.app.body}>
+            <div className="mt-8 w-full max-w-2xl">
+              <p className="eyebrow">{t.app.pointsHeading}</p>
+              <ul className="app-points mt-4">
+                {t.app.points.map((point) => (
+                  <li key={point}>
+                    <CheckIcon />
+                    {point}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </DownloadBand>
         </div>
       </article>
     </SiteShell>
-  )
-}
-
-function tone(change: number | undefined): string | undefined {
-  if (change === undefined || change === 0) return undefined
-  return change > 0 ? '#4ADE80' : '#F87171'
-}
-
-function ExampleRow({
-  label,
-  a,
-  b,
-  afterA,
-  afterB,
-  toneA,
-  toneB,
-}: {
-  label: string
-  a: string
-  b: string
-  /** Ny rating, vist etter endringen (under den på smale skjermer) */
-  afterA?: number
-  afterB?: number
-  toneA?: number
-  toneB?: number
-}) {
-  const cell = (value: string, after: number | undefined, change: number | undefined) => (
-    <td className="px-3 sm:px-5 py-4 text-end font-semibold whitespace-nowrap">
-      <span style={{ color: tone(change) }}>{value}</span>
-      {after !== undefined && (
-        <span className="block sm:inline text-sm sm:text-base font-medium text-text/80">
-          <span aria-hidden="true"> → </span>
-          {after}
-        </span>
-      )}
-    </td>
-  )
-  return (
-    <tr className="border-t border-white/5">
-      <th scope="row" className="px-3 sm:px-5 py-4 font-medium text-text/85 text-start">
-        {label}
-      </th>
-      {cell(a, afterA, toneA)}
-      {cell(b, afterB, toneB)}
-    </tr>
   )
 }
 

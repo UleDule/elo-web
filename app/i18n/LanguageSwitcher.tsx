@@ -133,8 +133,8 @@ export default function LanguageSwitcher({ current }: { current: LangCode }) {
         onClick={() => setOpen((v) => !v)}
         className="flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm transition-colors"
         style={{
-          background: 'rgba(184,90,255,0.1)',
-          border: '1px solid rgba(184,90,255,0.2)',
+          background: 'rgba(255,255,255,0.05)',
+          border: '1px solid rgba(196,160,255,0.26)',
         }}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -160,10 +160,10 @@ export default function LanguageSwitcher({ current }: { current: LangCode }) {
 
       {open && (
         <div
-          className="absolute right-0 mt-2 rounded-xl py-1 min-w-[160px] z-50"
+          className="absolute end-0 mt-2 rounded-xl py-1 min-w-[160px] max-h-[70vh] overflow-y-auto z-50"
           style={{
-            background: '#1E1B2E',
-            border: '1px solid rgba(184,90,255,0.2)',
+            background: '#1D1238',
+            border: '1px solid rgba(196,160,255,0.26)',
             boxShadow: '0 10px 40px rgba(0,0,0,0.5)',
           }}
           role="listbox"
@@ -185,7 +185,7 @@ export default function LanguageSwitcher({ current }: { current: LangCode }) {
             <button
               type="button"
               onClick={() => pick(lang)}
-              className={`w-full flex items-center gap-2 px-3 py-2 text-sm text-left transition-colors hover:brightness-150 ${
+              className={`w-full flex items-center gap-2 px-3 py-2 text-sm text-start transition-colors hover:brightness-150 ${
                 lang === current ? 'text-white' : 'text-white/70'
               }`}
               style={

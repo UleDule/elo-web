@@ -1,142 +1,122 @@
+/* eslint-disable @next/next/no-img-element -- små, ferdig pakkede bilder */
 import { FLOW, FLOW_TEXT } from '@/app/site/colors'
 import type { EloContent } from '@/app/site/content/types'
 import { K_FACTORS, expectedScore, formatChange, singles, type Outcome } from '@/app/site/elo'
 import { TrophyIcon } from '@/app/site/mock/icons'
-import { Delta, Figure } from './parts'
+import { ChanceBar, Figure } from './parts'
 
 // Figurene på ELO-siden som ikke trenger JavaScript. Alle tall regnes ut her med
-// elo.ts, så figurene, tabellene og kalkulatoren aldri kan vise ulike tall.
+// elo.ts, så figurene og kalkulatoren aldri kan vise ulike tall.
 
 type Figures = EloContent['figures']
 
-const K = 32
 const OWN = 1000
 
 // ---------------------------------------------------------------------------
-// Det teller hvem du slår: seier oppover og tap nedover, mot fem motstandere
+// Hva tallet forteller: tre kort med hver sin lille figur
 // ---------------------------------------------------------------------------
 
-const OPPONENTS = [800, 900, 1000, 1100, 1200]
-/** Høyden på den høyeste søylen */
-const BAR_REM = 4.3
+export type Face = { name: string; photo: string; rating: number }
 
-export function BeatsChart({ t }: { t: Figures }) {
-  const rows = OPPONENTS.map((opponent) => ({
-    opponent,
-    win: singles(OWN, opponent, K, 'a').changeA,
-    loss: singles(OWN, opponent, K, 'b').changeA,
-  }))
-  const top = Math.max(...rows.map((r) => Math.max(r.win, -r.loss)))
-  const height = (value: number) => `${((Math.abs(value) / top) * BAR_REM).toFixed(2)}rem`
-
+function Pair({ a, b, label, percent }: { a: Face; b: Face; label: string; percent: Intl.NumberFormat }) {
+  const chance = expectedScore(a.rating, b.rating)
+  const sides = [
+    { face: a, color: 'var(--series-a)' },
+    { face: b, color: 'var(--series-b)' },
+  ]
   return (
-    <Figure title={t.beats.title} caption={t.beats.caption}>
-      <div className="fig-legend mb-3" aria-hidden="true">
-        <span className="fig-key">
-          <i style={{ background: 'var(--ok)' }} />
-          {t.win}
-        </span>
-        <span className="fig-key">
-          <i style={{ background: 'var(--bad)' }} />
-          {t.loss}
-        </span>
-      </div>
-      <div className="beats" aria-hidden="true">
-        {rows.map((r) => (
-          <div key={r.opponent} className="beats-col" tabIndex={0} data-own={r.opponent === OWN}>
-            <div className="beats-up">
-              <span className="beats-val">{formatChange(r.win)}</span>
-              <i style={{ height: height(r.win) }} />
-            </div>
-            <div className="beats-down">
-              <i style={{ height: height(r.loss) }} />
-              <span className="beats-val">{formatChange(r.loss)}</span>
-            </div>
-            <span className="beats-x">{r.opponent}</span>
-            <span className="tip">
-              <b>{r.opponent}</b>
-              <span className="block">
-                {t.win} <b>{formatChange(r.win)}</b>
+    <>
+      <div className="tell-pair">
+        {sides.map(({ face, color }, i) => (
+          <div key={face.name} className="contents">
+            {i === 1 && <img className="tell-vs" src="/demo/vs.webp" alt="" />}
+            <div className="tell-face" data-side={i === 0 ? 'a' : 'b'}>
+              <img src={face.photo} alt="" style={{ '--c': color } as React.CSSProperties} />
+              <span>
+                {face.name}
+                <b>{face.rating}</b>
               </span>
-              <span className="block">
-                {t.loss} <b>{formatChange(r.loss)}</b>
-              </span>
-            </span>
+            </div>
           </div>
         ))}
       </div>
-      <p className="beats-axis" aria-hidden="true">
-        {t.beats.axis}
-      </p>
-      {/* De samme tallene som tabell, for skjermlesere */}
-      <table className="sr-only">
-        <caption>{t.beats.title}</caption>
-        <thead>
-          <tr>
-            <th scope="col">{t.beats.axis}</th>
-            <th scope="col">{t.win}</th>
-            <th scope="col">{t.loss}</th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((r) => (
-            <tr key={r.opponent}>
-              <th scope="row">{r.opponent}</th>
-              <td>{formatChange(r.win)}</td>
-              <td>{formatChange(r.loss)}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </Figure>
+      <ChanceBar label={label} a={chance} b={1 - chance} aText={percent.format(chance)} bText={percent.format(1 - chance)} />
+    </>
+  )
+}
+
+export function TellCards({
+  t,
+  chanceLabel,
+  ranking,
+  favorite,
+  even,
+  numberLocale,
+  className = '',
+}: {
+  t: EloContent['tells']
+  chanceLabel: string
+  /** Kort 1: en liten rangering, best først */
+  ranking: Face[]
+  /** Kort 2: to spillere med tydelig forskjell */
+  favorite: [Face, Face]
+  /** Kort 3: to spillere som er omtrent like gode */
+  even: [Face, Face]
+  numberLocale: string
+  className?: string
+}) {
+  const percent = new Intl.NumberFormat(numberLocale, { style: 'percent', maximumFractionDigits: 0 })
+  const art = [
+    <div key="rank" className="tell-rank">
+      {ranking.map((face, i) => (
+        <div key={face.name} className="tell-row" data-rank={i + 1}>
+          <b>{i + 1}</b>
+          <img src={face.photo} alt="" />
+          <span>{face.name}</span>
+          <em>{face.rating}</em>
+        </div>
+      ))}
+    </div>,
+    <Pair key="favorite" a={favorite[0]} b={favorite[1]} label={chanceLabel} percent={percent} />,
+    <Pair key="even" a={even[0]} b={even[1]} label={chanceLabel} percent={percent} />,
+  ]
+  return (
+    <ul className={`tells ${className}`}>
+      {t.items.map((item, i) => (
+        <li key={item.title} className="fig tell site-card">
+          {/* Figuren viser det teksten sier, så skjermlesere får bare teksten */}
+          <div className="tell-art" aria-hidden="true">
+            {art[i]}
+          </div>
+          <h3 className="tell-title">{item.title}</h3>
+          <p className="tell-body">{item.body}</p>
+        </li>
+      ))}
+    </ul>
   )
 }
 
 // ---------------------------------------------------------------------------
-// Tommelfingerregler: forskjell i rating, vinnersjanse og poeng
+// K-faktoren: de tre vanlige valgene, og hva en seier mot en like god spiller gir
 // ---------------------------------------------------------------------------
 
-const DIFFERENCES = [0, 50, 100, 200, 300, 400]
-
-export function RuleTable({ t, numberLocale }: { t: Figures; numberLocale: string }) {
-  const percent = new Intl.NumberFormat(numberLocale, { style: 'percent', maximumFractionDigits: 0 })
+export function KChoices({ t }: { t: EloContent['kFactor'] }) {
   return (
-    <div className="site-card overflow-x-auto">
-      <table className="w-full text-base">
-        <caption className="px-2.5 sm:px-5 pt-4 pb-1 text-start text-sm font-semibold text-white">{t.curve.tableCaption}</caption>
-        <thead>
-          <tr className="text-xs sm:text-sm leading-tight text-muted">
-            <th scope="col" className="px-2.5 sm:px-5 py-3 font-medium text-start">
-              {t.curve.colDiff}
-            </th>
-            <th scope="col" className="px-2.5 sm:px-5 py-3 font-medium text-end">
-              {t.curve.colChance}
-            </th>
-            <th scope="col" className="px-2.5 sm:px-5 py-3 font-medium text-end">
-              {t.curve.colFavorite}
-            </th>
-            <th scope="col" className="px-2.5 sm:px-5 py-3 font-medium text-end">
-              {t.curve.colUnderdog}
-            </th>
-          </tr>
-        </thead>
-        <tbody className="tabular-nums">
-          {DIFFERENCES.map((diff) => (
-            <tr key={diff} className="border-t border-white/5">
-              <th scope="row" className="px-2.5 sm:px-5 py-3 font-semibold text-white text-start">
-                {diff}
-              </th>
-              <td className="px-2.5 sm:px-5 py-3 text-end text-text">{percent.format(expectedScore(OWN + diff, OWN))}</td>
-              <td className="px-2.5 sm:px-5 py-3 text-end">
-                <Delta change={singles(OWN + diff, OWN, K, 'a').changeA} />
-              </td>
-              <td className="px-2.5 sm:px-5 py-3 text-end">
-                <Delta change={singles(OWN, OWN + diff, K, 'a').changeA} />
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="kchoices">
+      <p className="kchoices-label">{t.equalLabel}</p>
+      <ul>
+        {t.rows.map((row) => (
+          <li key={row.k}>
+            <span className="kchoices-name">
+              <i style={{ background: K_COLORS[row.k] }} aria-hidden="true" />
+              {row.name}
+              <span>K {row.k}</span>
+            </span>
+            <b>{formatChange(singles(OWN, OWN, row.k, 'a').changeA)}</b>
+            <p>{row.fits}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   )
 }
@@ -320,5 +300,95 @@ export function Timeline({ items }: { items: Figures['origin'] }) {
         )
       })}
     </ol>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Målestokken i sjakk: ratingkravene til titlene og den høyeste ratingen noen har hatt,
+// tegnet i riktig avstand fra hverandre. Kilde: Wikipedia, «FIDE titles» og
+// «Elo rating system» (lest desember 2026).
+// ---------------------------------------------------------------------------
+
+const LADDER_TOP = 2882
+const LADDER_MAX = 2900
+const LADDER_MIN = 2150
+const LADDER_TICKS = [2200, 2300, 2400, 2500, 2600, 2700, 2800, 2900]
+
+export function Ladder({ t }: { t: Figures['ladder'] }) {
+  const marks = [
+    { rating: LADDER_TOP, label: t.top, top: true },
+    { rating: 2500, label: t.gm, top: false },
+    { rating: 2400, label: t.im, top: false },
+    { rating: 2300, label: t.fm, top: false },
+    { rating: 2200, label: t.cm, top: false },
+  ]
+  const yOf = (rating: number) => `${(((LADDER_MAX - rating) / (LADDER_MAX - LADDER_MIN)) * 100).toFixed(2)}%`
+  return (
+    <Figure title={t.title} caption={t.caption}>
+      <div className="ladder">
+        <div className="ladder-axis" aria-hidden="true">
+          {LADDER_TICKS.map((tick) => (
+            <i key={tick} style={{ top: yOf(tick) }} />
+          ))}
+        </div>
+        <ol>
+          {marks.map((mark) => (
+            <li key={mark.rating} style={{ top: yOf(mark.rating) }} data-top={mark.top || undefined}>
+              <b>{mark.rating}</b>
+              <i aria-hidden="true" />
+              <span>{mark.label}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <p className="ladder-note">{t.note}</p>
+    </Figure>
+  )
+}
+
+// ---------------------------------------------------------------------------
+// Bilde med bildetekst og kreditering. Bildene er hentet fra Wikimedia Commons under
+// CC BY-SA, som krever at fotograf og lisens står ved bildet, og at det sies fra når
+// bildet er beskåret.
+// ---------------------------------------------------------------------------
+
+export type PhotoSource = {
+  src: string
+  width: number
+  height: number
+  author: string
+  /** Siden bildet er hentet fra */
+  source: string
+  licence: string
+  licenceUrl: string
+}
+
+export function Photo({
+  photo,
+  alt,
+  caption,
+  photoBy,
+  cropped,
+}: {
+  photo: PhotoSource
+  alt: string
+  caption: string
+  photoBy: string
+  cropped: string
+}) {
+  return (
+    <figure className="photo">
+      <img src={photo.src} width={photo.width} height={photo.height} alt={alt} loading="lazy" decoding="async" />
+      <figcaption>
+        <span className="photo-caption">{caption}</span>
+        <span className="photo-credit">
+          {photoBy}: <a href={photo.source}>{photo.author}</a>,{' '}
+          <a href={photo.licenceUrl} rel="license">
+            {photo.licence}
+          </a>
+          , {cropped}
+        </span>
+      </figcaption>
+    </figure>
   )
 }
