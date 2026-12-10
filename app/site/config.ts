@@ -85,6 +85,32 @@ export function colon(htmlLang: string): string {
   return htmlLang === 'fr' ? `${String.fromCharCode(160)}:` : ':'
 }
 
+export type PercentFormat = { format: (share: number) => string }
+
+const PERCENT_SPACE = new Set(['nb', 'de', 'fr', 'es', 'ru'])
+
+/**
+ * Prosent uten desimaler, slik språket skriver det (64% på engelsk, 64 % på norsk og tysk,
+ * %64 på tyrkisk). Skrives etter faste mønstre og ikke med Intl.NumberFormat: Node på
+ * serveren og nettleserne har ikke alltid de samme tabellene (albansk ble "64%" i Node og
+ * "64 %" i Chrome), og da skifter teksten når siden våkner i nettleseren. Mønstrene er det
+ * Intl i Node 24 gir for hvert språk.
+ */
+export function percentFormat(htmlLang: string): PercentFormat {
+  const lang = htmlLang.split('-')[0]
+  const nbsp = String.fromCharCode(160)
+  const lrm = String.fromCharCode(0x200e)
+  return {
+    format: (share) => {
+      // Som Intl: halve prosenter rundes opp ut fra desimaltallet (0,145 blir 15 %, ikke 14 %)
+      const n = String(Math.round(Number((share * 100).toPrecision(12))))
+      if (lang === 'tr') return `%${n}`
+      if (lang === 'ar') return `${n}${lrm}%${lrm}`
+      return PERCENT_SPACE.has(lang) ? `${n}${nbsp}%` : `${n}%`
+    },
+  }
+}
+
 export function absolute(path: string): string {
   return SITE_URL + (path === '/' ? '' : path)
 }

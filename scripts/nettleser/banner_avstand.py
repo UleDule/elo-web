@@ -1,6 +1,6 @@
 """Måler at racketen, ballen og nettbåndet i bordtennisbanneret ikke kommer borti teksten
 øverst på bordtennissiden, og at ballen enten synes helt eller ikke i det hele tatt (den
-skal ikke kuttes av skjermkanten eller telefonen): i fire språk og mange bredder, både
+skal ikke kuttes av skjermkanten eller telefonen): i alle språkene og mange bredder, både
 når bakgrunnen står i ro og i ytterpunktene av bevegelsen.
 Bruk: python banner_avstand.py [språk,språk] [bredde,bredde]"""
 # Krever Python med playwright. Start siden først:
@@ -20,7 +20,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import bygg_bannere  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
-SPRAK = sys.argv[1].split(',') if len(sys.argv) > 1 else ['no', 'en', 'de', 'fr']
+SPRAK = sys.argv[1].split(',') if len(sys.argv) > 1 else [
+    'no', 'en', 'de', 'fr', 'es', 'pt', 'it', 'pl', 'sq', 'tr', 'id', 'vi', 'ar', 'ru', 'uk', 'ja', 'ko',
+]
 BREDDER = [int(b) for b in sys.argv[2].split(',')] if len(sys.argv) > 2 else [
     320, 360, 375, 384, 390, 393, 402, 412, 414, 428, 430, 440, 456, 480, 500, 519, 520, 540, 559, 560, 600, 639,
     640, 680, 720, 767, 768, 800, 834, 899, 900, 1023, 1024, 1100, 1200, 1280, 1440, 1680, 1920, 2200, 2560]
@@ -94,10 +96,17 @@ JS = r"""
     const q = img.getBoundingClientRect();
     const k = q.width / W0;
     const s = s0 * k;
-    const ox = q.left + pos[0] * k, oy = q.top + pos[1] * k;
+    // Speilvendt banner (arabisk): bildet står speilet om midten av stripa. Rammen
+    // nettleseren gir er også speilet, så venstrekanten regnes tilbake først.
+    const stripe = img.closest('.sport-band');
+    const speil = new DOMMatrix(getComputedStyle(stripe).transform).a < 0;
+    const sq = stripe.getBoundingClientRect();
+    const sx = (x) => speil ? sq.left + sq.right - x : x;
+    const venstre = speil ? sq.left + sq.right - q.right : q.left;
+    const ox = venstre + pos[0] * k, oy = q.top + pos[1] * k;
     const ut = {};
     for (const [navn, form] of Object.entries(former)) {
-      const poly = form.map(([x, y]) => [ox + s * x, oy + s * y]);
+      const poly = form.map(([x, y]) => [sx(ox + s * x), oy + s * y]);
       // Punkter langs kanten og inni formen
       const pkt = [];
       for (let i = 0; i < poly.length; i++) {
@@ -121,7 +130,7 @@ JS = r"""
     }
     // Hvor mye av ballen som synes: resten er utenfor skjermen eller bak telefonen.
     // Ballen regnes litt større enn den er, så den heller ikke står helt inntil en kant.
-    const ball = former.ball.map(([x, y]) => [ox + s * x, oy + s * y]);
+    const ball = former.ball.map(([x, y]) => [sx(ox + s * x), oy + s * y]);
     const mx = ball.reduce((a, p) => a + p[0], 0) / ball.length;
     const my = ball.reduce((a, p) => a + p[1], 0) / ball.length;
     const r = Math.hypot(ball[0][0] - mx, ball[0][1] - my) + luft;

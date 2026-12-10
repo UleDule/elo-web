@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useRef, useState, useSyncExternalStore } from 'react'
+import { useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore } from 'react'
 import { RANK_COLORS } from '@/app/site/colors'
 import type { LeaderboardLabels } from '@/app/site/content/types'
 import { K_FACTORS, formatChange, singles, type KFactor, type Outcome } from '@/app/site/elo'
@@ -116,6 +116,50 @@ function rankStyle(rank: number): React.CSSProperties {
 const TABS = ['match', 'players', 'settings'] as const
 type Tab = (typeof TABS)[number]
 
+// Fanene skal få plass i bredden på alle språk. På de fleste språk og skjermer gjør de det
+// som de er. Ellers blir skriften litt mindre, ned til 12 px, på én linje. Hjelper ikke det,
+// kan navn med flere ord gå over to linjer, og skriften krymper videre ned til 10 px.
+// Et ord deles bare som siste utvei. Se .rl-tabs i site.css.
+const TAB_FONT = 14
+
+function fitTabs(el: HTMLElement) {
+  const fits = () => el.scrollWidth <= el.clientWidth
+  const set = (scale: number, fit?: 'wrap' | 'break') => {
+    el.style.setProperty('--tab-scale', String(scale))
+    if (fit) el.dataset.fit = fit
+    else delete el.dataset.fit
+  }
+  set(1)
+  if (fits()) return
+  // På én linje vokser raden i takt med skriften, bortsett fra luften rundt og mellom knappene
+  const style = getComputedStyle(el)
+  const fixed = parseFloat(style.paddingLeft) + parseFloat(style.paddingRight) + parseFloat(style.columnGap) * (el.children.length - 1)
+  const scale = Math.floor(((el.clientWidth - fixed) / (el.scrollWidth - fixed) - 0.004) * 1000) / 1000
+  if (scale >= 12 / TAB_FONT) {
+    set(scale)
+    if (fits()) return
+  }
+  for (const px of [12, 11, 10]) {
+    set(px / TAB_FONT, 'wrap')
+    if (fits()) return
+  }
+  set(10 / TAB_FONT, 'break')
+}
+
+function useTabFit(row: React.RefObject<HTMLDivElement | null>, playerCount: number) {
+  useLayoutEffect(() => {
+    const el = row.current
+    if (!el) return
+    const fit = () => fitTabs(el)
+    fit()
+    // Raden endrer bredde med skjermen, og teksten endrer bredde når skriften er lastet
+    const observer = new ResizeObserver(fit)
+    observer.observe(el)
+    document.fonts?.ready.then(fit)
+    return () => observer.disconnect()
+  }, [row, playerCount])
+}
+
 type Confirm = null | { kind: 'clear' } | { kind: 'import'; list: SavedList }
 
 /**
@@ -156,6 +200,8 @@ export function RankingListTool({
   const [confirm, setConfirm] = useState<Confirm>(null)
   const [importError, setImportError] = useState<ImportError | null>(null)
   const fileInput = useRef<HTMLInputElement>(null)
+  const tabRow = useRef<HTMLDivElement>(null)
+  useTabFit(tabRow, list.players.length)
 
   const save = (next: SavedList) => {
     if (ready) writeStored(serialize(next))
@@ -327,7 +373,7 @@ export function RankingListTool({
             <EditIcon />
             {labels.editHeading}
           </h2>
-          <div className="rl-tabs" role="tablist" aria-labelledby="list-edit-title">
+          <div ref={tabRow} className="rl-tabs" role="tablist" aria-labelledby="list-edit-title">
             {TABS.map((name) => (
               <button
                 key={name}
@@ -340,7 +386,7 @@ export function RankingListTool({
                 onClick={() => setTab(name)}
                 onKeyDown={tabKey}
               >
-                {tabNames[name]}
+                <span className="rl-tab-label">{tabNames[name]}</span>
                 {name === 'players' && list.players.length > 0 && <span className="rl-tab-count">{list.players.length}</span>}
               </button>
             ))}
@@ -820,7 +866,7 @@ function PreviewRow({ name, before, after, change }: { name: string; before: num
   return (
     <div className="rl-preview">
       <span className="min-w-0 truncate font-semibold text-white">{name}</span>
-      <span className="flex shrink-0 items-center gap-2 tabular-nums whitespace-nowrap">
+      <span className="flex shrink-0 items-center gap-2 tabular-nums whitespace-nowrap" dir="ltr">
         <span className="rl-preview-before">
           {before}
           <span aria-hidden="true">{' → '}</span>

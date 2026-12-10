@@ -26,10 +26,13 @@ export function Figure({
   )
 }
 
-/** Endringen etter en kamp, som merket i appen: grønt opp, rødt ned. */
+/**
+ * Endringen etter en kamp, som merket i appen: grønt opp, rødt ned.
+ * dir="ltr" holder fortegnet foran tallet også på arabisk (ellers blir +12 til 12+).
+ */
 export function Delta({ change }: { change: number }) {
   return (
-    <span className="delta" data-sign={change > 0 ? 'up' : change < 0 ? 'down' : 'none'}>
+    <span className="delta" dir="ltr" data-sign={change > 0 ? 'up' : change < 0 ? 'down' : 'none'}>
       {formatChange(change)}
     </span>
   )

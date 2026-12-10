@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element -- små, ferdig pakkede bilder */
 import { useState } from 'react'
+import { percentFormat } from '@/app/site/config'
 import { doubles } from '@/app/site/elo'
 import { ChanceBar, Delta, Figure } from './parts'
 
@@ -37,7 +38,7 @@ export function Doubles({
   className?: string
 }) {
   const [winner, setWinner] = useState<'a' | 'b'>('a')
-  const percent = new Intl.NumberFormat(numberLocale, { style: 'percent', maximumFractionDigits: 0 })
+  const percent = percentFormat(numberLocale)
   const r = doubles(teamA[0].rating, teamA[1].rating, teamB[0].rating, teamB[1].rating, K, winner)
 
   const teams = [
@@ -60,7 +61,7 @@ export function Doubles({
                 <div key={p.name} className="dbl-player">
                   <img src={p.photo} alt="" loading="lazy" />
                   <span className="dbl-player-name">{p.name}</span>
-                  <span className="dbl-player-elo">
+                  <span className="dbl-player-elo" dir="ltr">
                     {p.rating}
                     <span aria-hidden="true"> → </span>
                     <b>{p.rating + team.change}</b>

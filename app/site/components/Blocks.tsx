@@ -124,7 +124,7 @@ export function LinkCard({ to, title, body }: { to: string; title: string; body:
   return (
     <Link href={to} className="site-card link-card flex items-center justify-between gap-5 p-6 sm:p-7">
       <span>
-        <span className="block text-xl font-bold text-white">{title}</span>
+        <span className="link-card-title block text-xl font-bold text-white">{title}</span>
         <span className="mt-1.5 block text-text/85 leading-relaxed">{body}</span>
       </span>
       <span className="link-arrow" aria-hidden="true">

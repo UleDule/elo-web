@@ -58,6 +58,10 @@ export function HomePage({ locale }: { locale: Locale }) {
               <div className={i % 2 === 1 ? 'md:order-2' : ''}>
                 <Headline text={store.captions[row.shot]} tone={row.tone} />
                 <p className="mt-6 text-base sm:text-lg leading-relaxed text-text/90">{store[row.text] as string}</p>
+                {/* Hovedargumentet for appen står ved registreringen, på språkene som har teksten */}
+                {row.text === 'create' && content && (
+                  <p className="mt-4 text-base sm:text-lg leading-relaxed font-semibold text-text">{content.home.online}</p>
+                )}
               </div>
               <PhoneShot
                 lang={locale.lang}

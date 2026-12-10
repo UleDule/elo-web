@@ -33,6 +33,16 @@ SIDER = [
     ("biljard-no", "/no/pool", [1440]),
     ("dart-en", "/darts", [1440]),
     ("stotte-en", "/support", [1440]),
+    # Et utvalg av de 13 språkene som kom 10. des: ulike skriftsystemer og lengder
+    ("forside-ja", "/ja", [390]),
+    ("elo-es", "/es/elo-rating", [1440]),
+    ("elo-ar", "/ar/elo-rating", [390]),
+    ("elo-ja", "/ja/elo-rating", [390]),
+    ("bordtennis-pt", "/pt/table-tennis", [1440]),
+    ("bordtennis-ko", "/ko/table-tennis", [390]),
+    ("bordtennis-ru", "/ru/table-tennis", [1440, 390]),
+    ("bordtennis-ar", "/ar/table-tennis", [1440]),
+    ("dart-ru", "/ru/darts", [390]),
 ]
 
 # Invitasjonssiden trenger en ekte invitasjonskode. Den står ikke i fila: sett

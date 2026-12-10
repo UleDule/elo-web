@@ -27,7 +27,7 @@ export const de: SiteContent = {
     learn: {
       heading: 'Mehr erfahren',
       eloTitle: 'So funktioniert die ELO-Zahl',
-      eloBody: 'Erklärung mit Rechenbeispiel, K-Faktor und einem Rechner, der wie die App rechnet.',
+      eloBody: 'Erklärung mit Grafiken zum Ausprobieren, K-Faktor und einem Rechner, der wie die App rechnet.',
       sportsHeading: 'ELO Rankings für deinen Sport',
     },
     footer: {
@@ -41,13 +41,14 @@ export const de: SiteContent = {
     title: 'ELO Rankings: Ranglisten-App für Tischtennis, Kicker und Darts',
     description:
       'ELO-Rangliste für Verein, Büro oder Freundeskreis. Trage Spiele in Tischtennis, Schach, Darts, Kicker und Billard ein. Kostenlos für iPhone und Android.',
+    online: 'Die Tabelle liegt in der Cloud. Trägt jemand ein Spiel ein, aktualisiert sich die Rangliste live bei allen, die dabei sind.',
   },
 
   elo: {
     meta: {
       title: 'ELO-Zahl erklärt, mit ELO-Rechner',
       description:
-        'Die ELO-Zahl zeigt, wie gut ein Spieler im Vergleich zu den anderen ist. So wandern die Punkte, das bewirkt der K-Faktor, daher kommt das System. Mit ELO-Rechner.',
+        'Die ELO-Zahl zeigt, wie gut ein Spieler im Vergleich zu anderen ist. So wandern die Punkte, das bewirkt der K-Faktor, daher kommt das System. Mit ELO-Rechner.',
     },
     headline: { pre: 'Die ELO-Zahl', big: 'erklärt', post: '' },
     lead: 'Die ELO-Zahl zeigt, wie gut ein Spieler im Vergleich zu den anderen ist. Sie ergibt sich daraus, gegen wen du gewinnst und verlierst, und nicht nur daraus, wie oft du gewinnst.',
@@ -199,7 +200,7 @@ export const de: SiteContent = {
     },
     app: {
       h2: 'Probier es mit deiner eigenen Gruppe',
-      body: 'Die App ELO Rankings rechnet das alles für dich aus. Erstelle eine Tabelle, lade die Spieler per QR-Code ein und trage Spiele mit wenigen Fingertipps ein.',
+      body: 'Die App ELO Rankings rechnet das alles für dich aus. Erstelle eine Tabelle, lade die Spieler per QR-Code ein und trage Spiele mit wenigen Fingertipps ein. Die Tabelle liegt in der Cloud: Trägt jemand ein Spiel ein, aktualisiert sich die Rangliste live bei allen, die dabei sind.',
       pointsHeading: 'So rechnet die App',
       points: [
         'Alle starten bei 1000. Mit Premium kannst du eine andere Zahl wählen.',
@@ -365,10 +366,10 @@ export const de: SiteContent = {
       body: 'Alles wird auf diesem Gerät gespeichert. Nichts wird irgendwohin gesendet, und niemand sonst sieht die Liste. Wenn du die Browserdaten löschst, ist sie weg. Exportiere die Liste, wenn du sie behalten oder mitnehmen willst.',
     },
     app: {
-      h2: 'Den Rest gibt es in der App',
-      body: 'Hier ist die Liste an einen Browser gebunden, und nur du trägst Spiele ein. In ELO Rankings haben alle die Liste auf dem eigenen Handy.',
+      h2: 'In der App liegt die Liste in der Cloud',
+      body: 'Hier ist die Liste an einen Browser gebunden, und nur du trägst Spiele ein. In ELO Rankings liegt die Tabelle in der Cloud. Alle haben sie auf dem eigenen Handy, und trägt jemand ein Spiel ein, aktualisiert sich die Rangliste live bei allen.',
       points: [
-        'Alle tragen ihre eigenen Spiele ein, und die Rangliste aktualisiert sich bei allen',
+        'Alle tragen ihre eigenen Spiele ein',
         'Spieler per QR-Code oder Link einladen',
         'Ein eigener Chat für die Liste und eine Benachrichtigung, wenn dich jemand überholt',
         'Doppel, bei dem jeder Spieler seine eigene Wertung hat',
@@ -392,7 +393,7 @@ export const de: SiteContent = {
         },
         {
           q: 'Was ist der Unterschied zur App?',
-          a: 'Hier gibt es genau eine Liste, nur Einzel, und nur du trägst Spiele ein. Die App hat Einladungen, Chat, Doppel und eine Liste, die alle auf dem eigenen Handy sehen.',
+          a: 'Hier gibt es genau eine Liste, nur Einzel, und nur du trägst Spiele ein. In der App liegt die Liste in der Cloud: Alle haben sie auf dem eigenen Handy, und sie aktualisiert sich live, wenn jemand ein Spiel einträgt. Die App hat außerdem Einladungen, Chat und Doppel.',
         },
       ],
     },
@@ -403,7 +404,7 @@ export const de: SiteContent = {
       stepsEyebrow: 'Erste Schritte',
       faqHeading: 'Häufige Fragen',
       eloLinkTitle: 'So funktioniert die ELO-Zahl',
-      eloLinkBody: 'Erklärung, Rechenbeispiel und Rechner.',
+      eloLinkBody: 'Erklärung, Grafiken und Rechner.',
       otherSports: 'Weitere Sportarten',
       breadcrumbHome: 'Startseite',
     },
@@ -415,7 +416,7 @@ export const de: SiteContent = {
             'Erstelle eine ELO-Rangliste für Tischtennis im Verein, im Büro oder im Freundeskreis. Trage Einzel und Doppel in Sekunden ein und sieh, wer am besten ist.',
         },
         headline: { pre: 'Rangliste für', big: 'Tischtennis', post: '' },
-        lead: 'ELO Rankings behält den Überblick darüber, wer an der Platte am besten ist. Ihr spielt wie gewohnt, tragt den Gewinner ein, und die Rangliste aktualisiert sich sofort.',
+        lead: 'ELO Rankings behält den Überblick darüber, wer an der Platte am besten ist. Ihr spielt wie gewohnt und tragt den Gewinner ein. Die Tabelle liegt in der Cloud, und die Rangliste aktualisiert sich live bei allen, die dabei sind.',
         why: {
           h2: 'Warum ELO zu Tischtennis passt',
           items: [
@@ -500,7 +501,7 @@ export const de: SiteContent = {
             'Erstelle eine ELO-Rangliste für Tischkicker. Trage Einzel und Doppel in Sekunden ein, auch mit wechselnden Partnern, und sieh, wer am Tisch am besten ist.',
         },
         headline: { pre: 'Rangliste für', big: 'Tischkicker', post: '' },
-        lead: 'Tischfußball wird meist zwei gegen zwei gespielt, jedes Mal mit neuen Partnern. ELO Rankings gibt trotzdem jedem Spieler seine eigene Wertung.',
+        lead: 'Tischfußball wird meist zwei gegen zwei gespielt, jedes Mal mit neuen Partnern. ELO Rankings gibt trotzdem jedem Spieler seine eigene Wertung. Die Tabelle liegt in der Cloud, und die Rangliste aktualisiert sich live bei allen, die dabei sind.',
         why: {
           h2: 'Warum ELO zu Tischkicker passt',
           items: [
@@ -523,7 +524,7 @@ export const de: SiteContent = {
           items: [
             { title: 'Tabelle erstellen', body: 'Wähle Tischfußball und schalte Doppel ein. Lege die Spieler als Gäste an oder lade sie ein.' },
             { title: 'QR-Code aufhängen', body: 'Drucke das QR-Poster aus und häng es neben den Tisch, dann kommen neue Spieler direkt dazu.' },
-            { title: 'Spiele eintragen', body: 'Wähle die vier Spieler und tippe auf das Team, das gewonnen hat. Die Rangliste aktualisiert sich sofort.' },
+            { title: 'Spiele eintragen', body: 'Wähle die vier Spieler und tippe auf das Team, das gewonnen hat. Die Rangliste aktualisiert sich sofort, und alle sehen sie auf ihrem Handy.' },
           ],
         },
         sections: [
@@ -557,7 +558,7 @@ export const de: SiteContent = {
             'Erstelle eine ELO-Rangliste für Darts im Verein, in der Kneipe oder zu Hause. Trage in Sekunden den Gewinner ein und verfolge den Stand durch die Saison.',
         },
         headline: { pre: 'Rangliste für', big: 'Darts', post: '' },
-        lead: 'ELO Rankings gibt deiner Dartrunde eine Rangliste, die sich nach jedem Spiel aktualisiert. Ihr spielt wie gewohnt und tragt ein, wer gewonnen hat.',
+        lead: 'ELO Rankings gibt deiner Dartrunde eine gemeinsame Rangliste in der Cloud. Ihr spielt wie gewohnt und tragt ein, wer gewonnen hat, und die Rangliste aktualisiert sich live bei allen, die dabei sind.',
         why: {
           h2: 'Warum ELO zu Darts passt',
           items: [
@@ -580,7 +581,7 @@ export const de: SiteContent = {
           items: [
             { title: 'Tabelle erstellen', body: 'Wähle Darts und gib der Tabelle einen Namen. Lege die Spieler als Gäste an oder lade sie ein.' },
             { title: 'Spieler einladen', body: 'Teile einen Link oder einen QR-Code, oder häng das QR-Poster neben die Scheibe.' },
-            { title: 'Spiele eintragen', body: 'Wähle die beiden Spieler und tippe auf den Gewinner. Die Rangliste aktualisiert sich sofort.' },
+            { title: 'Spiele eintragen', body: 'Wähle die beiden Spieler und tippe auf den Gewinner. Die Rangliste aktualisiert sich sofort, und alle sehen sie auf ihrem Handy.' },
           ],
         },
         sections: [
@@ -614,7 +615,7 @@ export const de: SiteContent = {
             'Erstelle eine ELO-Rangliste für Billard im Verein, in der Kneipe oder im Büro. Trage in Sekunden den Gewinner ein und sieh, wer am Tisch am besten ist.',
         },
         headline: { pre: 'Rangliste für', big: 'Billard', post: '' },
-        lead: 'ELO Rankings gibt deiner Billardrunde eine Rangliste, die sich nach jedem Spiel aktualisiert, egal ob ihr 8-Ball, 9-Ball oder Snooker spielt.',
+        lead: 'ELO Rankings gibt deiner Billardrunde eine gemeinsame Rangliste in der Cloud, egal ob ihr 8-Ball, 9-Ball oder Snooker spielt. Trägt jemand ein Spiel ein, aktualisiert sie sich live bei allen, die dabei sind.',
         why: {
           h2: 'Warum ELO zu Billard passt',
           items: [
@@ -637,7 +638,7 @@ export const de: SiteContent = {
           items: [
             { title: 'Tabelle erstellen', body: 'Wähle Billard oder Pool und gib der Tabelle einen Namen. Lege die Spieler als Gäste an oder lade sie ein.' },
             { title: 'Spieler einladen', body: 'Teile einen Link oder einen QR-Code, oder häng das QR-Poster neben den Tisch.' },
-            { title: 'Spiele eintragen', body: 'Wähle die beiden Spieler und tippe auf den Gewinner. Die Rangliste aktualisiert sich sofort.' },
+            { title: 'Spiele eintragen', body: 'Wähle die beiden Spieler und tippe auf den Gewinner. Die Rangliste aktualisiert sich sofort, und alle sehen sie auf ihrem Handy.' },
           ],
         },
         sections: [

@@ -5,6 +5,7 @@ import { getScoreboard, getProfile, formatGameType } from './lib'
 import JoinButton from './JoinButton'
 import { getDictionary } from '@/app/i18n'
 import { InviteShell } from '@/app/invite/InviteShell'
+import { InviteTitle } from '@/app/invite/InviteTitle'
 import { StoreLinks } from '@/app/invite/StoreLinks'
 import { RANK_COLORS } from '@/app/site/colors'
 
@@ -104,7 +105,7 @@ export default async function JoinPage({ params, searchParams }: Props) {
         {/* Hva du er invitert til */}
         <div className="max-w-2xl mx-auto pt-5 sm:pt-9 text-center">
           <p className="inv-eyebrow">{t.join.youAreInvited}</p>
-          <h1 className="inv-title mt-3">{sb.name}</h1>
+          <InviteTitle name={sb.name} lang={lang} />
           <p className="inv-meta mt-3">
             {t.join.metaLine(formatGameType(sb.game_type, t.sports), sb.players.length)}
           </p>

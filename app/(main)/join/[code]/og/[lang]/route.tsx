@@ -21,6 +21,8 @@ import { id } from '@/app/i18n/dictionaries/id'
 import { sq } from '@/app/i18n/dictionaries/sq'
 import { isSupportedLang } from '@/app/i18n/types'
 import type { Dictionary, LangCode } from '@/app/i18n/types'
+import { ogTitle, ogTitleElement } from '@/app/invite/og-title'
+import { visualOrder } from '@/app/og/bidi'
 
 const dicts: Record<LangCode, Dictionary> = { en, nb, de, ru, pl, ar, fr, es, tr, ja, ko, vi, uk, it, pt, id, sq }
 
@@ -51,26 +53,11 @@ export async function GET(
   )
   const logoSrc = `data:image/png;base64,${logoBuffer.toString('base64')}`
 
-  // For Arabic, Satori needs an explicit font with Arabic glyphs — system
-  // sans-serif fallback doesn't include Arabic, which causes the OG image
-  // to fail rendering (silent fail in messengers). Cairo handles both Arabic
-  // and Latin, so we only need to load it for Arabic locale.
-  // Static Cairo-Bold (not variable font — Satori doesn't reliably handle
-  // variable fonts and silently fails with a 500 error). 73KB on disk.
-  const arabicFont = lang === 'ar'
-    ? await readFile(join(process.cwd(), 'public', 'fonts', 'Cairo-Bold.ttf'))
-    : null
-
-  // Noto Sans JP for Japanese — system sans-serif has no Japanese glyphs in
-  // Satori, same problem as Arabic. 2.3MB but necessary for kanji coverage.
-  const japaneseFont = lang === 'ja'
-    ? await readFile(join(process.cwd(), 'public', 'fonts', 'NotoSansJP-Bold.ttf'))
-    : null
-
-  // Noto Sans KR for Korean — same Satori glyph-coverage issue as JP/AR.
-  const koreanFont = lang === 'ko'
-    ? await readFile(join(process.cwd(), 'public', 'fonts', 'NotoSansKR-Bold.ttf'))
-    : null
+  // Skriftene til bildet og navnet lagt ut i plassen det har (se og-title.tsx).
+  const title = await ogTitle(name, lang, { width: 640, height: 213, maxSize: 170 }, 100)
+  // Arabisk leses fra høyre: bildet speilvendes, og ordene settes i riktig rekkefølge
+  // (Satori legger dem alltid fra venstre mot høyre, se app/og/bidi.ts).
+  const rtl = title.rtl
 
   return new ImageResponse(
     (
@@ -79,20 +66,13 @@ export async function GET(
           width: '100%',
           height: '100%',
           display: 'flex',
+          flexDirection: rtl ? 'row-reverse' : 'row',
           alignItems: 'center',
           justifyContent: 'center',
           backgroundColor: '#1A0B33',
-          backgroundImage:
-            'radial-gradient(circle at 30% 50%, #4A1F8C 0%, #1A0B33 60%)',
+          backgroundImage: `radial-gradient(circle at ${rtl ? '70%' : '30%'} 50%, #4A1F8C 0%, #1A0B33 60%)`,
           color: 'white',
-          fontFamily:
-            lang === 'ar'
-              ? 'Cairo, sans-serif'
-              : lang === 'ja'
-                ? 'NotoSansJP, sans-serif'
-                : lang === 'ko'
-                  ? 'NotoSansKR, sans-serif'
-                  : 'sans-serif',
+          fontFamily: title.bodyFamily,
           padding: '60px 80px',
         }}
       >
@@ -117,7 +97,9 @@ export async function GET(
             display: 'flex',
             flexDirection: 'column',
             justifyContent: 'center',
-            marginLeft: 60,
+            marginLeft: rtl ? 0 : 60,
+            marginRight: rtl ? 60 : 0,
+            ...(rtl ? { alignItems: 'flex-end' as const } : {}),
             flex: 1,
             minWidth: 0,
           }}
@@ -127,26 +109,15 @@ export async function GET(
               fontSize: 44,
               fontWeight: 700,
               color: '#E5C8FF',
-              letterSpacing: 4,
+              letterSpacing: rtl ? 0 : 4,
               textTransform: 'uppercase',
               marginBottom: 24,
               display: 'flex',
             }}
           >
-            {t.join.youAreInvited}
+            {visualOrder(t.join.youAreInvited, rtl)}
           </div>
-          <div
-            style={{
-              fontSize: 100,
-              fontWeight: 900,
-              lineHeight: 1.0,
-              marginBottom: 30,
-              color: '#ffffff',
-              display: 'flex',
-            }}
-          >
-            {name}
-          </div>
+          {ogTitleElement(title, 30)}
           {sb && (
             <div
               style={{
@@ -157,7 +128,7 @@ export async function GET(
                 display: 'flex',
               }}
             >
-              {t.join.metaLine(gameType, playerCount)}
+              {visualOrder(t.join.metaLine(gameType, playerCount), rtl)}
             </div>
           )}
           <div
@@ -169,7 +140,7 @@ export async function GET(
               fontSize: 44,
               fontWeight: 800,
               display: 'flex',
-              alignSelf: 'flex-start',
+              alignSelf: rtl ? 'flex-end' : 'flex-start',
             }}
           >
             ELO Rankings
@@ -179,34 +150,7 @@ export async function GET(
     ),
     {
       ...SIZE,
-      fonts: arabicFont
-        ? [
-            {
-              name: 'Cairo',
-              data: arabicFont,
-              weight: 700,
-              style: 'normal',
-            },
-          ]
-        : japaneseFont
-          ? [
-              {
-                name: 'NotoSansJP',
-                data: japaneseFont,
-                weight: 700,
-                style: 'normal',
-              },
-            ]
-          : koreanFont
-            ? [
-                {
-                  name: 'NotoSansKR',
-                  data: koreanFont,
-                  weight: 700,
-                  style: 'normal',
-                },
-              ]
-            : undefined,
+      fonts: title.fonts,
     },
   )
 }

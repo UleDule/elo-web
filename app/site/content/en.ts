@@ -26,7 +26,7 @@ export const en: SiteContent = {
     learn: {
       heading: 'Learn more',
       eloTitle: 'How ELO rating works',
-      eloBody: 'A plain explanation with a worked example, the K-factor, and a calculator that matches the app.',
+      eloBody: 'A plain explanation with figures you can try, the K-factor, and a calculator that matches the app.',
       sportsHeading: 'ELO Rankings for your sport',
     },
     footer: {
@@ -40,13 +40,14 @@ export const en: SiteContent = {
     title: 'ELO Rankings: Leaderboard App for Table Tennis, Darts and More',
     description:
       'Create an ELO leaderboard for your club, office or friends. Log matches in table tennis, chess, darts, foosball and pool. Free for iPhone and Android.',
+    online: 'The scoreboard is in the cloud. When someone logs a match, the ranking updates live for everyone on the list.',
   },
 
   elo: {
     meta: {
       title: 'ELO Rating Explained, with Calculator',
       description:
-        'An ELO rating shows how good a player is compared with the others. See how points move, what the K-factor does and where the system comes from, and try the calculator.',
+        'An ELO rating shows how good a player is compared with others. See how points move, what the K-factor does and where the system comes from. Try the calculator.',
     },
     headline: { pre: 'ELO rating', big: 'explained', post: '' },
     lead: 'An ELO rating is a number that shows how good a player is compared with the others. It is worked out from who you beat and who you lose to, not just how often you win.',
@@ -198,7 +199,7 @@ export const en: SiteContent = {
     },
     app: {
       h2: 'Try it with your own group',
-      body: 'The ELO Rankings app does all of this for you. Create a scoreboard, invite the players with a QR code, and log matches in a few taps.',
+      body: 'The ELO Rankings app does all of this for you. Create a scoreboard, invite the players with a QR code, and log matches in a few taps. The scoreboard is in the cloud: when someone logs a match, the ranking updates live for everyone on the list.',
       pointsHeading: 'How the app calculates',
       points: [
         'Everyone starts at 1000. With Premium you can pick another number.',
@@ -360,10 +361,10 @@ export const en: SiteContent = {
       body: 'Everything is stored on this device. Nothing is sent anywhere, and no one else can see the list. If you clear your browser data, it is gone. Export the list if you want to keep it or move it.',
     },
     app: {
-      h2: 'The app gives you the rest',
-      body: 'Here, the list is tied to one browser, and only you log matches. In ELO Rankings, everyone has the list on their own phone.',
+      h2: 'In the app, the list is in the cloud',
+      body: 'Here, the list is tied to one browser, and only you log matches. In ELO Rankings, the scoreboard is in the cloud. Everyone has it on their own phone, and when someone logs a match, the ranking updates live for all of them.',
       points: [
-        'Everyone logs their own matches, and the table updates for all',
+        'Everyone logs their own matches',
         'Invite players with a QR code or a link',
         'A chat for the list, and a notification when someone overtakes you',
         'Doubles, where each player has their own rating',
@@ -387,7 +388,7 @@ export const en: SiteContent = {
         },
         {
           q: 'How is it different from the app?',
-          a: 'Here there is one list, singles only, and only you log matches. The app has invitations, chat, doubles and a list everyone sees on their own phone.',
+          a: 'Here there is one list, singles only, and only you log matches. In the app, the list is in the cloud: everyone has it on their own phone, and it updates live when someone logs a match. The app also has invitations, chat and doubles.',
         },
       ],
     },
@@ -398,7 +399,7 @@ export const en: SiteContent = {
       stepsEyebrow: 'Three steps',
       faqHeading: 'Frequently asked questions',
       eloLinkTitle: 'How ELO rating works',
-      eloLinkBody: 'Explanation, worked example and calculator.',
+      eloLinkBody: 'Explanation, figures and calculator.',
       otherSports: 'Other sports',
       breadcrumbHome: 'Home',
     },
@@ -410,7 +411,7 @@ export const en: SiteContent = {
             'Create an ELO ranking for table tennis at the club, at the office or among friends. Log matches in seconds, singles and doubles, and see who is best.',
         },
         headline: { pre: 'Rankings for', big: 'table tennis', post: '' },
-        lead: 'ELO Rankings keeps track of who is best at the table. You play as usual, log the winner, and the ranking updates right away.',
+        lead: 'ELO Rankings keeps track of who is best at the table. You play as usual and log the winner. The scoreboard is in the cloud, so the ranking updates live for everyone on the list.',
         why: {
           h2: 'Why ELO fits table tennis',
           items: [
@@ -495,7 +496,7 @@ export const en: SiteContent = {
             'Create an ELO ranking for foosball. Log singles and doubles matches in seconds, switch partners freely, and see who is best at the table.',
         },
         headline: { pre: 'Rankings for', big: 'foosball', post: '' },
-        lead: 'Foosball is mostly played two against two, with new partners every time. ELO Rankings still gives every player an individual rating.',
+        lead: 'Foosball is mostly played two against two, with new partners every time. ELO Rankings still gives every player an individual rating. The scoreboard is in the cloud, so the ranking updates live for everyone on the list.',
         why: {
           h2: 'Why ELO fits foosball',
           items: [
@@ -518,7 +519,7 @@ export const en: SiteContent = {
           items: [
             { title: 'Create a scoreboard', body: 'Pick foosball and turn on doubles. Add the players as guests, or invite them.' },
             { title: 'Hang up the QR code', body: 'Print the QR poster and hang it by the table, so new players can join right away.' },
-            { title: 'Log matches', body: 'Pick the four players and tap the team that won. The ranking updates right away.' },
+            { title: 'Log matches', body: 'Pick the four players and tap the team that won. The ranking updates right away, and everyone sees it on their phone.' },
           ],
         },
         sections: [
@@ -552,7 +553,7 @@ export const en: SiteContent = {
             'Create an ELO ranking for darts at the club, at the pub or at home. Log who won in seconds, and follow the ranking through the season.',
         },
         headline: { pre: 'Rankings for', big: 'darts', post: '' },
-        lead: 'ELO Rankings gives your darts group a ranking that updates after every match. You play as usual and log who won.',
+        lead: 'ELO Rankings gives your darts group a shared ranking in the cloud. You play as usual and log who won, and the ranking updates live for everyone on the list.',
         why: {
           h2: 'Why ELO fits darts',
           items: [
@@ -575,7 +576,7 @@ export const en: SiteContent = {
           items: [
             { title: 'Create a scoreboard', body: 'Pick darts and give the scoreboard a name. Add the players as guests, or invite them.' },
             { title: 'Invite the players', body: 'Share a link or a QR code, or hang the QR poster by the board.' },
-            { title: 'Log matches', body: 'Pick the two players and tap the winner. The ranking updates right away.' },
+            { title: 'Log matches', body: 'Pick the two players and tap the winner. The ranking updates right away, and everyone sees it on their phone.' },
           ],
         },
         sections: [
@@ -609,7 +610,7 @@ export const en: SiteContent = {
             'Create an ELO ranking for pool at the club, at the pub or at the office. Log who won in seconds, and see who is best at the table.',
         },
         headline: { pre: 'Rankings for', big: 'pool', post: '' },
-        lead: 'ELO Rankings gives your pool group a ranking that updates after every match, whether you play 8-ball, 9-ball or snooker.',
+        lead: 'ELO Rankings gives your pool group a shared ranking in the cloud, whether you play 8-ball, 9-ball or snooker. When someone logs a match, it updates live for everyone on the list.',
         why: {
           h2: 'Why ELO fits pool',
           items: [
@@ -632,7 +633,7 @@ export const en: SiteContent = {
           items: [
             { title: 'Create a scoreboard', body: 'Pick pool or billiards and give the scoreboard a name. Add the players as guests, or invite them.' },
             { title: 'Invite the players', body: 'Share a link or a QR code, or hang the QR poster by the table.' },
-            { title: 'Log matches', body: 'Pick the two players and tap the winner. The ranking updates right away.' },
+            { title: 'Log matches', body: 'Pick the two players and tap the winner. The ranking updates right away, and everyone sees it on their phone.' },
           ],
         },
         sections: [

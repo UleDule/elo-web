@@ -3,6 +3,7 @@
 /* eslint-disable @next/next/no-img-element -- små, ferdig pakkede bilder */
 import { useState } from 'react'
 import { Counter } from '@/app/site/components/Counter'
+import { percentFormat } from '@/app/site/config'
 import { expectedScore, singles } from '@/app/site/elo'
 import { CheckIcon } from '@/app/site/mock/icons'
 import { ChanceBar, Delta } from './parts'
@@ -53,7 +54,7 @@ export function Duel({
 }) {
   const start: State = { a: a.rating, b: b.rating, last: null, round: 0 }
   const [state, setState] = useState<State>(start)
-  const percent = new Intl.NumberFormat(numberLocale, { style: 'percent', maximumFractionDigits: 0 })
+  const percent = percentFormat(numberLocale)
   const chanceA = expectedScore(state.a, state.b)
 
   function play(winner: Side) {

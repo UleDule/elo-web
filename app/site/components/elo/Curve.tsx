@@ -1,6 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
+import { percentFormat } from '@/app/site/config'
 import { expectedScore, formatChange, singles } from '@/app/site/elo'
 import { Figure, fill } from './parts'
 
@@ -44,7 +45,7 @@ export type CurveLabels = {
 export function Curve({ labels, numberLocale }: { labels: CurveLabels; numberLocale: string }) {
   const [diff, setDiff] = useState(100)
   const plot = useRef<HTMLDivElement>(null)
-  const percent = new Intl.NumberFormat(numberLocale, { style: 'percent', maximumFractionDigits: 0 })
+  const percent = percentFormat(numberLocale)
 
   const chance = expectedScore(BASE + diff, BASE)
   const win = singles(BASE + diff, BASE, K, 'a').changeA
@@ -60,7 +61,8 @@ export function Curve({ labels, numberLocale }: { labels: CurveLabels; numberLoc
 
   return (
     <Figure title={labels.title} caption={labels.caption}>
-      <div className="plot-wrap">
+      {/* Grafen går fra venstre mot høyre på alle språk, også arabisk, som tallinjen den er */}
+      <div className="plot-wrap" dir="ltr">
         <div className="plot-yaxis" aria-hidden="true">
           {Y_TICKS.map((tick) => (
             <span key={tick} style={{ top: `${yOf(tick)}%` }}>
@@ -85,7 +87,7 @@ export function Curve({ labels, numberLocale }: { labels: CurveLabels; numberLoc
         <div />
         <div className="plot-xaxis" aria-hidden="true">
           {X_TICKS.map((tick) => (
-            <span key={tick} style={{ left: `${xOf(tick)}%` }}>
+            <span key={tick} dir="ltr" style={{ left: `${xOf(tick)}%` }}>
               {formatChange(tick)}
             </span>
           ))}
@@ -95,11 +97,14 @@ export function Curve({ labels, numberLocale }: { labels: CurveLabels; numberLoc
       <div className="mt-4">
         <label htmlFor="curve-diff" className="flex items-baseline justify-between gap-3 text-sm" style={{ color: 'var(--ink-2)' }}>
           <span>{labels.slider}</span>
-          <b className="text-base font-bold text-white tabular-nums">{formatChange(diff)}</b>
+          <b className="text-base font-bold text-white tabular-nums" dir="ltr">
+            {formatChange(diff)}
+          </b>
         </label>
         <input
           id="curve-diff"
           type="range"
+          dir="ltr"
           className="fig-range mt-2"
           min={-MAX}
           max={MAX}
@@ -118,11 +123,15 @@ export function Curve({ labels, numberLocale }: { labels: CurveLabels; numberLoc
           </div>
           <div className="fig-stat">
             <dt>{labels.win}</dt>
-            <dd data-sign={sign(win)}>{formatChange(win)}</dd>
+            <dd data-sign={sign(win)}>
+              <bdi dir="ltr">{formatChange(win)}</bdi>
+            </dd>
           </div>
           <div className="fig-stat">
             <dt>{labels.loss}</dt>
-            <dd data-sign={sign(loss)}>{formatChange(loss)}</dd>
+            <dd data-sign={sign(loss)}>
+              <bdi dir="ltr">{formatChange(loss)}</bdi>
+            </dd>
           </div>
         </dl>
       </div>

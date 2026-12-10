@@ -1,11 +1,14 @@
 // Det som står i de tegnede app-skjermene: spillerne, ratingene og tekstene.
 //
 // Tekstene er appens egne (lib/l10n/app_<språk>.arb i app-repoet), så knappene heter
-// det samme her som i appen. Spillerne er demospillerne fra butikkbildene
+// det samme her som i appen. De hentes av scripts/bygg-appstrenger.mjs og ligger i
+// strings.generated.ts. Spillerne er demospillerne fra butikkbildene
 // (lib/core/demo_content.dart), med ulik besetning på hver idrettsside.
 import type { SportSlug } from '@/app/site/config'
+import { APP_TEXT, type AppText } from './strings.generated.ts'
 
-export type MockLang = 'nb' | 'en' | 'de' | 'fr'
+/** Språkene de tegnede skjermene finnes på: dem som har innholdssider */
+export type MockLang = keyof typeof APP_TEXT
 
 export type DemoPlayer = { name: string; photo: string; elo: number }
 
@@ -53,94 +56,35 @@ export const BANNER_ZOOM: Partial<Record<SportSlug, { scale: number; origin: str
   'table-tennis': { scale: 1.3, origin: '3% 28%' },
 }
 
-export type AppStrings = {
-  newScoreboard: string
-  scoreboardName: string
-  sportType: string
-  singles: string
-  doubles: string
-  on: string
-  create: string
-  /** {name} */
-  inviteTo: string
-  scanToJoin: string
-  sendInvitation: string
-  registerMatch: string
-  whoWon: string
-  /** Idrettens navn i appen, med emojien appen bruker */
-  sport: Record<SportSlug, string>
+export type AppStrings = AppText & {
   /** Navnet på scoreboardet i eksempelet */
   listName: Record<SportSlug, string>
 }
 
-export const APP_STRINGS: Record<MockLang, AppStrings> = {
-  nb: {
-    newScoreboard: 'Ny scoreboard',
-    scoreboardName: 'Navn på scoreboard',
-    sportType: 'Type idrett/spill',
-    singles: 'Singles',
-    doubles: 'Doubles',
-    on: 'På',
-    create: 'Opprett scoreboard',
-    inviteTo: 'Inviter til "{name}"',
-    scanToJoin: 'Skann for å bli med i scoreboardet',
-    sendInvitation: 'Send invitasjon',
-    registerMatch: 'Registrer kamp',
-    whoWon: 'Hvem vant?',
-    sport: { 'table-tennis': 'Bordtennis 🏓', foosball: 'Foosball ⚽', darts: 'Dart 🎯', pool: 'Biljard 🎱' },
-    listName: { 'table-tennis': 'Lunsjligaen', foosball: 'Kontorcupen', darts: 'Torsdagsdart', pool: 'Biljardgjengen' },
-  },
-  en: {
-    newScoreboard: 'New scoreboard',
-    scoreboardName: 'Scoreboard name',
-    sportType: 'Game type',
-    singles: 'Singles',
-    doubles: 'Doubles',
-    on: 'On',
-    create: 'Create scoreboard',
-    inviteTo: 'Invite to "{name}"',
-    scanToJoin: 'Scan to join the scoreboard',
-    sendInvitation: 'Send invitation',
-    registerMatch: 'Register match',
-    whoWon: 'Who won?',
-    sport: { 'table-tennis': 'Table tennis 🏓', foosball: 'Foosball ⚽', darts: 'Darts 🎯', pool: 'Pool 🎱' },
-    listName: { 'table-tennis': 'Lunch League', foosball: 'Office Cup', darts: 'Thursday Darts', pool: 'Pool Night' },
-  },
-  de: {
-    newScoreboard: 'Neue Tabelle',
-    scoreboardName: 'Name der Tabelle',
-    sportType: 'Spielart',
-    singles: 'Singles',
-    doubles: 'Doubles',
-    on: 'An',
-    create: 'Tabelle erstellen',
-    inviteTo: 'Zu "{name}" einladen',
-    scanToJoin: 'Scannen, um der Tabelle beizutreten',
-    sendInvitation: 'Einladung senden',
-    registerMatch: 'Spiel registrieren',
-    whoWon: 'Wer hat gewonnen?',
-    sport: { 'table-tennis': 'Tischtennis 🏓', foosball: 'Tischfußball ⚽', darts: 'Darts 🎯', pool: 'Billard 🎱' },
-    listName: { 'table-tennis': 'Mittagsliga', foosball: 'Büro-Cup', darts: 'Donnerstags-Darts', pool: 'Billardrunde' },
-  },
-  fr: {
-    newScoreboard: 'Nouveau classement',
-    scoreboardName: 'Nom du classement',
-    sportType: 'Type de sport/jeu',
-    singles: 'Simple',
-    doubles: 'Double',
-    on: 'Oui',
-    create: 'Créer le classement',
-    inviteTo: 'Inviter dans "{name}"',
-    scanToJoin: 'Scanne pour rejoindre le classement',
-    sendInvitation: "Envoyer l'invitation",
-    registerMatch: 'Enregistrer un match',
-    whoWon: 'Qui a gagné ?',
-    sport: { 'table-tennis': 'Tennis de table 🏓', foosball: 'Baby-foot ⚽', darts: 'Fléchettes 🎯', pool: 'Billard 🎱' },
-    listName: { 'table-tennis': 'Ligue du midi', foosball: 'Coupe du bureau', darts: 'Fléchettes du jeudi', pool: 'Soirée billard' },
-  },
+// Navnene på eksempel-scoreboardene. De er ikke fra appen: de er funnet på for hvert
+// språk, slik en gjeng på jobben eller i klubben kunne kalt lista si.
+const LIST_NAMES: Record<MockLang, Record<SportSlug, string>> = {
+  nb: { 'table-tennis': 'Lunsjligaen', foosball: 'Kontorcupen', darts: 'Torsdagsdart', pool: 'Biljardgjengen' },
+  en: { 'table-tennis': 'Lunch League', foosball: 'Office Cup', darts: 'Thursday Darts', pool: 'Pool Night' },
+  de: { 'table-tennis': 'Mittagsliga', foosball: 'Büro-Cup', darts: 'Donnerstags-Darts', pool: 'Billardrunde' },
+  fr: { 'table-tennis': 'Ligue du midi', foosball: 'Coupe du bureau', darts: 'Fléchettes du jeudi', pool: 'Soirée billard' },
+  es: { 'table-tennis': 'Liga del almuerzo', foosball: 'Copa de la oficina', darts: 'Jueves de dardos', pool: 'Los del billar' },
+  pt: { 'table-tennis': 'Liga do Almoço', foosball: 'Copa da Firma', darts: 'Quinta dos Dardos', pool: 'Galera da Sinuca' },
+  sq: { 'table-tennis': 'Liga e drekës', foosball: 'Kupa e zyrës', darts: 'Pikado të enjteve', pool: 'Shokët e bilardos' },
+  it: { 'table-tennis': 'Lega pausa pranzo', foosball: "Coppa dell'ufficio", darts: 'Giovedì freccette', pool: 'Amici del biliardo' },
+  pl: { 'table-tennis': 'Liga lunchowa', foosball: 'Puchar biura', darts: 'Czwartkowy dart', pool: 'Ekipa od bilarda' },
+  tr: { 'table-tennis': 'Öğle Arası Ligi', foosball: 'Ofis Kupası', darts: 'Perşembe Dartı', pool: 'Bilardo Tayfası' },
+  id: { 'table-tennis': 'Liga Makan Siang', foosball: 'Piala Kantor', darts: 'Dart Kamis Malam', pool: 'Geng Biliar' },
+  vi: { 'table-tennis': 'Giải nghỉ trưa', foosball: 'Cúp văn phòng', darts: 'Phi tiêu thứ Năm', pool: 'Hội mê bida' },
+  ru: { 'table-tennis': 'Обеденная лига', foosball: 'Кубок офиса', darts: 'Дартс по четвергам', pool: 'Бильярд с друзьями' },
+  uk: { 'table-tennis': 'Обідня ліга', foosball: 'Офісний кубок', darts: 'Дартс щочетверга', pool: 'Більярдний клуб' },
+  ar: { 'table-tennis': 'دوري الغداء', foosball: 'كأس المكتب', darts: 'دارتس الخميس', pool: 'شلة البلياردو' },
+  ja: { 'table-tennis': '昼休みリーグ', foosball: 'オフィスカップ', darts: '木曜ダーツ', pool: 'ビリヤード仲間' },
+  ko: { 'table-tennis': '점심 탁구 리그', foosball: '오피스 컵', darts: '목요 다트', pool: '당구 모임' },
 }
 
-/** Appens tekster for et språk. Sidene med tegnede skjermer finnes på disse fire. */
+/** Appens tekster for et språk, med navnet på eksempel-scoreboardet. Ukjente språk får engelsk. */
 export function appStrings(lang: string): AppStrings {
-  return APP_STRINGS[(lang in APP_STRINGS ? lang : 'en') as MockLang]
+  const code = (lang in APP_TEXT ? lang : 'en') as MockLang
+  return { ...APP_TEXT[code], listName: LIST_NAMES[code] }
 }

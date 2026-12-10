@@ -36,16 +36,74 @@
   font-size: 1rem;
 }
 
-/* Navnet på scoreboardet. Brukeren har skrevet det selv, i hvilken som helst
-   skrift, så det står i brødskriften og ikke i overskriftsskriften. */
+/* Navnet på scoreboardet, som det store ordet i overskriftene på innholdssidene:
+   overskriftsskriften fra butikkbildene og en overgang mellom to farger i fargeflyten
+   (--from og --to). Brukeren har skrevet navnet selv, i hvilken som helst skrift, så
+   InviteTitle velger skriften som har alle tegnene i navnet (data-face) og krymper
+   lange navn (--title-fit). */
 .inv-title {
-  font-size: clamp(2rem, 5.4vw, 3rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: #fff;
+  --title-scale: 1;
+  --title-fit: 1;
+  /* Overgangen følger navnet, ikke hele sidens bredde */
+  width: fit-content;
+  max-width: 100%;
+  /* Fargen fyller bare elementets egen flate. Flaten er derfor utvidet over og under
+     (padding) og trukket like langt tilbake (margin), så tegn over og under bokstavene
+     (Å, É, Ş) blir med uten at avstanden til linjene rundt endres. */
+  padding-block: 0.2em;
+  margin: calc(0.75rem - 0.14em) auto -0.14em;
+  font-family: var(--font-headline), var(--font-inter), sans-serif;
+  /* 13.3vw: på en telefon er det plass til 6,6 ganger skriftstørrelsen på én linje,
+     uansett bredde. titleFit i title.ts regner med det. */
+  font-size: calc(clamp(2.6rem, 13.3vw, 5rem) * var(--title-scale) * var(--title-fit));
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.015em;
+  text-transform: uppercase;
   text-wrap: balance;
   overflow-wrap: anywhere;
+  color: var(--to, #ff7fc8);
+  background-image: linear-gradient(90deg, var(--from, #da86ff) 0%, var(--to, #ff7fc8) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* Kyrilliske og vietnamesiske navn: Oswald, som i butikkbildene på de språkene */
+.inv-title[data-face='oswald'] {
+  --title-scale: 0.78;
+  font-family: var(--font-title), var(--font-inter), sans-serif;
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: 0;
+}
+/* Arabiske navn: Cairo. Skriften henger sammen, så ingen avstand mellom tegnene */
+.inv-title[data-face='cairo'] {
+  --title-scale: 0.72;
+  font-family: var(--font-title), var(--font-inter), sans-serif;
+  font-weight: 800;
+  line-height: 1.35;
+  letter-spacing: 0;
+  /* Prikkene under bokstavene går langt ned */
+  padding-block: 0.2em 0.5em;
+  margin-bottom: -0.44em;
+}
+/* Navn overskriftsskriftene ikke har alle tegnene til (japansk, koreansk, blandet
+   skrift): brødskriften, tung, slik navnet er skrevet. Fargen er den samme. */
+.inv-title[data-face='plain'] {
+  font-family: inherit;
+  font-size: calc(clamp(2rem, 5.4vw, 3rem) * var(--title-fit));
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  text-transform: none;
+}
+/* Emoji beholder sine egne farger. Uten dette blir de en ensfarget silhuett. */
+.inv-title-emoji {
+  -webkit-text-fill-color: #fff;
+}
+/* Ved siden av store bokstaver: omtrent like høye som bokstavene */
+.inv-title:not([data-face='plain']) .inv-title-emoji {
+  font-size: 0.8em;
 }
 .inv-meta {
   font-size: 1rem;

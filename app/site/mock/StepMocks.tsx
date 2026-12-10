@@ -131,7 +131,7 @@ function Side({ players, change, winner = false }: { players: DemoPlayer[]; chan
   const two = players.length > 1
   const delta = (
     <span className="app-delta" data-up={change >= 0}>
-      <b>{formatChange(change)}</b>
+      <b dir="ltr">{formatChange(change)}</b>
     </span>
   )
   return (

@@ -8,11 +8,13 @@ import './invite.css'
 /**
  * Rammen rundt invitasjonssidene (join og claim): scenen fra innholdssidene, appikonet
  * og navnet øverst (lenke til forsiden på samme språk) og språkvelgeren.
+ * Rotoppsettet for sidene på roten har alltid lang="en", så språket settes her: da følger
+ * blant annet store bokstaver i navnet reglene i språket (tyrkisk i blir İ).
  */
 export function InviteShell({ lang, children }: { lang: LangCode; children: React.ReactNode }) {
   const locale = localeByLang(lang)
   return (
-    <div className="invite min-h-screen flex flex-col" dir={locale.dir}>
+    <div className="invite min-h-screen flex flex-col" dir={locale.dir} lang={locale.htmlLang}>
       <header className="relative z-30 w-full px-4 sm:px-6">
         <div className="max-w-5xl mx-auto flex items-center justify-between gap-3 h-16 md:h-[4.5rem]">
           <Brand lang={lang} />

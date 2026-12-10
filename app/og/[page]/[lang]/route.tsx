@@ -7,14 +7,16 @@ import {
   ogLocale,
 } from './content'
 import { LOCALES, SPORTS, type Locale } from '@/app/site/config'
+import { visualOrder } from '@/app/og/bidi'
 
 // Open Graph-bildene til innholdssidene: /og/<side>/<språk>, der side er home,
 // elo-rating, leaderboard eller en idrett, og språk er leddet i adressen (en for engelsk).
 // Samme uttrykk som butikkbildene: liten hvit linje og ett stort farget ord.
 // Bildene lages én gang når siden bygges.
 //
-// Satori (som tegner bildet) krever display: flex på alt med flere barn, støtter
-// ikke fargeovergang i tekst, og trenger skriftene som TTF.
+// Satori (som tegner bildet) krever display: flex på alt med flere barn og trenger
+// skriftene som TTF. Den legger alltid ordene fra venstre mot høyre, så arabisk tekst
+// får ordene byttet om på forhånd (se bidi.ts).
 
 const SIZE = { width: 1200, height: 630 }
 // Appikonet, som flis med avrundede hjørner (som i butikkene)
@@ -96,6 +98,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ page: s
   const big = upper(headline.big + (postIsPunctuation ? headline.post : ''))
   const rtl = locale.dir === 'rtl'
   const bigLayout = layoutBig(big, font.glyphWidth)
+  const bigLines = bigLayout.lines.map((line) => visualOrder(line, rtl))
   const bigSize = bigLayout.size
   const smallSize = Math.min(fit(small, 84, font.glyphWidth * 0.5), Math.round(bigSize * 0.6), 84)
   // Den lille linjen står over det store ordet, bortsett fra når bildeoverskriften
@@ -103,7 +106,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ page: s
   const smallFirst = headline.pre !== '' || headline.post === ''
 
   const smallLine = small ? (
-    <div style={{ display: 'flex', fontSize: smallSize, color: '#ffffff', lineHeight: 1.1 }}>{small}</div>
+    <div style={{ display: 'flex', fontSize: smallSize, color: '#ffffff', lineHeight: 1.1 }}>{visualOrder(small, rtl)}</div>
   ) : null
 
   return new ImageResponse(
@@ -165,7 +168,7 @@ export async function GET(_req: Request, { params }: { params: Promise<{ page: s
               color: '#C084FC',
             }}
           >
-            {bigLayout.lines.map((line) => (
+            {bigLines.map((line) => (
               <div key={line} style={{ display: 'flex', whiteSpace: 'nowrap' }}>
                 {line}
               </div>

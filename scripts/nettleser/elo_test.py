@@ -1,5 +1,5 @@
 """Prøver figurene på ELO-siden i en nettleser: duellen, kurven, doubles og kalkulatoren.
-Bruk: python elo_test.py <ut-mappe> [språk]   (språk: no, en, de eller fr)"""
+Bruk: python elo_test.py <ut-mappe> [språk]   (språk: no, en, de, fr, es, ar, ja og så videre)"""
 # Krever Python med playwright (og Pillow for bildene). Start siden først:
 #   npx next dev -p 3456
 # Annen adresse: sett miljøvariabelen ELO_WEB, for eksempel http://localhost:3457.

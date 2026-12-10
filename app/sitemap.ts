@@ -7,7 +7,7 @@ import { languageAlternates, localesFor, type PageKey } from '@/app/site/seo'
 // personlige lenker og har noindex.
 
 // Datoen innholdet sist ble endret. Oppdater når tekstene endres.
-const LAST_MODIFIED = new Date('2026-12-08')
+const LAST_MODIFIED = new Date('2026-12-10')
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages: { page: PageKey; priority: number }[] = [

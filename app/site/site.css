@@ -498,6 +498,8 @@ a.site-card:hover,
 @media (min-width: 2160px) {
   .sport-band[data-sport='table-tennis'] img {
     left: calc(50% - 1166px);
+    /* Ellers vinner right over left når siden leses fra høyre (arabisk) */
+    right: auto;
     width: 2332px;
     -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
     mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -553,6 +555,99 @@ a.site-card:hover,
 @media (max-width: 559px) {
   :lang(fr) .sport-band[data-sport='table-tennis'] img {
     object-position: max(24%, calc(100% + 22.2rem)) 50%;
+  }
+}
+/* Russisk og ukrainsk har ett langt ord i overskriften (НАСТОЛЬНОМУ, НАСТІЛЬНОГО). På de
+   smaleste telefonene står ordet allerede i minste størrelse, så der står racketen lenger
+   ut. Verdiene er funnet med målingen i banner_avstand.py. */
+@media (max-width: 499px) {
+  :lang(ru) .sport-band[data-sport='table-tennis'] img {
+    object-position: max(22%, calc(100% + 22.2rem)) 50%;
+  }
+}
+@media (max-width: 411px) {
+  :lang(uk) .sport-band[data-sport='table-tennis'] img {
+    object-position: max(26%, calc(100% + 22.2rem)) 50%;
+  }
+}
+/* På PC får ikke ordet plass før racketen på store skjermer, uansett hvor racketen står.
+   Skriften blir så stor som plassen tillater. I Oswald er НАСТОЛЬНОМУ 6,43 og НАСТІЛЬНОГО
+   5,90 ganger skriftstørrelsen bredt. */
+@media (min-width: 1024px) {
+  :lang(ru) .sport-band[data-sport='table-tennis'] ~ article > header .headline-big {
+    font-size: min(calc(clamp(4.25rem, 11vw, 8.5rem) * var(--headline-scale)), calc(var(--tt-room) / 6.43 - 1px));
+  }
+  :lang(uk) .sport-band[data-sport='table-tennis'] ~ article > header .headline-big {
+    font-size: min(calc(clamp(4.25rem, 11vw, 8.5rem) * var(--headline-scale)), calc(var(--tt-room) / 5.9 - 1px));
+  }
+}
+/* Overskriften på bordtennissiden brytes før racketen. --tt-room er plassen fra kanten av
+   overskriften til racketen, med 12 px luft, målt per bredde (racketen flytter seg med
+   bildet). Tekst med flere ord brytes innenfor den. Et ord alene blir aldri smalere enn
+   seg selv (min-content), ellers ville fargeovergangen i ordet blitt klippet. Lange
+   enkeltord flyttes racketen unna for i stedet (per språk lenger ned). */
+.sport-band[data-sport='table-tennis'] ~ article > header {
+  --tt-room: min(calc(50vw - 54px), 546px);
+}
+@media (max-width: 1023px) {
+  .sport-band[data-sport='table-tennis'] ~ article > header {
+    --tt-room: calc(61vw - 36px);
+  }
+}
+@media (max-width: 899px) {
+  .sport-band[data-sport='table-tennis'] ~ article > header {
+    --tt-room: 460px;
+  }
+}
+@media (max-width: 767px) {
+  .sport-band[data-sport='table-tennis'] ~ article > header {
+    --tt-room: 402px;
+  }
+}
+@media (max-width: 639px) {
+  .sport-band[data-sport='table-tennis'] ~ article > header {
+    --tt-room: calc(29vw + 151px);
+  }
+}
+@media (max-width: 519px) {
+  .sport-band[data-sport='table-tennis'] ~ article > header {
+    --tt-room: max(calc(30vw + 147px), calc(95vw - 115px));
+  }
+}
+/* Bare der teksten ellers når racketen. Norsk, engelsk, tysk og fransk er stilt inn for
+   hånd og står som de er. Kjør scripts/nettleser/banner_avstand.py etter tekstendringer. */
+:is(:lang(ru), :lang(uk), :lang(pl), :lang(pt))
+  .sport-band[data-sport='table-tennis']
+  ~ article
+  > header
+  h1
+  :is(.headline-big, .headline-small) {
+  max-width: var(--tt-room);
+  min-width: min-content;
+}
+/* Ingressen begynner der den gjør under en latinsk overskrift på to linjer, under racketen.
+   Arabisk, japansk, koreansk og vietnamesisk har mindre overskriftsskrift og ville ellers
+   begynt høyere opp, ved skaftet. Høyden er den lille og den store linja i Bebas Neue.
+   Arabisk og vietnamesisk har tegn høyt over linja (vokaltegn, aksenter) og får litt mer. */
+.sport-band[data-sport='table-tennis'] ~ article > header h1 {
+  min-height: calc(clamp(2rem, 4.6vw, 3.5rem) * 0.95 + clamp(4.25rem, 11vw, 8.5rem) * 1.03 - 1px + var(--tt-lead-gap, 0px));
+}
+:is(:lang(ar), :lang(vi)) .sport-band[data-sport='table-tennis'] ~ article > header h1 {
+  --tt-lead-gap: 6px;
+}
+
+/* Arabisk leses fra høyre, og teksten står til høyre. Bordtennisbildet har ingen tekst og
+   speilvendes helt, med mørkleggingen, så racketen står på den siden teksten ikke står.
+   Alle utsnittene over gjelder da speilvendt. Dartskiva og biljardkulene har tall og kan
+   ikke speilvendes: der snus bare mørkleggingen, så den mørke siden ligger bak teksten. */
+[dir='rtl'] .sport-band[data-sport='table-tennis'] {
+  transform: scaleX(-1);
+}
+@media (min-width: 768px) {
+  [dir='rtl'] .sport-band:not([data-sport='table-tennis'])::after {
+    background:
+      linear-gradient(270deg, rgba(18, 10, 36, 0.94) 0%, rgba(18, 10, 36, 0.74) 36%, rgba(18, 10, 36, 0.2) 68%, rgba(18, 10, 36, 0.42) 100%),
+      linear-gradient(180deg, rgba(184, 90, 255, 0.3), rgba(110, 75, 215, 0.26));
   }
 }
 @keyframes band-drift {
@@ -1076,6 +1171,23 @@ a.site-card:hover,
   text-transform: uppercase;
   color: #fdd0ff;
   text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+/* Japansk: navnet skal ikke deles midt i et ord. Flisen måler sin egen bredde, og skriften
+   følger den: ビリヤード står alltid på én linje, テーブルサッカー på én linje på brede
+   fliser og som テーブル / サッカー på smale (aldri brudd foran små tegn som ッ). */
+html[data-display='jp'] .sport-tile {
+  container-type: inline-size;
+}
+html[data-display='jp'] .sport-tile-name {
+  font-size: clamp(0.9rem, calc(19cqi - 0.7rem), 1.35rem);
+  letter-spacing: 0;
+  line-height: 1.1;
+  line-break: strict;
+}
+/* Koreansk: navnet brytes bare mellom ordene */
+html[data-display='kr'] .sport-tile-name {
+  line-height: 1.1;
+  word-break: keep-all;
 }
 
 /* Knappene til butikkene (.store-button) ligger i globals.css: invitasjonssidene
@@ -1663,6 +1775,8 @@ a:hover .link-arrow {
   padding: 0.375rem;
   background: rgba(0, 0, 0, 0.3);
 }
+/* Får ikke et valg plass på én linje, går det over to (mellom ordene). Bare et ord som
+   er bredere enn knappen, kuttes med "…". */
 .seg button {
   flex: 1 1 0;
   min-width: 0;
@@ -1672,7 +1786,7 @@ a:hover .link-arrow {
   padding: 0.6rem 0.5rem;
   font-size: 0.875rem;
   font-weight: 600;
-  white-space: nowrap;
+  text-wrap: balance;
   color: rgba(232, 228, 240, 0.82);
   transition: background-color 0.15s ease, color 0.15s ease;
 }
@@ -1695,6 +1809,12 @@ a:hover .link-arrow {
   .seg button {
     padding-inline: 0.35rem;
     font-size: 0.8125rem;
+  }
+}
+@media (max-width: 350px) {
+  .seg button {
+    padding-inline: 0.25rem;
+    font-size: 0.75rem;
   }
 }
 
@@ -2136,6 +2256,10 @@ a:hover .link-arrow {
   gap: 1.5rem;
   min-width: 0;
 }
+/* Kortene følger skjermbredden. Uten dette kan en lang tekst gjøre et kort bredere enn skjermen. */
+.rl-grid > * {
+  min-width: 0;
+}
 @media (min-width: 1024px) {
   .rl-grid {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
@@ -2146,6 +2270,12 @@ a:hover .link-arrow {
     position: sticky;
     top: 1.5rem;
   }
+}
+/* Et fieldset er ellers minst like bredt som innholdet på én linje, og kan skyve kortet
+   ut over kanten på en smal telefon */
+.rl fieldset,
+.site-card fieldset {
+  min-inline-size: 0;
 }
 .rl button:focus-visible,
 .rl select:focus-visible {
@@ -2184,20 +2314,39 @@ a:hover .link-arrow {
   padding: 0.3rem;
   border-radius: 0.9rem;
   background: rgba(0, 0, 0, 0.3);
+  /* Før raden er målt (se useTabFit) skal ingenting stikke ut av kortet */
+  overflow: hidden;
 }
+/* --tab-scale og data-fit settes av useTabFit i RankingListTool når raden ikke får plass
+   (lange ord på en smal telefon): først mindre skrift, så to linjer for navn med flere ord */
 .rl-tabs button {
   flex: 1 1 auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.4rem;
+  gap: calc(0.4rem * var(--tab-scale, 1));
   border-radius: 0.65rem;
-  padding: 0.6rem 0.5rem;
-  font-size: 0.875rem;
+  padding: 0.6rem calc(0.5rem * var(--tab-scale, 1));
+  font-size: calc(0.875rem * var(--tab-scale, 1));
   font-weight: 600;
+  text-align: center;
   white-space: nowrap;
   color: rgba(232, 228, 240, 0.78);
   transition: background-color 0.15s ease, color 0.15s ease;
+}
+.rl-tabs[data-fit] button {
+  white-space: normal;
+  line-height: 1.2;
+}
+.rl-tabs[data-fit] .rl-tab-label {
+  text-wrap: balance;
+}
+.rl-tabs[data-fit='break'] button,
+.rl-tabs[data-fit='break'] .rl-tab-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  -webkit-hyphens: auto;
+  hyphens: auto;
 }
 .rl-tabs button:hover {
   color: #fff;
@@ -2209,10 +2358,11 @@ a:hover .link-arrow {
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
 }
 .rl-tab-count {
-  min-width: 1.35rem;
+  flex-shrink: 0;
+  min-width: calc(1.35rem * var(--tab-scale, 1));
   border-radius: 99px;
-  padding: 0.05rem 0.35rem;
-  font-size: 0.6875rem;
+  padding: 0.05rem calc(0.35rem * var(--tab-scale, 1));
+  font-size: calc(0.6875rem * var(--tab-scale, 1));
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: #140b26;
@@ -2262,6 +2412,10 @@ select.site-input {
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   background-size: 1rem;
+}
+/* Pilen står på sluttsiden, som er venstre når teksten leses fra høyre */
+[dir='rtl'] select.site-input {
+  background-position: left 0.75rem center;
 }
 .site-input option {
   color: #fff;
@@ -2493,6 +2647,16 @@ select.site-input {
 .rl-cols th:nth-child(1) {
   text-align: center;
 }
+/* Mindre luft mellom kolonnene på telefon, så navnene får plass på alle språk */
+@media (max-width: 420px) {
+  .rl-row > *,
+  .rl-cols th {
+    padding-inline: 0.3rem;
+  }
+  .rl-cols th {
+    letter-spacing: 0.03em;
+  }
+}
 .rl-cols th:nth-child(2) {
   text-align: start;
 }
@@ -2541,6 +2705,14 @@ select.site-input {
   display: flex;
   justify-content: flex-end;
   min-width: 3.4rem;
+}
+/* På de smaleste telefonene (320 px) får navnene for lite plass med alle kolonnene.
+   Den siste endringen står også i kamphistorikken under tabellen. */
+@media (max-width: 350px) {
+  .rl-cols th:nth-child(4),
+  .rl-table .rl-last {
+    display: none;
+  }
 }
 .rl-rating {
   font-size: 1.0625rem;
@@ -2710,4 +2882,34 @@ select.site-input {
   .site-input {
     transition: none;
   }
+}
+
+/* Arabisk: bokstavene henger sammen, så ekstra bokstavavstand river ordene i stykker.
+   Ingen tekst på sidene som leses fra høyre skal ha det. */
+[dir='rtl'] *,
+[dir='rtl'] *::before,
+[dir='rtl'] *::after {
+  letter-spacing: 0 !important;
+}
+/* Formlene på arabisk: ordene i en skrift med ordentlige arabiske bokstaver. Ellers tar
+   Windows dem fra Courier New, som strekker dem ut. */
+[dir='rtl'] .font-mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, system-ui, sans-serif;
+}
+
+/* Japanske overskrifter brytes mellom fraser, ikke midt i et ord, og linjene blir
+   omtrent like lange, så ingen linje står igjen med ett tegn ("…を作 / る").
+   Nettlesere som ikke kan dette, bryter som før. */
+html[data-display='jp'] :is(h1, h2, h3, .link-card-title) {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+/* Koreansk: all tekst brytes mellom ordene, som på koreanske nettsider ellers. Et ord som
+   ikke får plass på en linje alene, deles likevel. Overskriftene får like lange linjer. */
+html[data-display='kr'] body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+html[data-display='kr'] :is(h1, h2, h3, .link-card-title) {
+  text-wrap: balance;
 }

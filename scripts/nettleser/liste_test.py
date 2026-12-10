@@ -1,6 +1,6 @@
 """Prøver rankinglista i en nettleser: legger til spillere, registrerer kamper, endrer
 innstillinger, angrer, eksporterer, tømmer og importerer. Tar bilder underveis.
-Bruk: python liste_test.py <ut-mappe> [språk]   (språk: no, en, de eller fr)"""
+Bruk: python liste_test.py <ut-mappe> [språk]   (språk: no, en, de, fr, es, ar, ja og så videre)"""
 # Krever Python med playwright (og Pillow for bildene). Start siden først:
 #   npx next dev -p 3456
 # Annen adresse: sett miljøvariabelen ELO_WEB, for eksempel http://localhost:3457.
@@ -110,7 +110,9 @@ with sync_playwright() as p:
     pg.fill('#list-name', 'Bordtennis på jobben')
     pg.click('[data-k="64"]')
     pg.check('#list-allow-draw')
-    lik('navnet står øverst på lista', pg.inner_text('[data-testid="list-table"] h2').lower(), 'bordtennis på jobben')
+    # Teksten slik den ble skrevet: lista viser navnet med store bokstaver (CSS), og på
+    # tyrkisk blir stor i til İ, som Python gjør til i med prikk igjen.
+    lik('navnet står øverst på lista', pg.text_content('[data-testid="list-table"] h2').strip().lower(), 'bordtennis på jobben')
     pg.wait_for_timeout(350); pg.screenshot(path=str(ut / f'liste-{lang}-4-innstillinger.png'), full_page=False)
     for_ = tabell(pg)
     kamp(pg, 'James', 'Lucas', 'draw')

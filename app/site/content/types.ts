@@ -282,6 +282,9 @@ export type SiteContent = {
     /** <title> og beskrivelse på forsiden. Resten av forsiden er butikktekstene. */
     title: string
     description: string
+    /** Hovedargumentet for appen, vist på forsiden: scoreboardet ligger i skyen,
+     *  og rangeringen oppdateres live hos alle når noen registrerer en kamp. */
+    online: string
   }
   elo: EloContent
   leaderboard: LeaderboardContent

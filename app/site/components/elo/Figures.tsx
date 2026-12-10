@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element -- små, ferdig pakkede bilder */
 import { FLOW, FLOW_TEXT } from '@/app/site/colors'
+import { percentFormat, type PercentFormat } from '@/app/site/config'
 import type { EloContent } from '@/app/site/content/types'
 import { K_FACTORS, expectedScore, formatChange, singles, type Outcome } from '@/app/site/elo'
 import { TrophyIcon } from '@/app/site/mock/icons'
@@ -18,7 +19,7 @@ const OWN = 1000
 
 export type Face = { name: string; photo: string; rating: number }
 
-function Pair({ a, b, label, percent }: { a: Face; b: Face; label: string; percent: Intl.NumberFormat }) {
+function Pair({ a, b, label, percent }: { a: Face; b: Face; label: string; percent: PercentFormat }) {
   const chance = expectedScore(a.rating, b.rating)
   const sides = [
     { face: a, color: 'var(--series-a)' },
@@ -65,7 +66,7 @@ export function TellCards({
   numberLocale: string
   className?: string
 }) {
-  const percent = new Intl.NumberFormat(numberLocale, { style: 'percent', maximumFractionDigits: 0 })
+  const percent = percentFormat(numberLocale)
   const art = [
     <div key="rank" className="tell-rank">
       {ranking.map((face, i) => (
@@ -112,7 +113,7 @@ export function KChoices({ t }: { t: EloContent['kFactor'] }) {
               {row.name}
               <span>K {row.k}</span>
             </span>
-            <b>{formatChange(singles(OWN, OWN, row.k, 'a').changeA)}</b>
+            <b dir="ltr">{formatChange(singles(OWN, OWN, row.k, 'a').changeA)}</b>
             <p>{row.fits}</p>
           </li>
         ))}
@@ -153,7 +154,9 @@ export function KChart({ t, names }: { t: Figures; names: Record<16 | 32 | 64, s
           </span>
         ))}
       </div>
-      <div className="plot-wrap">
+      {/* Grafen går fra venstre mot høyre på alle språk, også arabisk. Tekstene i den
+          får retningen fra språket sitt (dir="auto"). */}
+      <div className="plot-wrap" dir="ltr">
         <div className="plot-yaxis" aria-hidden="true">
           {Y_TICKS.map((tick) => (
             <span key={tick} style={{ top: `${yOf(tick)}%` }}>
@@ -186,9 +189,11 @@ export function KChart({ t, names }: { t: Figures; names: Record<16 | 32 | 64, s
           {[0, ...matches].map((match) => (
             <div key={match} className="plot-hit" tabIndex={0} style={{ insetInlineStart: `${xOf(match)}%` }} aria-hidden="true">
               <span className="tip" data-side={match <= RESULTS.length / 2 ? 'right' : 'left'}>
-                <span className="block mb-0.5">{matchLabel(match)}</span>
+                <span className="block mb-0.5" dir="auto">
+                  {matchLabel(match)}
+                </span>
                 {[...series].reverse().map((s) => (
-                  <span key={s.k} className="tip-row">
+                  <span key={s.k} className="tip-row" dir="auto">
                     <i style={{ background: s.color }} />
                     <b>{s.ratings[match]}</b>
                     {s.name}
@@ -200,7 +205,7 @@ export function KChart({ t, names }: { t: Figures; names: Record<16 | 32 | 64, s
         </div>
         <div className="plot-ends" aria-hidden="true">
           {series.map((s) => (
-            <span key={s.k} style={{ top: `${yOf(s.ratings[s.ratings.length - 1])}%` }}>
+            <span key={s.k} dir="auto" style={{ top: `${yOf(s.ratings[s.ratings.length - 1])}%` }}>
               {s.name}
             </span>
           ))}
@@ -216,12 +221,12 @@ export function KChart({ t, names }: { t: Figures; names: Record<16 | 32 | 64, s
         </div>
         <div className="plot-xaxis" aria-hidden="true">
           {[0, ...matches].map((match) => (
-            <span key={match} data-start={match === 0 || undefined} style={{ left: `${xOf(match)}%` }}>
+            <span key={match} dir="auto" data-start={match === 0 || undefined} style={{ left: `${xOf(match)}%` }}>
               {match === 0 ? t.kChart.start : match}
             </span>
           ))}
         </div>
-        <p className="plot-xtitle" aria-hidden="true">
+        <p className="plot-xtitle" dir="auto" aria-hidden="true">
           {t.kChart.axis}
         </p>
       </div>

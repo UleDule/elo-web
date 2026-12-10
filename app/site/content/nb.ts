@@ -26,7 +26,7 @@ export const nb: SiteContent = {
     learn: {
       heading: 'Lær mer',
       eloTitle: 'Slik fungerer ELO-rating',
-      eloBody: 'Forklaring med regneeksempel, K-faktor og en kalkulator som regner som appen.',
+      eloBody: 'Forklaring med figurer du kan prøve selv, K-faktor og en kalkulator som regner som appen.',
       sportsHeading: 'ELO Rankings for din idrett',
     },
     footer: {
@@ -40,13 +40,14 @@ export const nb: SiteContent = {
     title: 'ELO Rankings: rangering for bordtennis, dart, sjakk og mer',
     description:
       'Lag en ELO-rangering for klubben, kontoret eller gjengen. Registrer kamper i bordtennis, sjakk, dart, bordfotball og biljard. Gratis på iPhone og Android.',
+    online: 'Scoreboardet ligger i skyen. Når noen registrerer en kamp, oppdateres rangeringen live hos alle på lista.',
   },
 
   elo: {
     meta: {
       title: 'ELO-rating forklart, med kalkulator',
       description:
-        'En ELO-rating viser hvor god en spiller er i forhold til de andre. Se hvordan poengene flyttes, hva K-faktoren gjør og hvor systemet kommer fra, og prøv kalkulatoren.',
+        'En ELO-rating viser hvor god en spiller er i forhold til de andre. Se hvordan poeng flyttes, hva K-faktoren gjør og hvor systemet kommer fra. Prøv kalkulatoren.',
     },
     headline: { pre: 'ELO-rating', big: 'forklart', post: '' },
     lead: 'En ELO-rating er et tall som viser hvor god en spiller er i forhold til de andre. Den regnes ut fra hvem du vinner og taper mot, ikke bare hvor ofte du vinner.',
@@ -198,7 +199,7 @@ export const nb: SiteContent = {
     },
     app: {
       h2: 'Prøv det med din egen gjeng',
-      body: 'Appen ELO Rankings regner ut alt dette for deg. Lag et scoreboard, inviter spillerne med en QR-kode, og registrer kamper med noen få trykk.',
+      body: 'Appen ELO Rankings regner ut alt dette for deg. Lag et scoreboard, inviter spillerne med en QR-kode, og registrer kamper med noen få trykk. Scoreboardet ligger i skyen: når noen registrerer en kamp, oppdateres rangeringen live hos alle på lista.',
       pointsHeading: 'Slik regner appen',
       points: [
         'Alle starter på 1000. Med Premium kan du velge et annet tall.',
@@ -360,10 +361,10 @@ export const nb: SiteContent = {
       body: 'Alt lagres på denne enheten. Ingenting sendes noe sted, og ingen andre ser lista. Sletter du nettleserdata, forsvinner den. Eksporter lista hvis du vil ta vare på den eller flytte den.',
     },
     app: {
-      h2: 'I appen får du resten',
-      body: 'Her er lista låst til én nettleser, og bare du registrerer. I ELO Rankings har alle lista på sin egen telefon.',
+      h2: 'I appen ligger lista i skyen',
+      body: 'Her er lista låst til én nettleser, og bare du registrerer. I ELO Rankings ligger scoreboardet i skyen. Alle har det på sin egen telefon, og når noen registrerer en kamp, oppdateres rangeringen live hos alle.',
       points: [
-        'Alle registrerer sine egne kamper, og tabellen oppdateres hos alle',
+        'Alle registrerer sine egne kamper',
         'Inviter spillerne med en QR-kode eller en lenke',
         'Egen chat for lista, og varsel når noen går forbi deg',
         'Doubles, der hver spiller har sin egen rating',
@@ -387,7 +388,7 @@ export const nb: SiteContent = {
         },
         {
           q: 'Hva er forskjellen fra appen?',
-          a: 'Her er det én liste, bare singles, og bare du som registrerer. Appen har invitasjoner, chat, doubles og en liste som alle ser på sin egen telefon.',
+          a: 'Her er det én liste, bare singles, og bare du som registrerer. I appen ligger lista i skyen: alle har den på sin egen telefon, og den oppdateres live når noen registrerer en kamp. Appen har også invitasjoner, chat og doubles.',
         },
       ],
     },
@@ -398,7 +399,7 @@ export const nb: SiteContent = {
       stepsEyebrow: 'Kom i gang',
       faqHeading: 'Vanlige spørsmål',
       eloLinkTitle: 'Slik fungerer ELO-rating',
-      eloLinkBody: 'Forklaring, regneeksempel og kalkulator.',
+      eloLinkBody: 'Forklaring, figurer og kalkulator.',
       otherSports: 'Andre idretter',
       breadcrumbHome: 'Forsiden',
     },
@@ -410,7 +411,7 @@ export const nb: SiteContent = {
             'Lag en ELO-rangering for bordtennis i klubben, på kontoret eller i kompisgjengen. Registrer kamper på sekunder, singles og doubles, og se hvem som er best.',
         },
         headline: { pre: 'Rangering for', big: 'bordtennis', post: '' },
-        lead: 'ELO Rankings holder orden på hvem som er best ved bordet. Dere spiller som vanlig, registrerer vinneren, og rangeringen oppdateres med en gang.',
+        lead: 'ELO Rankings holder orden på hvem som er best ved bordet. Dere spiller som vanlig og registrerer vinneren. Scoreboardet ligger i skyen, så rangeringen oppdateres live hos alle på lista.',
         why: {
           h2: 'Hvorfor ELO passer for bordtennis',
           items: [
@@ -495,7 +496,7 @@ export const nb: SiteContent = {
             'Lag en ELO-rangering for bordfotball. Registrer kamper på sekunder, singles og doubles med fritt bytte av makker, og se hvem som er best ved bordet.',
         },
         headline: { pre: 'Rangering for', big: 'bordfotball', post: '' },
-        lead: 'Bordfotball (foosball) spilles helst to mot to, med nye makkere hver gang. ELO Rankings gir likevel hver spiller sin egen rating.',
+        lead: 'Bordfotball (foosball) spilles helst to mot to, med nye makkere hver gang. ELO Rankings gir likevel hver spiller sin egen rating. Scoreboardet ligger i skyen, så rangeringen oppdateres live hos alle på lista.',
         why: {
           h2: 'Hvorfor ELO passer for bordfotball',
           items: [
@@ -518,7 +519,7 @@ export const nb: SiteContent = {
           items: [
             { title: 'Lag et scoreboard', body: 'Velg Foosball som idrett og slå på doubles. Legg inn spillerne som gjester, eller inviter dem.' },
             { title: 'Heng opp QR-koden', body: 'Skriv ut QR-plakaten og heng den ved bordet, så kommer nye spillere rett inn.' },
-            { title: 'Registrer kamper', body: 'Velg de fire spillerne og trykk på laget som vant. Rangeringen oppdateres med en gang.' },
+            { title: 'Registrer kamper', body: 'Velg de fire spillerne og trykk på laget som vant. Rangeringen oppdateres med en gang, og alle ser den på telefonen sin.' },
           ],
         },
         sections: [
@@ -552,7 +553,7 @@ export const nb: SiteContent = {
             'Lag en ELO-rangering for dart i klubben, på puben eller hjemme. Registrer hvem som vant på sekunder, og følg rangeringen gjennom sesongen.',
         },
         headline: { pre: 'Rangering for', big: 'dart', post: '' },
-        lead: 'ELO Rankings gir dartgjengen en rangering som oppdateres etter hver kamp. Dere spiller som vanlig og registrerer hvem som vant.',
+        lead: 'ELO Rankings gir dartgjengen en felles rangering i skyen. Dere spiller som vanlig og registrerer hvem som vant, og rangeringen oppdateres live hos alle på lista.',
         why: {
           h2: 'Hvorfor ELO passer for dart',
           items: [
@@ -575,7 +576,7 @@ export const nb: SiteContent = {
           items: [
             { title: 'Lag et scoreboard', body: 'Velg dart og gi det et navn. Legg inn spillerne som gjester, eller inviter dem.' },
             { title: 'Inviter spillerne', body: 'Del en lenke eller en QR-kode, eller heng QR-plakaten ved skiva.' },
-            { title: 'Registrer kamper', body: 'Velg de to spillerne og trykk på vinneren. Rangeringen oppdateres med en gang.' },
+            { title: 'Registrer kamper', body: 'Velg de to spillerne og trykk på vinneren. Rangeringen oppdateres med en gang, og alle ser den på telefonen sin.' },
           ],
         },
         sections: [
@@ -609,7 +610,7 @@ export const nb: SiteContent = {
             'Lag en ELO-rangering for biljard i klubben, på puben eller på kontoret. Registrer hvem som vant på sekunder, og se hvem som er best ved bordet.',
         },
         headline: { pre: 'Rangering for', big: 'biljard', post: '' },
-        lead: 'ELO Rankings gir biljardgjengen en rangering som oppdateres etter hver kamp, uansett om dere spiller 8-ball, 9-ball eller snooker.',
+        lead: 'ELO Rankings gir biljardgjengen en felles rangering i skyen, uansett om dere spiller 8-ball, 9-ball eller snooker. Når noen registrerer en kamp, oppdateres den live hos alle på lista.',
         why: {
           h2: 'Hvorfor ELO passer for biljard',
           items: [
@@ -632,7 +633,7 @@ export const nb: SiteContent = {
           items: [
             { title: 'Lag et scoreboard', body: 'Velg Biljard eller Pool som idrett og gi det et navn. Legg inn spillerne som gjester, eller inviter dem.' },
             { title: 'Inviter spillerne', body: 'Del en lenke eller en QR-kode, eller heng QR-plakaten ved bordet.' },
-            { title: 'Registrer kamper', body: 'Velg de to spillerne og trykk på vinneren. Rangeringen oppdateres med en gang.' },
+            { title: 'Registrer kamper', body: 'Velg de to spillerne og trykk på vinneren. Rangeringen oppdateres med en gang, og alle ser den på telefonen sin.' },
           ],
         },
         sections: [

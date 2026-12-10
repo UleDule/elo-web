@@ -5,6 +5,7 @@ import { getClaim, formatGameType } from './lib'
 import ClaimButton from './ClaimButton'
 import { getDictionary } from '@/app/i18n'
 import { InviteShell } from '@/app/invite/InviteShell'
+import { InviteTitle } from '@/app/invite/InviteTitle'
 import { StoreLinks } from '@/app/invite/StoreLinks'
 
 // --- metadata ---
@@ -78,7 +79,7 @@ export default async function ClaimPage({ params, searchParams }: Props) {
         {/* Hva du er invitert til */}
         <div className="max-w-2xl mx-auto pt-5 sm:pt-9 text-center">
           <p className="inv-eyebrow">{t.claim.youAreInvited}</p>
-          <h1 className="inv-title mt-3">{claim.list_name}</h1>
+          <InviteTitle name={claim.list_name} lang={lang} />
           <p className="inv-meta mt-3">
             {t.claim.spotAs}{' '}
             <span className="text-white font-semibold">{claim.guest_name}</span>{' '}

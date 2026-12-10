@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { colon } from '@/app/site/config'
+import { colon, percentFormat } from '@/app/site/config'
 import type { EloContent } from '@/app/site/content/types'
 import {
   DEFAULT_K,
@@ -38,7 +38,7 @@ export function Calculator({ labels, numberLocale }: { labels: Labels; numberLoc
   const ratingA = parse(a)
   const ratingB = parse(b)
   const result = ratingA !== null && ratingB !== null ? singles(ratingA, ratingB, k, outcome) : null
-  const percent = new Intl.NumberFormat(numberLocale, { style: 'percent', maximumFractionDigits: 0 })
+  const percent = percentFormat(numberLocale)
 
   const outcomes: { value: Outcome; label: string }[] = [
     { value: 'a', label: labels.aWins },
@@ -186,7 +186,7 @@ function ResultCard({
         <div className="text-end">
           <dt className="text-xs uppercase tracking-wide text-muted">{labels.change}</dt>
           <dd className="text-2xl font-bold tabular-nums leading-tight" style={{ color: tone }} data-testid="calc-change">
-            {change === null ? '?' : formatChange(change)}
+            <bdi dir="ltr">{change === null ? '?' : formatChange(change)}</bdi>
           </dd>
         </div>
         <div className="col-span-2 flex gap-1.5 text-sm text-muted">
