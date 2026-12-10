@@ -27,7 +27,7 @@ export const de: SiteContent = {
     learn: {
       heading: 'Mehr erfahren',
       eloTitle: 'So funktioniert die ELO-Zahl',
-      eloBody: 'Sieh, wie ELO berechnet wird, probiere die Grafiken selbst aus und rechne Spiele mit dem Rechner aus.',
+      eloBody: 'Sieh, wie ELO berechnet wird, probiere die Grafiken selbst aus und rechne Spiele mit dem ELO-Rechner durch.',
       sportsHeading: 'ELO Rankings für deinen Sport',
     },
     footer: {
@@ -40,7 +40,7 @@ export const de: SiteContent = {
   home: {
     title: 'ELO Rankings: Ranglisten-App für Tischtennis, Kicker und Darts',
     description:
-      'ELO-Rangliste für Verein, Büro oder Freundeskreis. Trage Spiele in Tischtennis, Schach, Darts, Kicker und Billard ein. Kostenlos für iPhone und Android.',
+      'Erstelle eine ELO-Rangliste für Verein, Büro oder Freunde. Für Tischtennis, Schach, Darts, Kicker und Billard. Kostenlos für iPhone und Android.',
     online: 'Die Tabelle liegt in der Cloud. Trägt jemand ein Spiel ein, aktualisiert sich die Rangliste live bei allen, die dabei sind.',
   },
 
@@ -48,7 +48,7 @@ export const de: SiteContent = {
     meta: {
       title: 'Was ist die ELO-Zahl? Erklärung und ELO-Rechner',
       description:
-        'Die ELO-Zahl zeigt, wie gut ein Spieler im Vergleich zu anderen ist. So wandern die Punkte, das bewirkt der K-Faktor, daher kommt das System. Mit ELO-Rechner.',
+        'Wie funktioniert die ELO-Zahl? Erfahre, wie sich die Wertung nach einem Spiel ändert, was der K-Faktor bedeutet und wie ELO entstand. Mit ELO-Rechner.',
     },
     headline: { pre: 'Die ELO-Zahl', big: 'erklärt', post: '' },
     lead: 'Die ELO-Zahl zeigt, wie gut ein Spieler im Vergleich zu den anderen ist. Sie ergibt sich daraus, gegen wen du gewinnst und verlierst, und nicht nur daraus, wie oft du gewinnst.',
@@ -67,19 +67,19 @@ export const de: SiteContent = {
         },
         {
           title: 'Wer Favorit ist',
-          body: 'Der Abstand zwischen zwei Wertungen ist eine Vorhersage. Mit 100 Punkten mehr als dein Gegner gewinnst du voraussichtlich etwa zwei von drei Spielen.',
+          body: 'Aus dem Abstand zwischen zwei Wertungen ergibt sich eine Vorhersage. Mit 100 Punkten mehr als dein Gegner gewinnst du voraussichtlich etwa zwei von drei Spielen.',
         },
         {
           title: 'Wer gegen wen spielen sollte',
-          body: 'Zwei Spieler mit ähnlicher Wertung ergeben ein ausgeglichenes Spiel. Deshalb wird ELO auch für Matchmaking genutzt: Spiele ansetzen, die in beide Richtungen ausgehen können.',
+          body: 'Zwei Spieler mit ähnlicher Wertung ergeben ein ausgeglichenes Spiel. Deshalb wird ELO auch für Matchmaking genutzt: Spiele ansetzen, deren Ausgang offen ist.',
         },
       ],
-      note: 'Die Zahl sagt nur innerhalb der Gruppe etwas aus, in der sie berechnet wurde. 1200 im Tischtennis im Büro und 1200 im Schach lassen sich nicht vergleichen.',
+      note: 'Die Zahl sagt nur innerhalb der Gruppe etwas aus, in der sie berechnet wurde. 1200 beim Tischtennis im Büro und 1200 im Schach lassen sich nicht vergleichen.',
     },
     how: {
       h2: 'So wandern die Punkte',
       body: [
-        'Nach jedem Spiel wird das Ergebnis mit der Vorhersage verglichen. Der Sieger bekommt Punkte, der Verlierer gibt genauso viele ab. Hat der Favorit das Erwartete getan, wandern wenige Punkte. Gewinnt der Außenseiter, wandern viele.',
+        'Nach jedem Spiel wird das Ergebnis mit der Vorhersage verglichen. Der Sieger bekommt Punkte, der Verlierer gibt genauso viele ab. Gewinnt der Favorit wie erwartet, wandern wenige Punkte. Gewinnt der Außenseiter, wandern viele.',
         'So korrigiert sich die Zahl selbst. Ist deine Wertung zu niedrig, gewinnst du öfter als erwartet und kletterst. Ist sie zu hoch, verlierst du Punkte. Je mehr ihr spielt, desto näher kommt jeder dorthin, wo er hingehört.',
       ],
     },
@@ -101,13 +101,13 @@ export const de: SiteContent = {
       h2: 'Was ist der K-Faktor?',
       body: [
         'Der K-Faktor bestimmt, wie stark ein einzelnes Spiel die Wertung verändern kann. Mit hohem K geht es schnell auf und ab. Mit niedrigem K ist die Rangliste ruhiger und braucht mehr Spiele, um sich zu ändern.',
-        'Welches K passt, hängt davon ab, wie oft ihr spielt. Im Spitzenschach liegt der K-Faktor bei 10, die Wertung der Besten bewegt sich also langsam.',
+        'Welcher K-Faktor passt, hängt davon ab, wie oft ihr spielt. Im Spitzenschach liegt der K-Faktor bei 10, die Wertung der Besten bewegt sich also langsam.',
       ],
-      equalLabel: 'Ein Sieg gegen einen gleich starken Spieler bringt',
+      equalLabel: 'Ein Sieg gegen einen Spieler mit gleicher Wertung bringt',
       rows: [
         { name: 'Langsam', k: 16, fits: 'Für Gruppen, die viel spielen und eine stabile Rangliste wollen.' },
         { name: 'Normal', k: 32, fits: 'Die übliche Wahl. Passt für die meisten.' },
-        { name: 'Schnell', k: 64, fits: 'Für Gruppen, die selten spielen oder jedes Spiel spüren wollen.' },
+        { name: 'Schnell', k: 64, fits: 'Für Gruppen, die selten spielen oder wollen, dass jedes Spiel deutlich zählt.' },
       ],
     },
     calculator: {
@@ -140,7 +140,7 @@ export const de: SiteContent = {
         },
         {
           h3: 'Doppel',
-          body: 'Üblich ist, im Doppel für jedes Team den Durchschnitt der Wertungen zu bilden und die beiden Durchschnitte gegeneinander antreten zu lassen, als wären es zwei Spieler. Beide Spieler eines Teams bekommen dieselbe Änderung, aber jeder behält seine eigene Wertung. Ihr könnt also von Spiel zu Spiel den Partner wechseln.',
+          body: 'Üblich ist, im Doppel für jedes Team den Durchschnitt der Wertungen zu bilden und das Spiel so zu rechnen, als träten zwei Spieler mit diesen Wertungen gegeneinander an. Beide Spieler eines Teams gewinnen oder verlieren gleich viele Punkte, aber jeder behält seine eigene Wertung. Ihr könnt also von Spiel zu Spiel den Partner wechseln.',
         },
       ],
     },
@@ -148,7 +148,7 @@ export const de: SiteContent = {
       h2: 'Woher kommt ELO?',
       intro: [
         'ELO ist keine Abkürzung, sondern ein Nachname. Arpad Elo wurde 1903 in Ungarn geboren und zog als Kind mit seinen Eltern in die USA. Von 1926 bis 1969 unterrichtete er Physik an der Marquette University in Milwaukee und war zugleich einer der stärksten Schachspieler des Bundesstaats: Die Meisterschaft von Wisconsin gewann er achtmal.',
-        'Der US-Schachverband hatte bereits ein Punktesystem, das aber manchmal Zahlen lieferte, die viele für irreführend hielten. Elo baute ein neues auf Statistik auf: Der Abstand zwischen zwei Zahlen sagt, wie oft der eine den anderen voraussichtlich schlägt.',
+        'Der US-Schachverband hatte bereits ein Punktesystem, das aber manchmal Zahlen lieferte, die viele für irreführend hielten. Elo entwickelte ein neues auf statistischer Grundlage: Der Abstand zwischen zwei Zahlen sagt, wie oft der eine den anderen voraussichtlich schlägt.',
       ],
       duelPhoto: {
         alt: 'Zwei Schachspieler an einem Brett mit Namensschildern, dahinter Zuschauer. Schwarz-Weiß-Foto von 1960.',
@@ -158,7 +158,7 @@ export const de: SiteContent = {
       recognized: {
         h3: 'Warum ist es so anerkannt?',
         body: [
-          'Im Schach ist die Zahl zum Maßstab schlechthin geworden. An ihr hängen die Titel: Für den Großmeistertitel braucht man unter anderem eine Wertung von 2500.',
+          'Im Schach ist die Zahl zum Maßstab schlechthin geworden. Von ihr hängen auch die Titel ab: Für den Großmeistertitel braucht man unter anderem eine Wertung von 2500.',
         ],
       },
       today: {
@@ -192,7 +192,7 @@ export const de: SiteContent = {
         },
         {
           q: 'Ist ELO dasselbe wie eine Ligatabelle?',
-          a: 'Nein. Eine Ligatabelle zählt Siege. ELO berücksichtigt, gegen wen du gewonnen hast. Ein Sieg gegen den Besten zählt also viel mehr als ein Sieg gegen den am niedrigsten eingestuften Spieler.',
+          a: 'Nein. In einer normalen Ligatabelle ist jeder Sieg gleich viel wert. ELO berücksichtigt, gegen wen du gewonnen hast. Ein Sieg gegen den Besten zählt also viel mehr als ein Sieg gegen den am niedrigsten eingestuften Spieler.',
         },
       ],
     },
@@ -205,7 +205,7 @@ export const de: SiteContent = {
         'Du wählst den K-Faktor pro Tabelle: Langsam, Normal oder Schnell.',
         'Die Änderung wird auf ganze Punkte gerundet.',
         'Du entscheidest, ob Unentschieden erlaubt sind.',
-        'Im Doppel zählt der Durchschnitt jedes Teams.',
+        'Im Doppel zählt der Durchschnitt der Wertungen jedes Teams.',
         'Der Rechner auf dieser Seite rechnet genauso.',
       ],
     },
@@ -220,12 +220,12 @@ export const de: SiteContent = {
         kLabel: 'K-Faktor 32',
         asExpected: 'Wie erwartet. Wenige Punkte wandern.',
         upset: 'Eine Überraschung. Viele Punkte wandern.',
-        even: 'Vorher ausgeglichen. Etwa der halbe K-Faktor wandert.',
+        even: 'Vorher ausgeglichen. Der Sieger bekommt etwa den halben K-Faktor.',
         reset: 'Neu starten',
       },
       curve: {
         title: 'Vom Wertungsunterschied zur Siegchance',
-        caption: 'Zieh am Regler und sieh, wie der Wertungsunterschied die Siegchance verändert. Die Punkte sind mit K-Faktor 32 gerechnet.',
+        caption: 'Zieh am Regler und sieh, wie der Wertungsunterschied die Siegchance verändert. Die Punkte sind mit K-Faktor 32 berechnet.',
         slider: 'Wertungsunterschied',
         above: 'Du liegst {n} Punkte über deinem Gegner',
         below: 'Du liegst {n} Punkte unter deinem Gegner',
@@ -239,9 +239,9 @@ export const de: SiteContent = {
         start: 'Start',
       },
       doubles: {
-        title: 'Ein Doppel, durchgerechnet',
+        title: 'So wird ein Doppel gerechnet',
         caption:
-          'Die Durchschnitte treten gegeneinander an, als wären es zwei Spieler. Beide Spieler eines Teams bekommen dieselbe Änderung auf ihre eigene Wertung.',
+          'Gerechnet wird mit den Durchschnitten, als wären es zwei Spieler. Beide Spieler eines Teams gewinnen oder verlieren gleich viele Punkte.',
         teamA: 'Team A',
         teamB: 'Team B',
         average: 'Durchschnitt',
@@ -270,7 +270,7 @@ export const de: SiteContent = {
         im: 'Internationaler Meister',
         fm: 'FIDE-Meister',
         cm: 'Meisterkandidat',
-        note: 'Großmeister und Internationaler Meister verlangen außerdem starke Turnierergebnisse.',
+        note: 'Für Großmeister und Internationalen Meister braucht man außerdem starke Turnierergebnisse.',
       },
     },
   },
@@ -279,7 +279,7 @@ export const de: SiteContent = {
     meta: {
       title: 'Kostenlose Rangliste mit ELO im Browser erstellen',
       description:
-        'Erstelle direkt im Browser eine Rangliste mit ELO. Lege Spieler an, trage Spiele ein und sieh die Tabelle. Die Liste bleibt bei dir, mit Export und Import.',
+        'Erstelle kostenlos eine ELO-Rangliste im Browser. Lege Spieler an und trage Ergebnisse ein. Die Liste bleibt auf deinem Gerät. Mit Export und Import.',
     },
     headline: { pre: 'Erstelle deine eigene', big: 'Rangliste', post: '' },
     lead: 'Lege die Spieler an und trage ein, wer gewonnen hat. Die Rangliste wird mit derselben ELO-Formel berechnet wie in der App.',
@@ -314,7 +314,7 @@ export const de: SiteContent = {
       errEmpty: 'Gib einen Namen ein.',
       errTooLong: 'Der Name darf höchstens 30 Zeichen haben.',
       errDuplicate: 'Es gibt schon einen Spieler mit diesem Namen.',
-      errFull: 'Die Liste hat Platz für 100 Spieler.',
+      errFull: 'Die Liste ist voll. Sie hat Platz für 100 Spieler.',
       newMatch: 'Neues Spiel',
       registerMatch: 'Spiel eintragen',
       playerA: 'Spieler A',
@@ -326,7 +326,7 @@ export const de: SiteContent = {
       confirmMatch: 'Spiel eintragen',
       needTwoPlayers: 'Lege mindestens zwei Spieler an, um ein Spiel einzutragen.',
       pickTwo: 'Wähle zwei Spieler und den Gewinner. Du siehst die Änderung, bevor du bestätigst.',
-      matchesFull: 'Die Liste hat Platz für 2000 Spiele.',
+      matchesFull: 'Die Liste ist voll. Sie hat Platz für 2000 Spiele.',
       doublesNote: 'Hier trägst du Einzel ein. Doppel gibt es in der App.',
       standings: 'Tabelle',
       colRank: 'Nr.',
@@ -342,7 +342,7 @@ export const de: SiteContent = {
       undo: 'Letztes Spiel rückgängig machen',
       noMatches: 'Noch keine Spiele.',
       data: 'Liste mitnehmen oder leeren',
-      dataHint: 'Der Export ist eine Datendatei. Importiere sie hier, im selben oder in einem anderen Browser, um die Liste zurückzubekommen.',
+      dataHint: 'Exportiere die Liste als Datei, um sie aufzubewahren. Importiere die Datei hier, im selben oder in einem anderen Browser, um die Liste zurückzubekommen.',
       exportFile: 'Exportieren',
       importFile: 'Importieren',
       clear: 'Liste leeren',
@@ -352,7 +352,7 @@ export const de: SiteContent = {
       yesReplace: 'Ja, ersetzen',
       importErrors: {
         notJson: 'Die Datei konnte nicht gelesen werden. Wähle eine Datei, die hier exportiert wurde.',
-        tooLarge: 'Die Datei ist zu groß für eine Liste, die hier exportiert wurde.',
+        tooLarge: 'Die Datei ist zu groß für den Import.',
         wrongFormat: 'Das ist keine Liste, die hier exportiert wurde.',
         wrongVersion: 'Die Datei stammt aus einer anderen Version und kann hier nicht gelesen werden.',
         tooMany: 'Die Datei enthält mehr Spieler oder Spiele, als in die Liste passen.',
@@ -361,7 +361,7 @@ export const de: SiteContent = {
     },
     local: {
       h2: 'Die Liste liegt nur in deinem Browser',
-      body: 'Alles wird auf diesem Gerät gespeichert. Nichts wird irgendwohin gesendet, und niemand sonst sieht die Liste. Wenn du die Browserdaten löschst, ist sie weg. Exportiere die Liste, wenn du sie behalten oder mitnehmen willst.',
+      body: 'Alles wird auf diesem Gerät gespeichert. Die Liste wird nirgendwohin gesendet, und niemand sonst sieht sie. Wenn du die Browserdaten löschst, ist sie weg. Exportiere die Liste, wenn du sie behalten oder mitnehmen willst.',
     },
     app: {
       h2: 'In der App liegt die Liste in der Cloud',
@@ -383,7 +383,7 @@ export const de: SiteContent = {
         },
         {
           q: 'Kann ich die Liste mit anderen teilen?',
-          a: 'Du kannst die Liste als Datei exportieren und verschicken. Der Empfänger importiert die Datei hier und bekommt eine Kopie. Die Kopien sind danach nicht miteinander verbunden. Wenn mehrere dieselbe Liste führen wollen, ist die App das Richtige.',
+          a: 'Du kannst die Liste als Datei exportieren und verschicken. Der Empfänger importiert die Datei hier und bekommt eine Kopie. Änderungen werden zwischen den Kopien nicht übertragen. Wenn mehrere dieselbe Liste führen wollen, ist die App das Richtige.',
         },
         {
           q: 'Wird hier genauso gerechnet wie in der App?',
@@ -420,7 +420,7 @@ export const de: SiteContent = {
           items: [
             {
               title: 'Viele kurze Spiele',
-              body: 'Tischtennis liefert an einem Abend viele Ergebnisse. ELO nutzt jedes davon, deshalb nimmt die Rangliste schnell Gestalt an.',
+              body: 'Beim Tischtennis kommen an einem Abend viele Ergebnisse zusammen. ELO nutzt jedes davon, deshalb nimmt die Rangliste schnell Gestalt an.',
             },
             {
               title: 'Unregelmäßige Teilnahme ist kein Problem',
@@ -467,7 +467,7 @@ export const de: SiteContent = {
           {
             h2: 'Einzel und Doppel',
             body: [
-              'Die App unterstützt Einzel und Doppel in derselben Tabelle. Im Doppel treten die Durchschnitte der Wertungen beider Teams gegeneinander an, und beide Spieler eines Teams bekommen dieselbe Änderung.',
+              'Die App unterstützt Einzel und Doppel in derselben Tabelle. Im Doppel wird mit dem Durchschnitt der Wertungen jedes Teams gerechnet, und beide Spieler eines Teams gewinnen oder verlieren gleich viele Punkte.',
               'Jeder Spieler hat seine eigene Wertung, ihr könnt die Partner also frei wechseln.',
             ],
           },
@@ -505,7 +505,7 @@ export const de: SiteContent = {
           items: [
             {
               title: 'Doppel mit eigenen Wertungen',
-              body: 'Die Durchschnitte der Wertungen beider Teams treten gegeneinander an, und beide Spieler eines Teams bekommen dieselbe Änderung. Wechselt die Partner, so oft ihr wollt.',
+              body: 'Gerechnet wird mit dem Durchschnitt der Wertungen jedes Teams, und beide Spieler eines Teams gewinnen oder verlieren gleich viele Punkte. Wechselt die Partner, so oft ihr wollt.',
             },
             {
               title: 'Fair für jedes Niveau',
@@ -513,14 +513,14 @@ export const de: SiteContent = {
             },
             {
               title: 'Schnell genug für die Pause',
-              body: 'Spieler auswählen, auf das Siegerteam tippen. Das dauert ein paar Sekunden, deshalb wird es auch wirklich gemacht.',
+              body: 'Spieler auswählen, auf das Siegerteam tippen. Das dauert ein paar Sekunden.',
             },
           ],
         },
         steps: {
           h2: 'So legt ihr los',
           items: [
-            { title: 'Tabelle erstellen', body: 'Wähle Tischfußball und schalte Doppel ein. Lege die Spieler als Gäste an oder lade sie ein.' },
+            { title: 'Tabelle erstellen', body: 'Wähle Tischfußball und schalte Doubles ein. Lege die Spieler als Gäste an oder lade sie ein.' },
             { title: 'QR-Code aufhängen', body: 'Drucke das QR-Poster aus und häng es neben den Tisch, dann kommen neue Spieler direkt dazu.' },
             { title: 'Spiele eintragen', body: 'Wähle die vier Spieler und tippe auf das Team, das gewonnen hat. Die Rangliste aktualisiert sich sofort, und alle sehen sie auf ihrem Handy.' },
           ],
@@ -529,7 +529,7 @@ export const de: SiteContent = {
           {
             h2: 'Im Büro',
             body: [
-              'Die Rangliste zeigt, wer vorne liegt, auch denen, die beim Mittagsspiel nicht dabei waren. Im Chat der Tabelle werden Spiele verabredet, und du kannst dich benachrichtigen lassen, wenn dich jemand überholt.',
+              'Die Rangliste zeigt auch denen, die mittags nicht mitgespielt haben, wer vorne liegt. Im Chat der Tabelle verabredet ihr Spiele, und du kannst dich benachrichtigen lassen, wenn dich jemand überholt.',
             ],
           },
         ],
@@ -553,7 +553,7 @@ export const de: SiteContent = {
         meta: {
           title: 'Darts-Rangliste: App für Verein und Freunde',
           description:
-            'Erstelle eine ELO-Rangliste für Darts im Verein, in der Kneipe oder zu Hause. Trage in Sekunden den Gewinner ein und verfolge den Stand durch die Saison.',
+            'Erstelle eine ELO-Rangliste für Darts im Verein, in der Kneipe oder zu Hause. Trage den Gewinner in Sekunden ein und verfolge die Rangliste über die Saison.',
         },
         headline: { pre: 'Rangliste für', big: 'Darts', post: '' },
         lead: 'ELO Rankings gibt deiner Dartrunde eine gemeinsame Rangliste in der Cloud. Ihr spielt wie gewohnt und tragt ein, wer gewonnen hat, und die Rangliste aktualisiert sich live bei allen, die dabei sind.',
@@ -570,7 +570,7 @@ export const de: SiteContent = {
             },
             {
               title: 'Ergänzt euren Dartzähler',
-              body: 'Die App ist kein Dartzähler. Nutzt für das Spiel selbst den Zähler, den ihr mögt, und tragt in ELO Rankings nur den Gewinner ein.',
+              body: 'Die App ist kein Dartzähler. Nutzt für das Spiel selbst euren gewohnten Zähler und tragt in ELO Rankings nur den Gewinner ein.',
             },
           ],
         },
@@ -584,9 +584,9 @@ export const de: SiteContent = {
         },
         sections: [
           {
-            h2: 'Durch die Saison',
+            h2: 'Über die ganze Saison',
             body: [
-              'Du kannst die Saison jederzeit beenden, die besten drei im Chat bekannt geben und neu starten. Mit Premium kannst du vorher einen Bericht speichern, als PDF, Text oder CSV.',
+              'Du kannst die Saison jederzeit beenden, die besten drei im Chat bekannt geben und neu starten. Mit Premium kannst du vorher einen Bericht als PDF, Text oder CSV speichern.',
             ],
           },
         ],
@@ -653,8 +653,8 @@ export const de: SiteContent = {
             a: 'Ja. Doppel lassen sich in derselben Tabelle eintragen, und jeder Spieler hat seine eigene Wertung.',
           },
           {
-            q: 'Erfasst die App Frames oder Punkte?',
-            a: 'Nein. Ihr tragt ein, wer das Spiel gewonnen hat. Wie viele Frames ein Spiel hat, entscheidet ihr selbst.',
+            q: 'Erfasst die App einzelne Partien oder Punkte?',
+            a: 'Nein. Ihr tragt ein, wer das Spiel gewonnen hat. Über wie viele Partien ein Spiel geht, entscheidet ihr selbst.',
           },
           {
             q: 'Kostet das etwas?',
