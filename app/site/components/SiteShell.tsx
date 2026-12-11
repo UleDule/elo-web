@@ -15,6 +15,7 @@ import { contentFor } from '@/app/site/content'
 import { HOME } from '@/app/site/content/home.generated'
 import { localesFor, type PageKey } from '@/app/site/seo'
 import { AppIcon } from './Brand'
+import { MenuCloser } from './MenuCloser'
 
 /**
  * Rammen rundt innholdssidene: bakgrunn, topp med meny og språkvelger, og bunn med
@@ -47,6 +48,7 @@ export function SiteShell({
         <span className="aurora-c" />
       </div>
       <SiteHeader locale={locale} page={page} />
+      <MenuCloser />
       <main className="flex-1 w-full">{children}</main>
       <SiteFooter locale={locale} />
     </div>
@@ -140,7 +142,10 @@ function SiteHeader({ locale, page }: { locale: Locale; page: PageKey | null }) 
   )
 }
 
-/** Nedtrekksmeny uten JavaScript. name gjør at bare én meny er åpen om gangen. */
+/**
+ * Nedtrekksmeny uten JavaScript. name gjør at bare én meny er åpen om gangen.
+ * MenuCloser lukker den når man klikker utenfor eller trykker Escape.
+ */
 function Menu({
   label,
   ariaLabel,
