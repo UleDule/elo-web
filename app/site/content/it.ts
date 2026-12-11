@@ -1,6 +1,6 @@
 // Italiensk speiling av nb.ts (norsk er master). Terminologi som i appen (lib/l10n/app_it.arb)
 // og butikkteksten: classifica (scoreboard og rangering), partita, Fattore K Lento/Normale/Rapido,
-// singolo og doppio, pareggio, giocatore ospite, poster QR, tu-form (voi om gruppa).
+// singolo og doppio, pareggio, giocatore ospite, poster con il codice QR, tu-form (voi om gruppa).
 // Tallet heter "punteggio ELO" i forklaringen og "ELO" der appen bruker det (ELO iniziale, il suo ELO).
 // Søkeordene i titlene: "punteggio ELO", "classifica" og hverdagsordene "ping pong" og "calcio balilla".
 import type { SiteContent } from './types'
@@ -29,7 +29,7 @@ export const it: SiteContent = {
     learn: {
       heading: 'Scopri di più',
       eloTitle: 'Come funziona il punteggio ELO',
-      eloBody: "Come si calcola l'ELO, esempi da provare e un calcolatore per le tue partite.",
+      eloBody: "Scopri come si calcola l'ELO, prova gli esempi e usa il calcolatore per le tue partite.",
       sportsHeading: 'ELO Rankings per il tuo sport',
     },
     footer: {
@@ -51,7 +51,7 @@ export const it: SiteContent = {
     meta: {
       title: 'Cos\'è il punteggio ELO? Spiegazione e calcolatore',
       description:
-        'Il punteggio ELO indica quanto è forte un giocatore rispetto agli altri. Come si spostano i punti, il Fattore K, la storia del sistema e un calcolatore.',
+        'Il punteggio ELO indica quanto è forte un giocatore rispetto agli altri. Come cambiano i punti, il Fattore K e la storia del sistema. Prova il calcolatore.',
     },
     headline: { pre: 'Il punteggio ELO', big: 'spiegato', post: '' },
     lead: 'Il punteggio ELO è un numero che indica quanto è forte un giocatore rispetto agli altri. Si calcola in base a chi batti e contro chi perdi, non solo a quante volte vinci.',
@@ -70,20 +70,20 @@ export const it: SiteContent = {
         },
         {
           title: 'Chi è il favorito',
-          body: "La differenza tra due punteggi è una previsione. Con 100 punti in più dell'avversario, dovresti vincere circa due partite su tre.",
+          body: "La differenza tra due punteggi permette di prevedere il risultato. Con 100 punti in più dell'avversario, dovresti vincere circa due partite su tre.",
         },
         {
           title: 'Chi dovrebbe sfidarsi',
           body: "Tra due giocatori con un punteggio simile la partita è equilibrata. Per questo il sistema ELO si usa anche per il matchmaking: organizzare partite dall'esito incerto.",
         },
       ],
-      note: "Il numero vale solo all'interno del gruppo in cui è stato calcolato. Un 1200 a ping pong in ufficio e un 1200 a scacchi non si possono confrontare.",
+      note: "Il punteggio vale solo all'interno del gruppo in cui è stato calcolato. Un 1200 a ping pong in ufficio e un 1200 a scacchi non si possono confrontare.",
     },
     how: {
-      h2: 'Come si spostano i punti',
+      h2: 'Come si guadagnano e si perdono punti',
       body: [
-        'Dopo ogni partita il risultato viene confrontato con la previsione. Chi vince guadagna punti, chi perde ne cede altrettanti. Se il favorito ha fatto quello che ci si aspettava, si spostano pochi punti. Se ha vinto chi stava più in basso, se ne spostano molti.',
-        'Così il numero si corregge da solo. Se il tuo punteggio è troppo basso, vinci più spesso del previsto e sali. Se è troppo alto, perdi punti. Più partite giocate, più ognuno si avvicina al suo posto.',
+        'Dopo ogni partita il risultato viene confrontato con la previsione. Chi vince guadagna punti, chi perde ne cede altrettanti. Se vince il favorito, come previsto, la variazione è piccola. Se vince il giocatore con l\'ELO più basso, è grande.',
+        'Così il punteggio si corregge da solo. Se il tuo punteggio è troppo basso, vinci più spesso del previsto e sali. Se è troppo alto, perdi punti. Più partite giocate, più il punteggio rispecchia il livello di ognuno.',
       ],
     },
     formula: {
@@ -95,27 +95,27 @@ export const it: SiteContent = {
       updated: 'nuovo punteggio = vecchio punteggio + K × (risultato − E)',
       legend: [
         'Il risultato vale 1 per una vittoria, 0,5 per un pareggio e 0 per una sconfitta.',
-        'E è un numero tra 0 e 1. Se E vale 0,64, dovresti prendere il 64% dei punti.',
-        'K è il Fattore K. Decide quanti punti può spostare una singola partita.',
-        "400 è una scala fissa: con 400 punti in più dell'avversario, dovresti vincere circa dieci partite su undici.",
+        'E è un numero tra 0 e 1. Se E vale 0,64, dovresti fare in media 0,64 punti a partita.',
+        'K è il Fattore K. Decide di quanto può cambiare il punteggio in una singola partita.',
+        "400 è una costante della formula: con 400 punti in più dell'avversario, dovresti vincere circa dieci partite su undici.",
       ],
     },
     kFactor: {
       h2: "Cos'è il Fattore K?",
       body: [
-        'Il Fattore K decide di quanto una singola partita può spostare il punteggio. Con un K alto si sale e si scende in fretta. Con un K basso la classifica è più stabile, e servono più partite per farla cambiare.',
+        'Il Fattore K decide di quanto una singola partita può far cambiare il punteggio. Con un K alto si sale e si scende in fretta. Con un K basso la classifica è più stabile, e servono più partite per farla cambiare.',
         'Quale K scegliere dipende da quanto spesso giocate. Negli scacchi di alto livello il Fattore K è 10, quindi il punteggio dei più forti si muove lentamente.',
       ],
-      equalLabel: 'Una vittoria contro un giocatore di pari forza vale',
+      equalLabel: 'Una vittoria contro un giocatore con lo stesso ELO vale',
       rows: [
         { name: 'Lento', k: 16, fits: 'Per i gruppi che giocano molto e vogliono una classifica stabile.' },
         { name: 'Normale', k: 32, fits: 'La scelta più comune. Va bene per quasi tutti.' },
-        { name: 'Rapido', k: 64, fits: 'Per i gruppi che giocano di rado, o che vogliono che ogni partita si faccia sentire.' },
+        { name: 'Rapido', k: 64, fits: 'Per i gruppi che giocano di rado, o che vogliono dare più peso a ogni partita.' },
       ],
     },
     calculator: {
       h2: 'Calcolatore ELO',
-      intro: 'Inserisci i due punteggi, scegli il risultato e il Fattore K, e guarda cosa cambia con la partita.',
+      intro: 'Inserisci i due punteggi, scegli il risultato e il Fattore K, e guarda come cambiano i punteggi.',
       playerA: 'Giocatore A',
       playerB: 'Giocatore B',
       rating: 'Punteggio',
@@ -135,15 +135,15 @@ export const it: SiteContent = {
       items: [
         {
           h3: 'ELO iniziale',
-          body: 'Tutti partono dallo stesso numero, per esempio 1000. Il numero in sé non significa niente: conta la distanza tra i giocatori. Un nuovo giocatore forte sale in fretta, perché le vittorie contro chi sta più in alto valgono molti punti.',
+          body: 'Tutti partono dallo stesso numero, per esempio 1000. Il numero in sé non significa niente: conta la differenza tra i giocatori. Un nuovo giocatore forte sale in fretta, perché le vittorie contro chi sta più in alto valgono molti punti.',
         },
         {
           h3: 'Pareggio',
-          body: "Un pareggio conta come mezza vittoria per entrambi. Se i due giocatori hanno lo stesso punteggio, non si sposta nessun punto. Se uno dei due sta più in alto, qualche punto passa all'altro.",
+          body: "Un pareggio conta come mezza vittoria per entrambi. Se i due giocatori hanno lo stesso punteggio, i punteggi non cambiano. Se uno dei due ha un punteggio più alto, l'altro guadagna qualche punto.",
         },
         {
           h3: 'Doppio',
-          body: "Un modo comune di calcolare il doppio è fare la media dei punteggi di ogni squadra e far incontrare le due medie come se fossero due giocatori. I due compagni ricevono la stessa variazione, ma ognuno conserva il proprio punteggio. Così potete cambiare compagno da una partita all'altra.",
+          body: "Un modo comune di calcolare il doppio è fare la media dei punteggi di ogni squadra e calcolare la partita come se si affrontassero due giocatori con quelle medie. I due compagni guadagnano o perdono gli stessi punti, ma ognuno conserva il proprio punteggio. Così potete cambiare compagno da una partita all'altra.",
         },
       ],
     },
@@ -159,7 +159,7 @@ export const it: SiteContent = {
           "Bobby Fischer (a sinistra) contro il campione del mondo Mikhail Tal alle Olimpiadi degli scacchi di Lipsia nel 1960, l'anno in cui la federazione scacchistica statunitense adottò il sistema di Elo.",
       },
       recognized: {
-        h3: 'Perché è così apprezzato?',
+        h3: 'Perché è così riconosciuto?',
         body: [
           'Negli scacchi quel numero è diventato il metro di misura, e i titoli ne dipendono: per quello di Grande Maestro serve, tra le altre cose, un punteggio di 2500.',
         ],
@@ -167,7 +167,7 @@ export const it: SiteContent = {
       today: {
         h3: 'Ben oltre la scacchiera',
         body: [
-          'Oggi lo stesso principio si usa nel calcio, nel basket, nel biliardo, nei giochi da tavolo e negli e-sport. Il ranking mondiale del calcio maschile si basa sul sistema ELO dal 2018, e quello femminile fa lo stesso. Nel tennistavolo tedesco, dal 2011 ogni giocatore attivo ha un punteggio simile.',
+          'Oggi lo stesso principio si usa nel calcio, nel basket, nel biliardo, nei giochi da tavolo e negli e-sport. Il ranking mondiale del calcio maschile si basa sul sistema ELO dal 2018, e quello femminile fa lo stesso. Nel tennistavolo tedesco, dal 2011 ogni giocatore attivo ha un punteggio calcolato in modo simile.',
           'I siti di scacchi e molti giochi online usano varianti del sistema per il matchmaking: ti fanno giocare contro qualcuno forte più o meno quanto te.',
         ],
       },
@@ -195,8 +195,8 @@ export const it: SiteContent = {
           a: 'No. I punti dipendono da chi affronti e da come va, non da quante partite hai giocato. Per questo il sistema ELO funziona bene nei gruppi in cui qualcuno gioca più spesso degli altri. Però il punteggio di chi ha giocato poche partite è meno affidabile.',
         },
         {
-          q: 'Una classifica ELO è come una classifica normale?',
-          a: "No. Una classifica normale conta le vittorie. Il sistema ELO tiene conto di chi hai battuto, quindi una vittoria contro il più forte vale molto di più di una contro l'ultimo in classifica.",
+          q: 'Una classifica ELO è come quella di un campionato?',
+          a: "No. Nella classifica di un campionato ogni vittoria vale lo stesso. Il sistema ELO tiene conto di chi hai battuto, quindi una vittoria contro il più forte vale molto di più di una contro l'ultimo in classifica.",
         },
       ],
     },
@@ -209,7 +209,7 @@ export const it: SiteContent = {
         'Scegli il Fattore K per ogni classifica: Lento, Normale o Rapido.',
         'La variazione è arrotondata al punto intero.',
         'Decidi tu se i pareggi sono consentiti.',
-        'Il doppio si calcola con la media di ogni squadra.',
+        'Il doppio si calcola con la media ELO di ogni squadra.',
         'Il calcolatore di questa pagina fa i conti allo stesso modo.',
       ],
     },
@@ -224,7 +224,7 @@ export const it: SiteContent = {
         kLabel: 'Fattore K 32',
         asExpected: 'Come previsto. Si spostano pochi punti.',
         upset: 'Una sorpresa. Si spostano molti punti.',
-        even: 'Alla pari in partenza. Si sposta circa metà del Fattore K.',
+        even: 'Alla pari in partenza. Chi vince prende circa metà del Fattore K.',
         reset: 'Ricomincia',
       },
       curve: {
@@ -244,7 +244,7 @@ export const it: SiteContent = {
       },
       doubles: {
         title: 'Una partita di doppio, conti alla mano',
-        caption: 'Le medie si affrontano come due giocatori. I due compagni ricevono la stessa variazione, ognuno sul proprio punteggio.',
+        caption: 'La partita si calcola come se si affrontassero due giocatori con quelle medie. I due compagni guadagnano o perdono gli stessi punti, ognuno sul proprio punteggio.',
         teamA: 'Squadra A',
         teamB: 'Squadra B',
         average: 'Media',
@@ -258,9 +258,9 @@ export const it: SiteContent = {
         },
         {
           year: '1970',
-          text: 'La Federazione internazionale degli scacchi fa lo stesso. Per molti anni è Elo in persona a calcolare i numeri.',
+          text: 'Anche la Federazione internazionale degli scacchi lo adotta. Per molti anni è Elo in persona a calcolare i punteggi.',
         },
-        { year: 'Oggi', text: 'Il numero si usa in sport e giochi di tutto il mondo, dagli scacchi al calcio fino agli e-sport.' },
+        { year: 'Oggi', text: 'Il sistema si usa in sport e giochi di tutto il mondo, dagli scacchi al calcio fino agli e-sport.' },
       ],
       ladder: {
         title: 'Il metro di misura negli scacchi',
@@ -288,11 +288,11 @@ export const it: SiteContent = {
       title: 'Crea una classifica nel browser',
       body: 'Senza account e senza scaricare nulla. Aggiungi i giocatori, registra le partite e guarda la classifica.',
     },
-    fromCalculator: 'Vuoi tenere una classifica intera? Creane una',
+    fromCalculator: 'Vuoi tenere una classifica per tutto il gruppo? Creane una',
     ui: {
       loading: 'Caricamento classifica…',
       unnamed: 'Senza nome',
-      emptyTitle: 'Inizia una classifica',
+      emptyTitle: 'Crea una classifica',
       emptyBody: 'Aggiungi almeno due giocatori e potrai registrare la prima partita. Tutti partono da 1000.',
       editHeading: 'Modifica classifica',
       settings: 'Impostazioni',
@@ -314,7 +314,7 @@ export const it: SiteContent = {
       errEmpty: 'Scrivi un nome.',
       errTooLong: 'Il nome può avere al massimo 30 caratteri.',
       errDuplicate: "C'è già un giocatore con questo nome.",
-      errFull: "Nella classifica c'è posto per 100 giocatori.",
+      errFull: "La classifica è piena. C'è posto per 100 giocatori.",
       newMatch: 'Partita',
       registerMatch: 'Registra partita',
       playerA: 'Giocatore A',
@@ -326,7 +326,7 @@ export const it: SiteContent = {
       confirmMatch: 'Registra partita',
       needTwoPlayers: 'Aggiungi almeno due giocatori per registrare una partita.',
       pickTwo: 'Scegli due giocatori e chi ha vinto: vedrai la variazione prima di confermare.',
-      matchesFull: "Nella classifica c'è posto per 2000 partite.",
+      matchesFull: "La classifica è piena. C'è posto per 2000 partite.",
       doublesNote: "Qui registri solo il singolo. Il doppio lo trovi nell'app.",
       standings: 'Classifica',
       colRank: 'Pos.',
@@ -334,7 +334,7 @@ export const it: SiteContent = {
       colRating: 'ELO',
       colRecord: 'V-S',
       colRecordDraw: 'V-P-S',
-      colLast: 'Ultima',
+      colLast: 'Variazione',
       history: 'Cronologia partite',
       historyShowing: 'Le ultime {shown} partite su {total}.',
       beat: '{winner} ha battuto {loser}',
@@ -342,7 +342,7 @@ export const it: SiteContent = {
       undo: "Annulla l'ultima partita",
       noMatches: 'Ancora nessuna partita.',
       data: 'Sposta o svuota la classifica',
-      dataHint: "L'esportazione è un file di dati. Importalo qui, nello stesso browser o in un altro, per ritrovare la classifica.",
+      dataHint: "Esporta la classifica in un file per conservarla. Importa il file qui, nello stesso browser o in un altro, per ritrovare la classifica.",
       exportFile: 'Esporta',
       importFile: 'Importa',
       clear: 'Svuota la classifica',
@@ -352,7 +352,7 @@ export const it: SiteContent = {
       yesReplace: 'Sì, sostituisci',
       importErrors: {
         notJson: 'Non è stato possibile leggere il file. Scegli un file esportato da questa pagina.',
-        tooLarge: 'Il file è troppo grande per essere una classifica esportata da qui.',
+        tooLarge: 'Il file è troppo grande per essere importato.',
         wrongFormat: 'Questo file non è una classifica esportata da questa pagina.',
         wrongVersion: "Il file è stato creato con un'altra versione e qui non si può leggere.",
         tooMany: 'Il file contiene più giocatori o più partite di quanti ne possa contenere la classifica.',
@@ -361,7 +361,7 @@ export const it: SiteContent = {
     },
     local: {
       h2: 'La classifica è solo nel tuo browser',
-      body: 'Tutto viene salvato su questo dispositivo. Non viene inviato niente da nessuna parte, e nessun altro vede la classifica. Se cancelli i dati del browser, sparisce. Esportala se vuoi conservarla o spostarla.',
+      body: 'Tutto viene salvato su questo dispositivo. La classifica non viene inviata da nessuna parte, e nessun altro la vede. Se cancelli i dati del browser, sparisce. Esportala se vuoi conservarla o spostarla.',
     },
     app: {
       h2: "Nell'app la classifica è nel cloud",
@@ -383,7 +383,7 @@ export const it: SiteContent = {
         },
         {
           q: 'Posso condividere la classifica con altri?',
-          a: "Puoi esportarla come file e inviarlo. Chi lo riceve importa il file qui e ottiene una copia. Da quel momento le copie non sono più collegate tra loro. Se dovete tenere la stessa classifica in più persone, vi serve l'app.",
+          a: "Puoi esportarla come file e inviarlo. Chi lo riceve importa il file qui e ottiene una copia. Le copie non si aggiornano a vicenda. Se dovete tenere la stessa classifica in più persone, vi serve l'app.",
         },
         {
           q: "Fa gli stessi calcoli dell'app?",
@@ -441,11 +441,11 @@ export const it: SiteContent = {
             },
             {
               title: 'Invita i giocatori',
-              body: 'Condividi un link o un codice QR. Puoi anche stampare un poster QR e appenderlo vicino al tavolo.',
+              body: 'Condividi un link o un codice QR. Puoi anche stampare un poster con il codice QR e appenderlo vicino al tavolo.',
             },
             {
               title: 'Registra le partite',
-              body: 'Scegli i due giocatori e tocca il vincitore. La classifica si aggiorna subito, e tutti la vedono sul proprio telefono.',
+              body: 'Scegli i due giocatori e indica il vincitore. La classifica si aggiorna subito, e tutti la vedono sul proprio telefono.',
             },
           ],
         },
@@ -460,14 +460,14 @@ export const it: SiteContent = {
           {
             h2: 'In ufficio',
             body: [
-              'Appendi il poster QR vicino al tavolo e i colleghi entrano da soli, senza che nessuno debba gestire un elenco. Una partita in pausa pranzo dura cinque minuti, registrarla cinque secondi.',
+              'Appendi il poster con il codice QR vicino al tavolo e i colleghi si iscrivono da soli, senza che nessuno debba gestire un elenco. Una partita in pausa pranzo dura cinque minuti, registrarla cinque secondi.',
               'Ogni classifica ha la sua chat, e puoi ricevere una notifica quando qualcuno ti supera.',
             ],
           },
           {
             h2: 'Singolo e doppio',
             body: [
-              "L'app gestisce sia il singolo che il doppio nella stessa classifica. Nel doppio si affrontano le medie ELO delle due squadre, e i due compagni ricevono la stessa variazione.",
+              "L'app gestisce sia il singolo che il doppio nella stessa classifica. Nel doppio si usa la media ELO di ogni squadra, e i due compagni guadagnano o perdono gli stessi punti.",
               'Ogni giocatore ha il suo ELO, quindi potete cambiare compagno liberamente.',
             ],
           },
@@ -494,7 +494,7 @@ export const it: SiteContent = {
 
       foosball: {
         meta: {
-          title: 'Classifica calcio balilla: app per uffici e club',
+          title: 'Classifica calcio balilla e biliardino per uffici',
           description:
             'Crea una classifica ELO di calcio balilla. Registra le partite in pochi secondi, singolo e doppio, cambia compagno quando vuoi e scopri chi è il più forte.',
         },
@@ -505,7 +505,7 @@ export const it: SiteContent = {
           items: [
             {
               title: 'Doppio, con un ELO per ogni giocatore',
-              body: 'Si affrontano le medie ELO delle due squadre, e i due compagni ricevono la stessa variazione. Cambiate compagno tutte le volte che volete.',
+              body: 'Il calcolo usa la media ELO di ogni squadra, e i due compagni guadagnano o perdono gli stessi punti. Cambiate compagno tutte le volte che volete.',
             },
             {
               title: 'Equo a tutti i livelli',
@@ -513,7 +513,7 @@ export const it: SiteContent = {
             },
             {
               title: 'Abbastanza veloce per la pausa',
-              body: 'Scegli i giocatori e tocca la squadra che ha vinto. Ci vogliono pochi secondi, quindi lo si fa davvero.',
+              body: 'Scegli i giocatori e indica la squadra che ha vinto. Ci vogliono pochi secondi.',
             },
           ],
         },
@@ -521,8 +521,8 @@ export const it: SiteContent = {
           h2: 'Come iniziare',
           items: [
             { title: 'Crea una classifica', body: 'Scegli Calcio balilla come sport e attiva il doppio. Aggiungi i giocatori come ospiti, oppure invitali.' },
-            { title: 'Appendi il codice QR', body: 'Stampa il poster QR e appendilo vicino al calcio balilla, così i nuovi giocatori entrano direttamente.' },
-            { title: 'Registra le partite', body: 'Scegli i quattro giocatori e tocca la squadra che ha vinto. La classifica si aggiorna subito, e tutti la vedono sul proprio telefono.' },
+            { title: 'Appendi il codice QR', body: 'Stampa il poster con il codice QR e appendilo vicino al calcio balilla, così i nuovi giocatori si iscrivono subito.' },
+            { title: 'Registra le partite', body: 'Scegli i quattro giocatori e indica la squadra che ha vinto. La classifica si aggiorna subito, e tutti la vedono sul proprio telefono.' },
           ],
         },
         sections: [
@@ -553,7 +553,7 @@ export const it: SiteContent = {
         meta: {
           title: 'Classifica freccette: app per club e amici',
           description:
-            'Crea una classifica ELO di freccette al club, al pub o a casa. Registra chi ha vinto in pochi secondi e segui la classifica per tutta la stagione.',
+            'Crea una classifica ELO di freccette al club, al pub o a casa. Registra in pochi secondi chi ha vinto e segui la classifica per tutta la stagione.',
         },
         headline: { pre: 'Classifica di', big: 'freccette', post: '' },
         lead: 'ELO Rankings dà al vostro gruppo di freccette una classifica condivisa nel cloud. Giocate come al solito e registrate chi ha vinto: la classifica si aggiorna in tempo reale per tutti.',
@@ -565,7 +565,7 @@ export const it: SiteContent = {
               body: 'Una vittoria contro il più forte del club vale più di una contro un principiante. La classifica mostra la forza, non solo il numero di vittorie.',
             },
             {
-              title: 'Regge anche le assenze',
+              title: 'Ognuno gioca quando può',
               body: 'Non tutti ci sono ogni sera. Il sistema ELO funziona anche se i giocatori non hanno giocato lo stesso numero di partite.',
             },
             {
@@ -578,8 +578,8 @@ export const it: SiteContent = {
           h2: 'Come iniziare',
           items: [
             { title: 'Crea una classifica', body: 'Scegli Freccette e dai un nome alla classifica. Aggiungi i giocatori come ospiti, oppure invitali.' },
-            { title: 'Invita i giocatori', body: 'Condividi un link o un codice QR, oppure appendi il poster QR vicino al bersaglio.' },
-            { title: 'Registra le partite', body: 'Scegli i due giocatori e tocca il vincitore. La classifica si aggiorna subito, e tutti la vedono sul proprio telefono.' },
+            { title: 'Invita i giocatori', body: 'Condividi un link o un codice QR, oppure appendi il poster con il codice QR vicino al bersaglio.' },
+            { title: 'Registra le partite', body: 'Scegli i due giocatori e indica il vincitore. La classifica si aggiorna subito, e tutti la vedono sul proprio telefono.' },
           ],
         },
         sections: [
@@ -610,10 +610,10 @@ export const it: SiteContent = {
         meta: {
           title: 'Classifica biliardo: palla 8, palla 9 e snooker',
           description:
-            'Crea una classifica ELO di biliardo al circolo, al bar o in ufficio. Registra chi ha vinto in pochi secondi e scopri chi è il più forte al tavolo.',
+            'Crea una classifica ELO di biliardo al circolo, al bar o in ufficio. Registra in pochi secondi chi ha vinto e scopri chi è il più forte al tavolo.',
         },
         headline: { pre: 'Classifica di', big: 'biliardo', post: '' },
-        lead: 'Palla 8, palla 9 o snooker: ELO Rankings dà al vostro gruppo di biliardo una classifica condivisa nel cloud. Quando qualcuno registra una partita, si aggiorna in tempo reale per tutti.',
+        lead: 'Palla 8, palla 9, 5 birilli o snooker: ELO Rankings dà al vostro gruppo di biliardo una classifica condivisa nel cloud. Quando qualcuno registra una partita, si aggiorna in tempo reale per tutti.',
         why: {
           h2: 'Perché il sistema ELO è adatto al biliardo',
           items: [
@@ -626,7 +626,7 @@ export const it: SiteContent = {
               body: 'Al sistema ELO serve solo un vincitore. Potete avere una classifica per ogni specialità, oppure una sola per tutto.',
             },
             {
-              title: 'Regge anche le assenze',
+              title: 'Ognuno gioca quando può',
               body: "C'è chi gioca ogni settimana e chi di rado. I punti dipendono dall'avversario, non dal numero di partite.",
             },
           ],
@@ -635,8 +635,8 @@ export const it: SiteContent = {
           h2: 'Come iniziare',
           items: [
             { title: 'Crea una classifica', body: 'Scegli Biliardo o Pool come sport e dai un nome alla classifica. Aggiungi i giocatori come ospiti, oppure invitali.' },
-            { title: 'Invita i giocatori', body: 'Condividi un link o un codice QR, oppure appendi il poster QR vicino al tavolo.' },
-            { title: 'Registra le partite', body: 'Scegli i due giocatori e tocca il vincitore. La classifica si aggiorna subito, e tutti la vedono sul proprio telefono.' },
+            { title: 'Invita i giocatori', body: 'Condividi un link o un codice QR, oppure appendi il poster con il codice QR vicino al tavolo.' },
+            { title: 'Registra le partite', body: 'Scegli i due giocatori e indica il vincitore. La classifica si aggiorna subito, e tutti la vedono sul proprio telefono.' },
           ],
         },
         sections: [
@@ -653,8 +653,8 @@ export const it: SiteContent = {
             a: 'Sì. Il doppio si registra nella stessa classifica, e ogni giocatore ha il suo ELO.',
           },
           {
-            q: "L'app registra le manche o i punti?",
-            a: 'No. Registrate chi ha vinto la partita. Di quante manche è fatta una partita lo decidete voi.',
+            q: "L'app registra le singole partite, i frame o i punti?",
+            a: 'No. Registrate chi ha vinto l\'incontro. Di quante partite o frame è fatto un incontro lo decidete voi.',
           },
           {
             q: 'Costa qualcosa?',

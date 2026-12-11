@@ -1,7 +1,7 @@
 // Vietnamesisk (tiếng Việt). Norsk (nb.ts) er originalen, denne fila speiler den.
 // Terminologi som i appen (lib/l10n/app_vi.arb) og butikkteksten: bảng xếp hạng (scoreboard),
 // trận (kamp), ghi kết quả (registrer kamp), hệ số K Chậm/Bình thường/Nhanh, 1v1 og 2v2
-// (singles og doubles), người chơi khách, cuộc trò chuyện, thông báo, đám mây, poster QR.
+// (singles og doubles), người chơi khách, cuộc trò chuyện, thông báo, đám mây, poster có mã QR.
 // Leseren tiltales med "bạn", gruppa med "các bạn".
 // "Điểm ELO" eller bare "ELO" er selve tallet (ratingen), "điểm" er poengene som flyttes.
 // Biljard skrives "bida" (ordet folk søker på, og det butikkteksten bruker). Appens
@@ -33,7 +33,7 @@ export const vi: SiteContent = {
     learn: {
       heading: 'Tìm hiểu thêm',
       eloTitle: 'Cách tính điểm ELO',
-      eloBody: 'Cách tính ELO, hình minh họa bạn có thể tự thử và công cụ tính cho các trận của bạn.',
+      eloBody: 'Xem cách tính ELO, tự thử các hình minh họa và dùng công cụ tính cho các trận của bạn.',
       sportsHeading: 'ELO Rankings cho môn bạn chơi',
     },
     footer: {
@@ -72,8 +72,8 @@ export const vi: SiteContent = {
           body: 'Điểm ELO là thước đo thực lực. Đứng đầu bảng là người có thành tích tốt nhất khi gặp những người khác trong nhóm.',
         },
         {
-          title: 'Ai là cửa trên',
-          body: 'Chênh lệch giữa hai điểm ELO là một lời dự đoán. Nếu hơn đối thủ 100 điểm, theo dự đoán bạn sẽ thắng khoảng hai trong ba trận.',
+          title: 'Ai có lợi thế',
+          body: 'Chênh lệch giữa hai điểm ELO giúp dự đoán kết quả. Nếu hơn đối thủ 100 điểm, theo dự đoán bạn sẽ thắng khoảng hai trong ba trận.',
         },
         {
           title: 'Ai nên gặp ai',
@@ -85,8 +85,8 @@ export const vi: SiteContent = {
     how: {
       h2: 'Điểm được cộng trừ thế nào',
       body: [
-        'Sau mỗi trận, kết quả được so với dự đoán. Người thắng được cộng điểm, người thua bị trừ đúng số điểm đó. Nếu cửa trên thắng đúng như dự đoán, số điểm cộng trừ sẽ ít. Nếu cửa dưới thắng, số điểm cộng trừ sẽ nhiều.',
-        'Nhờ vậy, con số tự điều chỉnh cho đúng. Nếu ELO của bạn quá thấp, bạn sẽ thắng nhiều hơn dự đoán và tăng hạng. Nếu quá cao, bạn sẽ mất điểm. Càng chơi nhiều trận, mỗi người càng tiến gần vị trí đúng của mình.',
+        'Sau mỗi trận, kết quả được so với dự đoán. Người thắng được cộng điểm, người thua bị trừ đúng số điểm đó. Nếu người có ELO cao hơn thắng đúng như dự đoán, số điểm cộng trừ sẽ ít. Nếu người có ELO thấp hơn thắng, số điểm cộng trừ sẽ nhiều.',
+        'Nhờ vậy, ELO tự điều chỉnh cho đúng. Nếu ELO của bạn quá thấp, bạn sẽ thắng nhiều hơn dự đoán và được cộng điểm. Nếu quá cao, bạn sẽ mất điểm. Càng chơi nhiều trận, ELO càng phản ánh đúng trình độ của mỗi người.',
       ],
     },
     formula: {
@@ -98,9 +98,9 @@ export const vi: SiteContent = {
       updated: 'ELO mới = ELO cũ + K × (kết quả − E)',
       legend: [
         'Kết quả là 1 nếu thắng, 0,5 nếu hòa và 0 nếu thua.',
-        'E là một số từ 0 đến 1. Nếu E bằng 0,64, theo dự đoán bạn sẽ giành được 64% số điểm.',
+        'E là một số từ 0 đến 1. Nếu E bằng 0,64, theo dự đoán trung bình bạn được 0,64 điểm mỗi trận.',
         'K là hệ số K. Hệ số này quyết định một trận có thể làm ELO thay đổi nhiều đến đâu.',
-        '400 là một thang đo cố định: nếu hơn đối thủ 400 điểm, theo dự đoán bạn sẽ thắng khoảng mười trong mười một trận.',
+        '400 là hằng số trong công thức: nếu hơn đối thủ 400 điểm, theo dự đoán bạn sẽ thắng khoảng mười trong mười một trận.',
       ],
     },
     kFactor: {
@@ -109,11 +109,11 @@ export const vi: SiteContent = {
         'Hệ số K quyết định một trận có thể làm ELO thay đổi bao nhiêu. K cao thì ELO lên xuống nhanh. K thấp thì bảng xếp hạng ổn định hơn và cần nhiều trận hơn mới thay đổi.',
         'Nên chọn K nào còn tùy các bạn chơi thường xuyên đến đâu. Trong cờ vua đỉnh cao, hệ số K là 10, nên ELO của các kỳ thủ hàng đầu thay đổi chậm.',
       ],
-      equalLabel: 'Điểm cộng khi thắng một người ngang sức',
+      equalLabel: 'Điểm cộng khi thắng một người có cùng ELO',
       rows: [
         { name: 'Chậm', k: 16, fits: 'Dành cho nhóm chơi nhiều và muốn bảng xếp hạng ổn định.' },
         { name: 'Bình thường', k: 32, fits: 'Lựa chọn thông thường. Phù hợp với hầu hết các nhóm.' },
-        { name: 'Nhanh', k: 64, fits: 'Dành cho nhóm ít chơi, hoặc muốn trận nào cũng thấy rõ thay đổi.' },
+        { name: 'Nhanh', k: 64, fits: 'Dành cho nhóm ít chơi, hoặc muốn mỗi trận ảnh hưởng nhiều hơn đến ELO.' },
       ],
     },
     calculator: {
@@ -138,15 +138,15 @@ export const vi: SiteContent = {
       items: [
         {
           h3: 'ELO khởi đầu',
-          body: 'Mọi người đều bắt đầu từ cùng một con số, ví dụ 1000. Bản thân con số đó không nói lên điều gì. Điều quan trọng là khoảng cách giữa những người chơi. Một người mới mà chơi giỏi sẽ tăng hạng nhanh, vì thắng những người xếp trên được nhiều điểm.',
+          body: 'Mọi người đều bắt đầu từ cùng một con số, ví dụ 1000. Bản thân con số đó không nói lên điều gì. Điều quan trọng là chênh lệch ELO giữa những người chơi. Một người mới mà chơi giỏi sẽ tăng điểm nhanh, vì thắng những người xếp trên được nhiều điểm.',
         },
         {
           h3: 'Trận hòa',
-          body: 'Một trận hòa được tính là nửa trận thắng cho cả hai. Nếu hai người ngang ELO, không ai được cộng hay bị trừ điểm. Nếu một người có ELO cao hơn, vài điểm sẽ chuyển sang cho người kia.',
+          body: 'Một trận hòa được tính là nửa trận thắng cho cả hai. Nếu hai người có cùng ELO, không ai được cộng hay bị trừ điểm. Nếu một người có ELO cao hơn, vài điểm sẽ chuyển sang cho người kia.',
         },
         {
           h3: 'Trận 2v2',
-          body: 'Một cách phổ biến để tính trận 2v2 (đánh đôi) là lấy ELO trung bình của mỗi đội, rồi cho hai con số trung bình đó gặp nhau như thể đó là hai người chơi. Hai người cùng đội được cộng hoặc bị trừ số điểm như nhau, nhưng mỗi người vẫn có ELO riêng. Vì vậy, các bạn có thể đổi đồng đội qua từng trận.',
+          body: 'Một cách phổ biến để tính trận 2v2 (đánh đôi) là lấy ELO trung bình của mỗi đội, rồi tính trận đấu như thể hai người chơi có ELO bằng hai con số trung bình đó gặp nhau. Hai người cùng đội được cộng hoặc bị trừ số điểm như nhau, nhưng mỗi người vẫn có ELO riêng. Vì vậy, các bạn có thể đổi đồng đội qua từng trận.',
         },
       ],
     },
@@ -179,7 +179,7 @@ export const vi: SiteContent = {
         caption: 'Olympiad cờ vua tại Samarkand năm 2026. Liên đoàn Cờ vua Thế giới dùng hệ thống của Elo từ năm 1970.',
       },
       photoBy: 'Ảnh',
-      cropped: 'đã cắt xén',
+      cropped: 'đã cắt',
     },
     faq: {
       h2: 'Câu hỏi thường gặp',
@@ -194,11 +194,11 @@ export const vi: SiteContent = {
         },
         {
           q: 'Mọi người có cần chơi số trận bằng nhau không?',
-          a: 'Không. Điểm phụ thuộc vào việc bạn gặp ai và kết quả ra sao, chứ không phụ thuộc vào số trận bạn đã chơi. Vì vậy ELO rất hợp với những nhóm có người chơi nhiều, người chơi ít. Tuy vậy, ELO của người mới chơi ít trận vẫn chưa thật chính xác.',
+          a: 'Không. Điểm phụ thuộc vào việc bạn gặp ai và kết quả ra sao, chứ không phụ thuộc vào số trận bạn đã chơi. Vì vậy ELO rất hợp với những nhóm có người chơi nhiều, người chơi ít. Tuy vậy, ELO của người chơi ít trận vẫn chưa thật chính xác.',
         },
         {
-          q: 'ELO có giống bảng xếp hạng thông thường không?',
-          a: 'Không. Bảng xếp hạng thông thường chỉ đếm số trận thắng. ELO tính cả việc bạn thắng ai, nên thắng người giỏi nhất có giá trị hơn nhiều so với thắng người xếp cuối bảng.',
+          q: 'ELO có giống bảng xếp hạng của một giải đấu không?',
+          a: 'Không. Trong bảng xếp hạng của một giải đấu, trận thắng nào cũng có giá trị như nhau. ELO tính cả việc bạn thắng ai, nên thắng người giỏi nhất có giá trị hơn nhiều so với thắng người xếp cuối bảng.',
         },
       ],
     },
@@ -226,7 +226,7 @@ export const vi: SiteContent = {
         kLabel: 'Hệ số K: 32',
         asExpected: 'Đúng như dự đoán. Điểm cộng trừ ít.',
         upset: 'Kết quả bất ngờ. Điểm cộng trừ nhiều.',
-        even: 'Trước trận, hai bên ngang nhau. Điểm cộng trừ bằng khoảng nửa hệ số K.',
+        even: 'Trước trận, hai bên ngang nhau. Người thắng được cộng khoảng nửa hệ số K.',
         reset: 'Bắt đầu lại',
       },
       curve: {
@@ -246,7 +246,7 @@ export const vi: SiteContent = {
       },
       doubles: {
         title: 'Tính thử một trận 2v2',
-        caption: 'Hai con số trung bình gặp nhau như hai người chơi. Hai người cùng đội được cộng hoặc bị trừ số điểm như nhau vào ELO riêng của mình.',
+        caption: 'Trận đấu được tính như thể hai người chơi có ELO bằng hai con số trung bình đó gặp nhau. Hai người cùng đội được cộng hoặc bị trừ số điểm như nhau vào ELO riêng của mình.',
         teamA: 'Đội A',
         teamB: 'Đội B',
         average: 'Trung bình',
@@ -260,7 +260,7 @@ export const vi: SiteContent = {
         },
         {
           year: '1970',
-          text: 'Liên đoàn Cờ vua Thế giới làm theo. Trong nhiều năm, Elo vẫn tự tay tính các con số.',
+          text: 'Liên đoàn Cờ vua Thế giới cũng áp dụng hệ thống này. Trong nhiều năm, chính Elo vẫn tự tính điểm ELO.',
         },
         { year: 'Ngày nay', text: 'Con số này được dùng trong các môn thể thao và trò chơi trên khắp thế giới, từ cờ vua, bóng đá đến thể thao điện tử.' },
       ],
@@ -294,7 +294,7 @@ export const vi: SiteContent = {
     ui: {
       loading: 'Đang tải bảng xếp hạng…',
       unnamed: 'Chưa đặt tên',
-      emptyTitle: 'Bắt đầu bảng xếp hạng của bạn',
+      emptyTitle: 'Tạo bảng xếp hạng',
       emptyBody: 'Thêm ít nhất hai người chơi là bạn có thể ghi trận đầu tiên. Mọi người bắt đầu từ 1000.',
       editHeading: 'Chỉnh sửa bảng xếp hạng',
       settings: 'Cài đặt',
@@ -316,7 +316,7 @@ export const vi: SiteContent = {
       errEmpty: 'Hãy nhập tên.',
       errTooLong: 'Tên chỉ được dài tối đa 30 ký tự.',
       errDuplicate: 'Đã có người chơi mang tên này.',
-      errFull: 'Bảng xếp hạng chứa được tối đa 100 người chơi.',
+      errFull: 'Bảng xếp hạng đã đầy. Bảng chứa được tối đa 100 người chơi.',
       newMatch: 'Trận mới',
       registerMatch: 'Ghi kết quả',
       playerA: 'Người chơi A',
@@ -328,7 +328,7 @@ export const vi: SiteContent = {
       confirmMatch: 'Ghi kết quả',
       needTwoPlayers: 'Thêm ít nhất hai người chơi để ghi kết quả.',
       pickTwo: 'Chọn hai người chơi và người thắng, bạn sẽ thấy ELO thay đổi thế nào trước khi xác nhận.',
-      matchesFull: 'Bảng xếp hạng chứa được tối đa 2000 trận.',
+      matchesFull: 'Bảng xếp hạng đã đầy. Bảng chứa được tối đa 2000 trận.',
       doublesNote: 'Ở đây bạn ghi các trận 1v1. Trận 2v2 có trong ứng dụng.',
       standings: 'Bảng xếp hạng',
       colRank: 'Hạng',
@@ -336,7 +336,7 @@ export const vi: SiteContent = {
       colRating: 'ELO',
       colRecord: 'T-B',
       colRecordDraw: 'T-H-B',
-      colLast: 'Gần nhất',
+      colLast: 'Thay đổi',
       history: 'Lịch sử trận đấu',
       historyShowing: 'Hiển thị {shown} trận gần nhất trong tổng số {total} trận.',
       beat: '{winner} đã đánh bại {loser}',
@@ -344,7 +344,7 @@ export const vi: SiteContent = {
       undo: 'Hoàn tác trận gần nhất',
       noMatches: 'Chưa có trận nào.',
       data: 'Chuyển hoặc xóa bảng xếp hạng',
-      dataHint: 'Tệp xuất ra là một tệp dữ liệu. Hãy nhập tệp đó tại đây, trên cùng trình duyệt hoặc một trình duyệt khác, để lấy lại bảng xếp hạng.',
+      dataHint: 'Hãy xuất bảng xếp hạng ra tệp để lưu lại. Nhập tệp đó tại đây, trên cùng trình duyệt hoặc một trình duyệt khác, để lấy lại bảng xếp hạng.',
       exportFile: 'Xuất',
       importFile: 'Nhập',
       clear: 'Xóa toàn bộ',
@@ -354,7 +354,7 @@ export const vi: SiteContent = {
       yesReplace: 'Có, thay thế',
       importErrors: {
         notJson: 'Không đọc được tệp. Hãy chọn một tệp được xuất từ trang này.',
-        tooLarge: 'Tệp quá lớn, không thể là bảng xếp hạng xuất từ trang này.',
+        tooLarge: 'Tệp quá lớn nên không thể nhập.',
         wrongFormat: 'Đây không phải là bảng xếp hạng được xuất từ trang này.',
         wrongVersion: 'Tệp được tạo bằng một phiên bản khác nên không đọc được ở đây.',
         tooMany: 'Tệp có nhiều người chơi hoặc trận đấu hơn mức bảng xếp hạng chứa được.',
@@ -363,7 +363,7 @@ export const vi: SiteContent = {
     },
     local: {
       h2: 'Bảng xếp hạng chỉ nằm trong trình duyệt của bạn',
-      body: 'Mọi thứ được lưu trên thiết bị này. Không có gì được gửi đi đâu cả, và không ai khác nhìn thấy bảng xếp hạng. Nếu bạn xóa dữ liệu trình duyệt, bảng xếp hạng sẽ biến mất. Hãy xuất ra tệp nếu bạn muốn giữ lại hoặc chuyển sang nơi khác.',
+      body: 'Mọi thứ được lưu trên thiết bị này. Bảng xếp hạng không được gửi đi đâu cả, và không ai khác nhìn thấy nó. Nếu bạn xóa dữ liệu trình duyệt, bảng xếp hạng sẽ biến mất. Hãy xuất ra tệp nếu bạn muốn giữ lại hoặc chuyển sang nơi khác.',
     },
     app: {
       h2: 'Trong ứng dụng, bảng xếp hạng nằm trên đám mây',
@@ -385,7 +385,7 @@ export const vi: SiteContent = {
         },
         {
           q: 'Tôi có thể chia sẻ bảng xếp hạng với người khác không?',
-          a: 'Bạn có thể xuất bảng xếp hạng thành một tệp rồi gửi đi. Người nhận nhập tệp đó tại đây và có một bản sao. Sau đó, các bản sao không đồng bộ với nhau. Nếu nhiều người cần ghi chung một bảng, ứng dụng mới là lựa chọn phù hợp.',
+          a: 'Bạn có thể xuất bảng xếp hạng thành một tệp rồi gửi đi. Người nhận nhập tệp đó tại đây và có một bản sao. Các bản sao không tự cập nhật lẫn nhau. Nếu nhiều người cần ghi chung một bảng, ứng dụng mới là lựa chọn phù hợp.',
         },
         {
           q: 'Cách tính có giống ứng dụng không?',
@@ -443,11 +443,11 @@ export const vi: SiteContent = {
             },
             {
               title: 'Mời người chơi',
-              body: 'Chia sẻ liên kết hoặc mã QR. Bạn cũng có thể in poster QR rồi dán cạnh bàn bóng.',
+              body: 'Chia sẻ liên kết hoặc mã QR. Bạn cũng có thể in poster có mã QR rồi dán cạnh bàn bóng.',
             },
             {
               title: 'Ghi kết quả',
-              body: 'Chọn hai người chơi rồi chạm vào người thắng. Thứ hạng cập nhật ngay, và ai cũng thấy trên điện thoại của mình.',
+              body: 'Chọn hai người chơi rồi đánh dấu người thắng. Thứ hạng cập nhật ngay, và ai cũng thấy trên điện thoại của mình.',
             },
           ],
         },
@@ -462,7 +462,7 @@ export const vi: SiteContent = {
           {
             h2: 'Ở công ty',
             body: [
-              'Dán poster QR cạnh bàn bóng là đồng nghiệp tự vào bảng xếp hạng, không cần ai quản lý danh sách. Một trận trong giờ nghỉ trưa mất năm phút, còn ghi kết quả chỉ mất năm giây.',
+              'Dán poster có mã QR cạnh bàn bóng là đồng nghiệp tự tham gia bảng xếp hạng, không cần ai quản lý danh sách. Một trận trong giờ nghỉ trưa mất năm phút, còn ghi kết quả chỉ mất năm giây.',
               'Mỗi bảng xếp hạng có cuộc trò chuyện riêng, và bạn có thể nhận thông báo khi có người vượt qua bạn.',
             ],
           },
@@ -477,7 +477,7 @@ export const vi: SiteContent = {
         faq: [
           {
             q: 'Có mất phí không?',
-            a: 'Ứng dụng sử dụng miễn phí, không quảng cáo. Bạn có thể ghi trận đấu không giới hạn, tạo một bảng xếp hạng trực tuyến của riêng mình và tham gia bao nhiêu bảng khác tùy thích. Premium là tùy chọn, có thêm biểu đồ diễn biến ELO, thống kê theo từng đối thủ và nhiều tính năng khác.',
+            a: 'Ứng dụng dùng miễn phí, không có quảng cáo. Bạn có thể ghi trận đấu không giới hạn, tạo một bảng xếp hạng trực tuyến của riêng mình và tham gia bao nhiêu bảng khác tùy thích. Premium là tùy chọn, có thêm biểu đồ diễn biến ELO, thống kê theo từng đối thủ và nhiều tính năng khác.',
           },
           {
             q: 'Mọi người có phải tải ứng dụng không?',
@@ -496,7 +496,7 @@ export const vi: SiteContent = {
 
       foosball: {
         meta: {
-          title: 'Ứng dụng xếp hạng bi lắc cho công ty và CLB',
+          title: 'Ứng dụng xếp hạng bi lắc (banh bàn) cho công ty',
           description:
             'Tạo bảng xếp hạng ELO cho bi lắc (banh bàn). Ghi kết quả trong vài giây, cả 1v1 và 2v2, thoải mái đổi đồng đội, và xem ai chơi hay nhất.',
         },
@@ -515,7 +515,7 @@ export const vi: SiteContent = {
             },
             {
               title: 'Đủ nhanh cho giờ giải lao',
-              body: 'Chọn người chơi rồi chạm vào đội thắng. Chỉ mất vài giây, nên trận nào cũng được ghi lại.',
+              body: 'Chọn người chơi rồi đánh dấu đội thắng. Chỉ mất vài giây.',
             },
           ],
         },
@@ -523,8 +523,8 @@ export const vi: SiteContent = {
           h2: 'Cách bắt đầu',
           items: [
             { title: 'Tạo bảng xếp hạng', body: 'Chọn môn Bi lắc và bật 2v2. Thêm mọi người làm người chơi khách, hoặc mời họ tham gia.' },
-            { title: 'Dán mã QR', body: 'In poster QR rồi dán cạnh bàn, người chơi mới quét là vào ngay bảng xếp hạng.' },
-            { title: 'Ghi kết quả', body: 'Chọn bốn người chơi rồi chạm vào đội thắng. Thứ hạng cập nhật ngay, và ai cũng thấy trên điện thoại của mình.' },
+            { title: 'Dán mã QR', body: 'In poster có mã QR rồi dán cạnh bàn, người chơi mới quét là vào ngay bảng xếp hạng.' },
+            { title: 'Ghi kết quả', body: 'Chọn bốn người chơi rồi đánh dấu đội thắng. Thứ hạng cập nhật ngay, và ai cũng thấy trên điện thoại của mình.' },
           ],
         },
         sections: [
@@ -546,7 +546,7 @@ export const vi: SiteContent = {
           },
           {
             q: 'Có mất phí không?',
-            a: 'Ứng dụng sử dụng miễn phí, không quảng cáo. Premium là tùy chọn, có thêm biểu đồ diễn biến ELO, báo cáo và nhiều tính năng khác.',
+            a: 'Ứng dụng dùng miễn phí, không có quảng cáo. Premium là tùy chọn, có thêm biểu đồ diễn biến ELO, báo cáo và nhiều tính năng khác.',
           },
         ],
       },
@@ -580,8 +580,8 @@ export const vi: SiteContent = {
           h2: 'Cách bắt đầu',
           items: [
             { title: 'Tạo bảng xếp hạng', body: 'Chọn môn Phi tiêu và đặt tên cho bảng. Thêm mọi người làm người chơi khách, hoặc mời họ tham gia.' },
-            { title: 'Mời người chơi', body: 'Chia sẻ liên kết hoặc mã QR, hoặc dán poster QR cạnh bảng phi tiêu.' },
-            { title: 'Ghi kết quả', body: 'Chọn hai người chơi rồi chạm vào người thắng. Thứ hạng cập nhật ngay, và ai cũng thấy trên điện thoại của mình.' },
+            { title: 'Mời người chơi', body: 'Chia sẻ liên kết hoặc mã QR, hoặc dán poster có mã QR cạnh bảng phi tiêu.' },
+            { title: 'Ghi kết quả', body: 'Chọn hai người chơi rồi đánh dấu người thắng. Thứ hạng cập nhật ngay, và ai cũng thấy trên điện thoại của mình.' },
           ],
         },
         sections: [
@@ -603,7 +603,7 @@ export const vi: SiteContent = {
           },
           {
             q: 'Có mất phí không?',
-            a: 'Ứng dụng sử dụng miễn phí, không quảng cáo. Premium là tùy chọn.',
+            a: 'Ứng dụng dùng miễn phí, không có quảng cáo. Premium là tùy chọn.',
           },
         ],
       },
@@ -615,7 +615,7 @@ export const vi: SiteContent = {
             'Tạo bảng xếp hạng ELO cho bida (bi-a) ở câu lạc bộ, quán bida hay công ty. Ghi ai thắng trong vài giây và xem ai đánh hay nhất.',
         },
         headline: { pre: 'Bảng xếp hạng', big: 'bida', post: '' },
-        lead: 'Với ELO Rankings, hội bida của bạn có một bảng xếp hạng chung trên đám mây, dù các bạn chơi 8 bi, 9 bi hay snooker. Khi có người ghi kết quả một trận, bảng được cập nhật theo thời gian thực cho mọi người.',
+        lead: 'Với ELO Rankings, hội bida của bạn có một bảng xếp hạng chung trên đám mây, dù các bạn chơi 8 bi, 9 bi, 3 băng hay snooker. Khi có người ghi kết quả một trận, bảng được cập nhật theo thời gian thực cho mọi người.',
         why: {
           h2: 'Vì sao ELO hợp với bida',
           items: [
@@ -624,8 +624,8 @@ export const vi: SiteContent = {
               body: 'Thắng một người xếp hạng cao được nhiều điểm. Thắng một người xếp hạng thấp được ít điểm.',
             },
             {
-              title: 'Hợp với mọi thể loại',
-              body: 'ELO chỉ cần biết ai thắng. Các bạn có thể tạo mỗi thể loại một bảng xếp hạng, hoặc dùng chung một bảng cho tất cả.',
+              title: 'Hợp với mọi thể thức',
+              body: 'ELO chỉ cần biết ai thắng. Các bạn có thể tạo mỗi thể thức một bảng xếp hạng, hoặc dùng chung một bảng cho tất cả.',
             },
             {
               title: 'Vắng vài buổi cũng không sao',
@@ -637,8 +637,8 @@ export const vi: SiteContent = {
           h2: 'Cách bắt đầu',
           items: [
             { title: 'Tạo bảng xếp hạng', body: 'Chọn môn Bi-a hoặc Bi-a lỗ và đặt tên cho bảng. Thêm mọi người làm người chơi khách, hoặc mời họ tham gia.' },
-            { title: 'Mời người chơi', body: 'Chia sẻ liên kết hoặc mã QR, hoặc dán poster QR cạnh bàn bida.' },
-            { title: 'Ghi kết quả', body: 'Chọn hai người chơi rồi chạm vào người thắng. Thứ hạng cập nhật ngay, và ai cũng thấy trên điện thoại của mình.' },
+            { title: 'Mời người chơi', body: 'Chia sẻ liên kết hoặc mã QR, hoặc dán poster có mã QR cạnh bàn bida.' },
+            { title: 'Ghi kết quả', body: 'Chọn hai người chơi rồi đánh dấu người thắng. Thứ hạng cập nhật ngay, và ai cũng thấy trên điện thoại của mình.' },
           ],
         },
         sections: [
@@ -660,7 +660,7 @@ export const vi: SiteContent = {
           },
           {
             q: 'Có mất phí không?',
-            a: 'Ứng dụng sử dụng miễn phí, không quảng cáo. Premium là tùy chọn.',
+            a: 'Ứng dụng dùng miễn phí, không có quảng cáo. Premium là tùy chọn.',
           },
         ],
       },

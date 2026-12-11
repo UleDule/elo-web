@@ -31,7 +31,7 @@ export const sq: SiteContent = {
     learn: {
       heading: 'Mëso më shumë',
       eloTitle: 'Si funksionon vlerësimi ELO',
-      eloBody: "Si llogaritet ELO, figura që mund t'i provosh vetë dhe një kalkulator për ndeshjet e tua.",
+      eloBody: "Shiko si llogaritet ELO, provo vetë figurat dhe përdor kalkulatorin për ndeshjet e tua.",
       sportsHeading: 'ELO Rankings për sportin tënd',
     },
     footer: {
@@ -52,7 +52,7 @@ export const sq: SiteContent = {
     meta: {
       title: 'Çfarë është vlerësimi ELO? Shpjegim dhe kalkulator',
       description:
-        'Vlerësimi ELO tregon sa i mirë është një lojtar në krahasim me të tjerët. Shiko si lëvizin pikët, çfarë bën K-faktori dhe nga vjen sistemi. Me kalkulator.',
+        'Vlerësimi ELO tregon sa i mirë është një lojtar në krahasim me të tjerët. Shiko si ndryshojnë pikët, çfarë bën K-faktori dhe nga vjen. Provo kalkulatorin.',
     },
     headline: { pre: 'Vlerësimi ELO', big: 'i shpjeguar', post: '' },
     lead: 'Vlerësimi ELO është një numër që tregon sa i mirë është një lojtar në krahasim me të tjerët. Llogaritet duke parë kë mposht dhe ndaj kujt humb, jo vetëm sa shpesh fiton.',
@@ -71,7 +71,7 @@ export const sq: SiteContent = {
         },
         {
           title: 'Kush është favorit',
-          body: 'Diferenca mes dy vlerësimeve është një parashikim. Me 100 pikë më shumë se kundërshtari, pritet të fitosh rreth dy nga tri ndeshje.',
+          body: 'Diferenca mes dy vlerësimeve lejon të parashikohet rezultati. Me 100 pikë më shumë se kundërshtari, pritet të fitosh rreth dy nga tri ndeshje.',
         },
         {
           title: 'Kush duhet të ndeshet me kë',
@@ -81,10 +81,10 @@ export const sq: SiteContent = {
       note: 'Numri vlen vetëm brenda grupit ku është llogaritur. 1200 në ping pong në punë dhe 1200 në shah nuk mund të krahasohen.',
     },
     how: {
-      h2: 'Si lëvizin pikët',
+      h2: 'Si ndryshojnë pikët',
       body: [
-        'Pas çdo ndeshjeje, rezultati krahasohet me parashikimin. Fituesi merr pikë, dhe humbësi jep po aq. Nëse favoriti bëri atë që pritej, lëvizin pak pikë. Nëse fitoi ai që është më poshtë në renditje, lëvizin shumë.',
-        'Kështu numri korrigjohet vetë. Nëse vlerësimi yt është tepër i ulët, fiton më shpesh nga sa pritet dhe ngjitesh. Nëse është tepër i lartë, humb pikë. Sa më shumë ndeshje të luani, aq më afër vendit që i takon shkon secili.',
+        'Pas çdo ndeshjeje, rezultati krahasohet me parashikimin. Fituesi merr pikë dhe humbësi humbet po aq. Nëse fiton favoriti, siç pritej, ndryshimi është i vogël. Nëse fiton lojtari me vlerësim më të ulët, ndryshimi është i madh.',
+        'Kështu vlerësimi korrigjohet vetë. Nëse vlerësimi yt është tepër i ulët, fiton më shpesh nga sa pritet dhe ngjitesh. Nëse është tepër i lartë, humb pikë. Sa më shumë ndeshje të luani, aq më mirë e tregon vlerësimi nivelin e secilit.',
       ],
     },
     formula: {
@@ -96,27 +96,27 @@ export const sq: SiteContent = {
       updated: 'vlerësimi i ri = vlerësimi i vjetër + K × (rezultati − E)',
       legend: [
         'Rezultati është 1 për fitore, 0,5 për barazim dhe 0 për humbje.',
-        'E është një numër mes 0 dhe 1. Nëse E është 0,64, pritet të marrësh 64 për qind të pikëve.',
-        'K është K-faktori. Ai përcakton sa pikë mund të lëvizë një ndeshje e vetme.',
-        '400 është një shkallë fikse: me 400 pikë më shumë se kundërshtari, pritet të fitosh rreth dhjetë nga njëmbëdhjetë ndeshje.',
+        'E është një numër mes 0 dhe 1. Nëse E është 0,64, pritet të marrësh mesatarisht 0,64 pikë për ndeshje.',
+        'K është K-faktori. Ai përcakton sa mund të ndryshojë vlerësimi në një ndeshje të vetme.',
+        '400 është një konstante e formulës: me 400 pikë më shumë se kundërshtari, pritet të fitosh rreth dhjetë nga njëmbëdhjetë ndeshje.',
       ],
     },
     kFactor: {
       h2: 'Çfarë është K-faktori?',
       body: [
-        'K-faktori përcakton sa mund ta lëvizë vlerësimin një ndeshje e vetme. Me K të lartë, vlerësimi ngjitet dhe bie shpejt. Me K të ulët, renditja është më e qetë dhe duhen më shumë ndeshje që të ndryshojë.',
-        'Cili K ju përshtatet varet nga sa shpesh luani. Në shahun e nivelit të lartë K-faktori është 10, prandaj vlerësimi i më të mirëve lëviz ngadalë.',
+        'K-faktori përcakton sa mund ta ndryshojë vlerësimin një ndeshje e vetme. Me K të lartë, vlerësimi ngjitet dhe bie shpejt. Me K të ulët, renditja është më e qëndrueshme dhe duhen më shumë ndeshje që të ndryshojë.',
+        'Cili K ju përshtatet varet nga sa shpesh luani. Në shahun e nivelit të lartë K-faktori është 10, prandaj vlerësimi i më të mirëve ndryshon ngadalë.',
       ],
-      equalLabel: 'Fitorja kundër një lojtari po aq të mirë jep',
+      equalLabel: 'Fitorja kundër një lojtari me të njëjtin vlerësim jep',
       rows: [
         { name: 'I ngadaltë', k: 16, fits: 'Për grupe që luajnë shumë dhe duan një renditje të qëndrueshme.' },
         { name: 'Normal', k: 32, fits: 'Zgjedhja e zakonshme. I përshtatet shumicës.' },
-        { name: 'I shpejtë', k: 64, fits: 'Për grupe që luajnë rrallë, ose që duan që çdo ndeshje të ndihet.' },
+        { name: 'I shpejtë', k: 64, fits: 'Për grupe që luajnë rrallë, ose që duan ndryshime më të mëdha pas çdo ndeshjeje.' },
       ],
     },
     calculator: {
       h2: 'Kalkulatori ELO',
-      intro: 'Shkruaj dy vlerësime, zgjidh rezultatin dhe K-faktorin, dhe shiko sa pikë lëviz ndeshja.',
+      intro: 'Shkruaj dy vlerësime, zgjidh rezultatin dhe K-faktorin, dhe shiko sa ndryshojnë pikët.',
       playerA: 'Lojtari A',
       playerB: 'Lojtari B',
       rating: 'Vlerësimi',
@@ -136,22 +136,22 @@ export const sq: SiteContent = {
       items: [
         {
           h3: 'ELO fillestar',
-          body: 'Të gjithë fillojnë nga i njëjti numër, për shembull 1000. Vetë numri nuk do të thotë asgjë. Ajo që ka rëndësi është diferenca mes lojtarëve. Një lojtar i ri që është i mirë ngjitet shpejt, sepse fitoret kundër lojtarëve më lart në renditje japin shumë pikë.',
+          body: 'Të gjithë fillojnë nga i njëjti numër, për shembull 1000. Vetë numri nuk do të thotë asgjë. Ajo që ka rëndësi është diferenca mes lojtarëve. Një lojtar i fortë që sapo ka ardhur ngjitet shpejt, sepse fitoret kundër lojtarëve më lart në renditje japin shumë pikë.',
         },
         {
           h3: 'Barazimi',
-          body: 'Barazimi vlen sa gjysmë fitoreje për të dy. Nëse lojtarët kanë vlerësim të njëjtë, nuk lëviz asnjë pikë. Nëse njëri është më lart në renditje, pak pikë kalojnë te tjetri.',
+          body: 'Barazimi vlen sa gjysmë fitoreje për të dy. Nëse lojtarët kanë vlerësim të njëjtë, pikët nuk ndryshojnë. Nëse njëri ka vlerësim më të lartë, tjetri fiton disa pikë.',
         },
         {
           h3: 'Doubles',
-          body: 'Një mënyrë e zakonshme për të llogaritur Doubles (çifte) është të merret mesatarja e vlerësimeve të secilit ekip dhe dy mesataret të ndeshen sikur të ishin dy lojtarë. Të dy lojtarët e ekipit marrin të njëjtin ndryshim, por secili vazhdon të ketë vlerësimin e vet. Prandaj mund ta ndërroni partnerin nga ndeshja në ndeshje.',
+          body: 'Një mënyrë e zakonshme për të llogaritur Doubles (çifte) është të merret mesatarja e vlerësimeve të secilit ekip dhe ndeshja të llogaritet sikur të ndesheshin dy lojtarë me këto mesatare. Të dy lojtarët e ekipit fitojnë ose humbasin po aq pikë, por secili vazhdon të ketë vlerësimin e vet. Prandaj mund ta ndërroni partnerin nga ndeshja në ndeshje.',
         },
       ],
     },
     history: {
       h2: 'Nga vjen ELO?',
       intro: [
-        'ELO nuk është shkurtim, por mbiemër. Arpad Elo lindi në Hungari në vitin 1903 dhe u shpërngul në SHBA me prindërit kur ishte fëmijë. Ai ishte profesor i fizikës në Universitetin Marquette në Milwaukee nga viti 1926 deri në 1969, dhe njëkohësisht një nga shahistët më të fortë të shtetit Wisconsin: e fitoi kampionatin e shtetit tetë herë.',
+        'ELO nuk është shkurtesë, por mbiemër. Arpad Elo lindi në Hungari në vitin 1903 dhe u shpërngul në SHBA me prindërit kur ishte fëmijë. Ai jepte mësim fizike në Universitetin Marquette në Milwaukee nga viti 1926 deri në 1969 dhe ishte njëkohësisht një nga shahistët më të fortë të shtetit Wisconsin: e fitoi kampionatin e shtetit tetë herë.',
         'Federata amerikane e shahut kishte tashmë një sistem pikësh, por ai ndonjëherë nxirrte numra që shumëkujt i dukeshin çorientues. Elo krijoi një të ri, të mbështetur në statistikë, ku diferenca mes dy numrave tregon sa shpesh pritet që njëri ta mposhtë tjetrin.',
       ],
       duelPhoto: {
@@ -196,7 +196,7 @@ export const sq: SiteContent = {
         },
         {
           q: 'A është ELO njësoj si tabela e një kampionati?',
-          a: 'Jo. Tabela e kampionatit numëron fitoret. ELO merr parasysh kë ke mposhtur, prandaj një fitore kundër më të mirit vlen shumë më tepër se një fitore kundër të fundit në renditje.',
+          a: 'Jo. Në tabelën e një kampionati çdo fitore vlen njësoj. ELO merr parasysh kë ke mposhtur, prandaj një fitore kundër më të mirit vlen shumë më tepër se një fitore kundër të fundit në renditje.',
         },
       ],
     },
@@ -209,7 +209,7 @@ export const sq: SiteContent = {
         'K-faktorin e zgjedh për çdo tabelë: I ngadaltë, Normal ose I shpejtë.',
         'Ndryshimi rrumbullakohet në pikë të plota.',
         'Ti vendos nëse lejohen barazimet.',
-        'Doubles llogariten me mesataren e secilit ekip.',
+        'Doubles llogariten me mesataren e vlerësimeve të secilit ekip.',
         'Kalkulatori në këtë faqe llogarit në të njëjtën mënyrë.',
       ],
     },
@@ -220,20 +220,20 @@ export const sq: SiteContent = {
       duel: {
         eyebrow: 'Provoje vetë',
         prompt: 'Kush fiton? Shtyp njërin prej tyre.',
-        again: 'Shtyp disa herë dhe shiko si lëvizin shanset.',
+        again: 'Shtyp disa herë dhe shiko si ndryshojnë shanset.',
         kLabel: 'K-faktor 32',
         asExpected: 'Siç pritej. Lëvizin pak pikë.',
         upset: 'Një surprizë. Lëvizin shumë pikë.',
-        even: 'Të barabartë para ndeshjes. Lëviz rreth gjysma e K-faktorit.',
+        even: 'Të barabartë para ndeshjes. Fituesi merr rreth gjysmën e K-faktorit.',
         reset: 'Fillo nga e para',
       },
       curve: {
         title: 'Nga diferenca e vlerësimeve te shanset për fitore',
-        caption: 'Lëviz rrëshqitësin dhe shiko si e ndryshon diferenca e vlerësimeve shansin për fitore. Pikët janë llogaritur me K-faktor 32.',
+        caption: 'Lëviz rrëshqitësin dhe shiko si e ndryshon diferenca e vlerësimeve shansin për fitore. Pikët llogariten me K-faktor 32.',
         slider: 'Diferenca e vlerësimeve',
         above: 'Ke {n} pikë më shumë se kundërshtari',
         below: 'Ke {n} pikë më pak se kundërshtari',
-        equal: 'Keni vlerësim të njëjtë',
+        equal: 'Ke të njëjtin vlerësim si kundërshtari',
       },
       kChart: {
         title: 'Të njëjtat dhjetë ndeshje, tre K-faktorë',
@@ -243,8 +243,8 @@ export const sq: SiteContent = {
         start: 'Fillimi',
       },
       doubles: {
-        title: 'Si llogaritet një ndeshje Doubles',
-        caption: 'Mesataret ndeshen si dy lojtarë. Të dy lojtarët e ekipit marrin të njëjtin ndryshim në vlerësimin e vet.',
+        title: 'Si llogaritet një ndeshje në çifte',
+        caption: 'Ndeshja llogaritet sikur të ndesheshin dy lojtarë me këto mesatare. Të dy lojtarët e ekipit fitojnë ose humbasin po aq pikë në vlerësimin e vet.',
         teamA: 'Ekipi A',
         teamB: 'Ekipi B',
         average: 'Mesatarja',
@@ -258,9 +258,9 @@ export const sq: SiteContent = {
         },
         {
           year: '1970',
-          text: 'Federata ndërkombëtare e shahut bën të njëjtën gjë. Për shumë vite, Elo i llogarit numrat vetë.',
+          text: 'Edhe Federata ndërkombëtare e shahut e miraton sistemin. Për shumë vite, Elo i llogarit vetë vlerësimet.',
         },
-        { year: 'Sot', text: 'Numri përdoret në sporte dhe lojëra në mbarë botën, nga shahu dhe futbolli deri tek e-sporti.' },
+        { year: 'Sot', text: 'Sistemi përdoret në sporte dhe lojëra në mbarë botën, nga shahu dhe futbolli deri tek e-sporti.' },
       ],
       ladder: {
         title: 'Pika e referimit në shah',
@@ -270,7 +270,7 @@ export const sq: SiteContent = {
         im: 'Mjeshtër Ndërkombëtar',
         fm: 'Mjeshtër FIDE',
         cm: 'Kandidat Mjeshtër',
-        note: 'Titujt Mjeshtër i Madh dhe Mjeshtër Ndërkombëtar kërkojnë edhe rezultate të forta në turne.',
+        note: 'Titujt Mjeshtër i Madh dhe Mjeshtër Ndërkombëtar kërkojnë edhe norma në turne.',
       },
     },
   },
@@ -292,7 +292,7 @@ export const sq: SiteContent = {
     ui: {
       loading: 'Po ngarkohet lista…',
       unnamed: 'Pa emër',
-      emptyTitle: 'Fillo një listë',
+      emptyTitle: 'Krijo një listë',
       emptyBody: 'Shto të paktën dy lojtarë, pastaj mund të regjistrosh ndeshjen e parë. Të gjithë fillojnë nga 1000.',
       editHeading: 'Modifiko listën',
       settings: 'Cilësimet',
@@ -314,7 +314,7 @@ export const sq: SiteContent = {
       errEmpty: 'Shkruaj një emër.',
       errTooLong: 'Emri mund të ketë më së shumti 30 karaktere.',
       errDuplicate: 'Ekziston tashmë një lojtar me këtë emër.',
-      errFull: 'Lista ka vend për 100 lojtarë.',
+      errFull: 'Lista është plot. Ka vend për 100 lojtarë.',
       newMatch: 'Ndeshje e re',
       registerMatch: 'Regjistro ndeshje',
       playerA: 'Lojtari A',
@@ -326,7 +326,7 @@ export const sq: SiteContent = {
       confirmMatch: 'Regjistro ndeshjen',
       needTwoPlayers: 'Shto të paktën dy lojtarë për të regjistruar një ndeshje.',
       pickTwo: 'Zgjidh dy lojtarë dhe shëno kush fitoi. Ndryshimin e sheh para se ta konfirmosh.',
-      matchesFull: 'Lista ka vend për 2000 ndeshje.',
+      matchesFull: 'Lista është plot. Ka vend për 2000 ndeshje.',
       doublesNote: 'Këtu regjistrohen vetëm Singles. Doubles i gjen në aplikacion.',
       standings: 'Tabela',
       colRank: 'Nr.',
@@ -334,7 +334,7 @@ export const sq: SiteContent = {
       colRating: 'ELO',
       colRecord: 'F-H',
       colRecordDraw: 'F-B-H',
-      colLast: 'Së fundi',
+      colLast: 'Ndryshimi',
       history: 'Historiku i ndeshjeve',
       historyShowing: 'Ndeshjet e fundit: {shown} nga {total}.',
       beat: '{winner} mposhti {loser}',
@@ -342,7 +342,7 @@ export const sq: SiteContent = {
       undo: 'Zhbëj ndeshjen e fundit',
       noMatches: 'Ende pa ndeshje.',
       data: 'Zhvendos ose zbraz listën',
-      dataHint: 'Eksporti është një skedar të dhënash. Importoje këtu, në të njëjtin shfletues ose në një tjetër, për ta rikthyer listën.',
+      dataHint: 'Eksportoje listën në një skedar për ta ruajtur. Importoje skedarin këtu, në të njëjtin shfletues ose në një tjetër, për ta rikthyer listën.',
       exportFile: 'Eksporto',
       importFile: 'Importo',
       clear: 'Zbraz listën',
@@ -352,7 +352,7 @@ export const sq: SiteContent = {
       yesReplace: 'Po, zëvendësoje',
       importErrors: {
         notJson: 'Skedari nuk u lexua dot. Zgjidh një skedar të eksportuar nga kjo faqe.',
-        tooLarge: 'Skedari është tepër i madh për të qenë një listë nga kjo faqe.',
+        tooLarge: 'Skedari është tepër i madh për t\'u importuar.',
         wrongFormat: 'Kjo nuk është një listë e eksportuar nga kjo faqe.',
         wrongVersion: 'Skedari është krijuar me një version tjetër dhe nuk mund të lexohet këtu.',
         tooMany: 'Skedari ka më shumë lojtarë ose ndeshje sesa nxë lista.',
@@ -361,7 +361,7 @@ export const sq: SiteContent = {
     },
     local: {
       h2: 'Lista gjendet vetëm në shfletuesin tënd',
-      body: 'Gjithçka ruhet në këtë pajisje. Asgjë nuk dërgohet askund, dhe askush tjetër nuk e sheh listën. Nëse i fshin të dhënat e shfletuesit, lista zhduket. Eksportoje listën nëse dëshiron ta ruash ose ta zhvendosësh.',
+      body: 'Gjithçka ruhet në këtë pajisje. Lista nuk dërgohet askund dhe askush tjetër nuk e sheh. Nëse i fshin të dhënat e shfletuesit, lista zhduket. Eksportoje listën nëse dëshiron ta ruash ose ta zhvendosësh.',
     },
     app: {
       h2: 'Në aplikacion, lista është në cloud',
@@ -369,7 +369,7 @@ export const sq: SiteContent = {
       points: [
         'Secili i regjistron vetë ndeshjet e veta',
         'Fto lojtarët me një kod QR ose me një lidhje',
-        'Bisedë e veçantë për listën dhe njoftim kur dikush të kalon',
+        'Bisedë e veçantë për listën dhe njoftim kur dikush të kalon në renditje',
         'Doubles, ku çdo lojtar ka vlerësimin e vet',
         'Mund të bashkohesh me sa tabela të tjera të duash',
       ],
@@ -383,7 +383,7 @@ export const sq: SiteContent = {
         },
         {
           q: 'A mund ta ndaj listën me të tjerët?',
-          a: 'Mund ta eksportosh listën si skedar dhe ta dërgosh. Marrësi e importon skedarin këtu dhe merr një kopje. Pas kësaj, kopjet nuk janë më të lidhura me njëra-tjetrën. Nëse të njëjtën listë duhet ta mbajnë disa veta, zgjidhja është aplikacioni.',
+          a: 'Mund ta eksportosh listën si skedar dhe ta dërgosh. Marrësi e importon skedarin këtu dhe merr një kopje. Kopjet nuk e përditësojnë njëra-tjetrën. Nëse të njëjtën listë duhet ta mbajnë disa veta, zgjidhja është aplikacioni.',
         },
         {
           q: 'A llogarit njësoj si aplikacioni?',
@@ -399,7 +399,7 @@ export const sq: SiteContent = {
 
   sports: {
     labels: {
-      stepsEyebrow: 'Hapat e parë',
+      stepsEyebrow: 'Tre hapa',
       faqHeading: 'Pyetje të shpeshta',
       eloLinkTitle: 'Si funksionon vlerësimi ELO',
       eloLinkBody: 'Shpjegim, figura dhe kalkulator.',
@@ -433,7 +433,7 @@ export const sq: SiteContent = {
           ],
         },
         steps: {
-          h2: 'Si të filloni',
+          h2: 'Si të fillosh',
           items: [
             {
               title: 'Krijo një tabelë',
@@ -441,11 +441,11 @@ export const sq: SiteContent = {
             },
             {
               title: 'Fto lojtarët',
-              body: 'Ndaj një lidhje ose një kod QR. Mund të printosh edhe një poster QR dhe ta varësh pranë tavolinës.',
+              body: 'Ndaj një lidhje ose një kod QR. Mund të printosh edhe një poster me kod QR dhe ta varësh pranë tavolinës.',
             },
             {
               title: 'Regjistro ndeshjet',
-              body: 'Zgjidh dy lojtarët dhe shtyp fituesin. Renditja përditësohet menjëherë, dhe të gjithë e shohin në telefonin e tyre.',
+              body: 'Zgjidh dy lojtarët dhe shëno fituesin. Renditja përditësohet menjëherë, dhe të gjithë e shohin në telefonin e tyre.',
             },
           ],
         },
@@ -460,14 +460,14 @@ export const sq: SiteContent = {
           {
             h2: 'Në zyrë',
             body: [
-              'Var posterin QR pranë tavolinës, dhe kolegët hyjnë vetë, pa pasur nevojë që dikush të administrojë një listë. Një ndeshje në pushimin e drekës zgjat pesë minuta, kurse regjistrimi pesë sekonda.',
+              'Var posterin me kod QR pranë tavolinës dhe kolegët bashkohen vetë, pa pasur nevojë që dikush të administrojë një listë. Një ndeshje në pushimin e drekës zgjat pesë minuta, kurse regjistrimi pesë sekonda.',
               'Çdo tabelë ka bisedën e vet, dhe mund të marrësh njoftim kur dikush të kalon në renditje.',
             ],
           },
           {
             h2: 'Singles dhe Doubles',
             body: [
-              'Aplikacioni i mbështet edhe Singles, edhe Doubles në të njëjtën tabelë. Në Doubles ndeshen mesataret e vlerësimeve të secilit ekip, dhe të dy lojtarët e ekipit marrin të njëjtin ndryshim.',
+              'Aplikacioni i mbështet edhe Singles, edhe Doubles në të njëjtën tabelë. Në Doubles përdoret mesatarja e vlerësimeve të secilit ekip, dhe të dy lojtarët e ekipit fitojnë ose humbasin po aq pikë.',
               'Çdo lojtar ka vlerësimin e vet, prandaj mund ta ndërroni partnerin lirisht.',
             ],
           },
@@ -505,7 +505,7 @@ export const sq: SiteContent = {
           items: [
             {
               title: 'Doubles me vlerësime individuale',
-              body: 'Ndeshen mesataret e vlerësimeve të secilit ekip, dhe të dy lojtarët e ekipit marrin të njëjtin ndryshim. Ndërroni partnerin sa herë të doni.',
+              body: 'Llogaritja përdor mesataren e vlerësimeve të secilit ekip, dhe të dy lojtarët e ekipit fitojnë ose humbasin po aq pikë. Ndërroni partnerin sa herë të doni.',
             },
             {
               title: 'I drejtë për çdo nivel',
@@ -513,16 +513,16 @@ export const sq: SiteContent = {
             },
             {
               title: 'Mjaft i shpejtë për pushimin',
-              body: 'Zgjidh lojtarët dhe shtyp ekipin fitues. Duhen vetëm pak sekonda, prandaj regjistrimi bëhet vërtet.',
+              body: 'Zgjidh lojtarët dhe shëno ekipin fitues. Duhen vetëm pak sekonda.',
             },
           ],
         },
         steps: {
-          h2: 'Si të filloni',
+          h2: 'Si të fillosh',
           items: [
-            { title: 'Krijo një tabelë', body: 'Zgjidh Kalçetto si sport dhe aktivizo Doubles. Shtoji lojtarët si vizitorë, ose ftoji.' },
-            { title: 'Var kodin QR', body: 'Printo posterin QR dhe vare pranë tavolinës, që lojtarët e rinj të hyjnë menjëherë.' },
-            { title: 'Regjistro ndeshjet', body: 'Zgjidh katër lojtarët dhe shtyp ekipin që fitoi. Renditja përditësohet menjëherë, dhe të gjithë e shohin në telefonin e tyre.' },
+            { title: 'Krijo një tabelë', body: 'Zgjidh Kalçetto si sport dhe aktivizo Doubles. Shtoji lojtarët si vizitorë ose ftoji.' },
+            { title: 'Var kodin QR', body: 'Printo posterin me kod QR dhe vare pranë tavolinës, që lojtarët e rinj të bashkohen menjëherë.' },
+            { title: 'Regjistro ndeshjet', body: 'Zgjidh katër lojtarët dhe shëno ekipin që fitoi. Renditja përditësohet menjëherë, dhe të gjithë e shohin në telefonin e tyre.' },
           ],
         },
         sections: [
@@ -575,11 +575,11 @@ export const sq: SiteContent = {
           ],
         },
         steps: {
-          h2: 'Si të filloni',
+          h2: 'Si të fillosh',
           items: [
-            { title: 'Krijo një tabelë', body: 'Zgjidh Shigjeta si sport dhe vëri një emër tabelës. Shtoji lojtarët si vizitorë, ose ftoji.' },
-            { title: 'Fto lojtarët', body: 'Ndaj një lidhje ose një kod QR, ose var posterin QR pranë shënjestrës.' },
-            { title: 'Regjistro ndeshjet', body: 'Zgjidh dy lojtarët dhe shtyp fituesin. Renditja përditësohet menjëherë, dhe të gjithë e shohin në telefonin e tyre.' },
+            { title: 'Krijo një tabelë', body: 'Zgjidh Shigjeta si sport dhe vëri një emër tabelës. Shtoji lojtarët si vizitorë ose ftoji.' },
+            { title: 'Fto lojtarët', body: 'Ndaj një lidhje ose një kod QR, ose var posterin me kod QR pranë shënjestrës.' },
+            { title: 'Regjistro ndeshjet', body: 'Zgjidh dy lojtarët dhe shëno fituesin. Renditja përditësohet menjëherë, dhe të gjithë e shohin në telefonin e tyre.' },
           ],
         },
         sections: [
@@ -613,7 +613,7 @@ export const sq: SiteContent = {
             'Krijo një renditje ELO për bilardo në klub, në lokal ose në zyrë. Regjistro kush fitoi në pak sekonda dhe shiko kush është më i miri në tavolinë.',
         },
         headline: { pre: 'Renditje për', big: 'bilardo', post: '' },
-        lead: 'ELO Rankings i jep shoqërisë së bilardos një renditje të përbashkët në cloud, çfarëdo që të luani: 8-ball, 9-ball ose snooker. Kur dikush regjistron një ndeshje, renditja përditësohet në kohë reale te të gjithë anëtarët.',
+        lead: 'ELO Rankings i jep grupit tuaj të bilardos një renditje të përbashkët në cloud, çfarëdo që të luani: 8-ball, 9-ball ose snooker. Kur dikush regjistron një ndeshje, renditja përditësohet në kohë reale te të gjithë anëtarët.',
         why: {
           h2: 'Pse ELO është i përshtatshëm për bilardo',
           items: [
@@ -632,11 +632,11 @@ export const sq: SiteContent = {
           ],
         },
         steps: {
-          h2: 'Si të filloni',
+          h2: 'Si të fillosh',
           items: [
-            { title: 'Krijo një tabelë', body: 'Zgjidh Bilardo ose Pool si sport dhe vëri një emër tabelës. Shtoji lojtarët si vizitorë, ose ftoji.' },
-            { title: 'Fto lojtarët', body: 'Ndaj një lidhje ose një kod QR, ose var posterin QR pranë tavolinës.' },
-            { title: 'Regjistro ndeshjet', body: 'Zgjidh dy lojtarët dhe shtyp fituesin. Renditja përditësohet menjëherë, dhe të gjithë e shohin në telefonin e tyre.' },
+            { title: 'Krijo një tabelë', body: 'Zgjidh Bilardo ose Pool si sport dhe vëri një emër tabelës. Shtoji lojtarët si vizitorë ose ftoji.' },
+            { title: 'Fto lojtarët', body: 'Ndaj një lidhje ose një kod QR, ose var posterin me kod QR pranë tavolinës.' },
+            { title: 'Regjistro ndeshjet', body: 'Zgjidh dy lojtarët dhe shëno fituesin. Renditja përditësohet menjëherë, dhe të gjithë e shohin në telefonin e tyre.' },
           ],
         },
         sections: [
