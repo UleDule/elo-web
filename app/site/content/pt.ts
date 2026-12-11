@@ -1,7 +1,7 @@
 // Portugisisk (Brasil) speiling av nb.ts (master). Terminologi som i appen (lib/l10n/app_pt.arb):
 // placar (scoreboard), ranking (rangering), partida (kamp), ELO om selve tallet ("seu ELO",
 // "ELO inicial"), K-Factor Lento/Normal/Rápido, simples og duplas, empate, time (lag i doubles),
-// jogador convidado, pôster QR, na nuvem, você-form (vocês om gruppa).
+// jogador convidado, pôster com o QR Code, na nuvem, você-form (vocês om gruppa).
 // Søkeordene i titlene: "rating ELO" er det innarbeidede navnet på systemet, "sinuca" er
 // hverdagsordet for biljard i Brasil, og "pebolim" (appens navn) står i tittelen mens "totó"
 // nevnes én gang i ingressen.
@@ -33,7 +33,7 @@ export const pt: SiteContent = {
     learn: {
       heading: 'Saiba mais',
       eloTitle: 'Como funciona o rating ELO',
-      eloBody: 'Como o ELO é calculado, gráficos para você testar e uma calculadora para suas partidas.',
+      eloBody: 'Veja como o ELO é calculado, teste os gráficos e use a calculadora nas suas partidas.',
       sportsHeading: 'ELO Rankings para o seu esporte',
     },
     footer: {
@@ -54,7 +54,7 @@ export const pt: SiteContent = {
     meta: {
       title: 'O que é rating ELO? Explicação e calculadora',
       description:
-        'O rating ELO mostra o nível de um jogador em relação aos outros. Entenda como os pontos mudam de mãos, o K-Factor e a origem do sistema, e teste a calculadora.',
+        'O rating ELO mostra o nível de um jogador em relação aos outros. Entenda como se ganham e perdem pontos, o K-Factor e a origem do sistema. Teste a calculadora.',
     },
     headline: { pre: 'Rating ELO', big: 'explicado', post: '' },
     lead: 'O rating ELO, ou simplesmente ELO, é um número que mostra o nível de um jogador em relação aos outros. Ele leva em conta de quem você ganha e para quem você perde, e não só quantas vezes você ganha.',
@@ -73,7 +73,7 @@ export const pt: SiteContent = {
         },
         {
           title: 'Quem é o favorito',
-          body: 'A diferença de ELO entre dois jogadores é uma previsão. Com 100 pontos a mais que o adversário, o esperado é que você vença cerca de duas em cada três partidas.',
+          body: 'A diferença de ELO entre dois jogadores permite prever o resultado. Com 100 pontos a mais que o adversário, o esperado é que você vença cerca de duas em cada três partidas.',
         },
         {
           title: 'Quem deve se enfrentar',
@@ -83,10 +83,10 @@ export const pt: SiteContent = {
       note: 'O número só vale dentro do grupo em que foi calculado. Não dá para comparar 1200 no pingue-pongue do trabalho com 1200 no xadrez.',
     },
     how: {
-      h2: 'Como os pontos mudam de mãos',
+      h2: 'Como se ganham e perdem pontos',
       body: [
-        'Depois de cada partida, o resultado é comparado com a previsão. O vencedor ganha pontos, e o perdedor perde a mesma quantidade. Se o favorito fez o que se esperava, poucos pontos mudam de mãos. Se quem venceu foi o jogador de ELO mais baixo, são muitos.',
-        'É assim que o número se corrige sozinho. Se o seu ELO está baixo demais, você vence mais do que o esperado e sobe. Se está alto demais, você perde pontos. Quanto mais partidas vocês jogam, mais perto cada um fica de onde deveria estar.',
+        'Depois de cada partida, o resultado é comparado com a previsão. O vencedor ganha pontos, e o perdedor perde a mesma quantidade. Se o favorito vence, como se esperava, a variação é pequena. Se vence o jogador de ELO mais baixo, a variação é grande.',
+        'É assim que o ELO se corrige sozinho. Se o seu ELO está baixo demais, você vence mais do que o esperado e sobe. Se está alto demais, você perde pontos. Quanto mais partidas vocês jogam, melhor o ELO mostra o nível de cada um.',
       ],
     },
     formula: {
@@ -98,7 +98,7 @@ export const pt: SiteContent = {
       updated: 'novo ELO = ELO antigo + K × (resultado − E)',
       legend: [
         'O resultado vale 1 para vitória, 0,5 para empate e 0 para derrota.',
-        'E é um número entre 0 e 1. Se E é 0,64, o esperado é que você fique com 64% dos pontos.',
+        'E é um número entre 0 e 1. Se E é 0,64, o esperado é que você faça, em média, 0,64 ponto por partida.',
         'K é o K-Factor. Ele determina quanto uma única partida pode mudar o ELO.',
         '400 é uma escala fixa: com 400 pontos a mais que o adversário, o esperado é que você vença cerca de dez em cada onze partidas.',
       ],
@@ -109,7 +109,7 @@ export const pt: SiteContent = {
         'O K-Factor (ou fator K) determina quanto uma única partida pode mudar o ELO. Com K alto, o ELO sobe e desce rápido. Com K baixo, o ranking fica mais estável e precisa de mais partidas para mudar.',
         'O melhor K depende da frequência com que vocês jogam. No xadrez de elite, o K-Factor é 10, por isso o ELO dos melhores muda devagar.',
       ],
-      equalLabel: 'Vencer um jogador do mesmo nível rende',
+      equalLabel: 'Vencer um jogador com o mesmo ELO rende',
       rows: [
         { name: 'Lento', k: 16, fits: 'Para grupos que jogam muito e querem um ranking estável.' },
         { name: 'Normal', k: 32, fits: 'A escolha mais comum. Serve para a maioria dos grupos.' },
@@ -138,7 +138,7 @@ export const pt: SiteContent = {
       items: [
         {
           h3: 'ELO inicial',
-          body: 'Todos começam com o mesmo número, por exemplo 1000. O número em si não quer dizer nada. O que conta é a distância entre os jogadores. Um jogador novo que joga bem sobe rápido, porque vitórias contra quem tem ELO mais alto rendem muitos pontos.',
+          body: 'Todos começam com o mesmo número, por exemplo 1000. O número em si não quer dizer nada. O que conta é a diferença entre os jogadores. Um jogador novo que joga bem sobe rápido, porque vitórias contra quem tem ELO mais alto rendem muitos pontos.',
         },
         {
           h3: 'Empate',
@@ -146,7 +146,7 @@ export const pt: SiteContent = {
         },
         {
           h3: 'Duplas',
-          body: 'Um jeito comum de calcular duplas é tirar a média do ELO de cada time e colocar as duas médias frente a frente, como se fossem dois jogadores. Os dois jogadores do time recebem a mesma variação, mas cada um continua com seu próprio ELO. Por isso vocês podem trocar de parceiro de uma partida para outra.',
+          body: 'Um jeito comum de calcular duplas é tirar a média do ELO de cada time e calcular a partida como se dois jogadores com essas médias se enfrentassem. Os dois jogadores do time ganham ou perdem os mesmos pontos, mas cada um continua com seu próprio ELO. Por isso vocês podem trocar de parceiro de uma partida para outra.',
         },
       ],
     },
@@ -164,13 +164,13 @@ export const pt: SiteContent = {
       recognized: {
         h3: 'Por que o sistema é tão respeitado?',
         body: [
-          'No xadrez, o número virou a própria régua. Os títulos dependem dele: o de Grande Mestre exige, entre outras coisas, um ELO de 2500.',
+          'No xadrez, o rating virou a principal referência de nível. Os títulos dependem dele: o de Grande Mestre exige, entre outras coisas, um ELO de 2500.',
         ],
       },
       today: {
         h3: 'Muito além do tabuleiro',
         body: [
-          'Hoje o mesmo princípio é usado no futebol, no basquete, no bilhar, nos jogos de tabuleiro e nos e-sports. O ranking mundial masculino de futebol se baseia no ELO desde 2018, e o feminino faz o mesmo. No tênis de mesa alemão, todos os jogadores ativos têm um número parecido desde 2011.',
+          'Hoje o mesmo princípio é usado no futebol, no basquete, no bilhar, nos jogos de tabuleiro e nos e-sports. O ranking mundial masculino de futebol se baseia no ELO desde 2018, e o feminino faz o mesmo. No tênis de mesa alemão, todos os jogadores ativos têm uma pontuação parecida desde 2011.',
           'Sites de xadrez e muitos jogos online usam variações do sistema no matchmaking: você enfrenta alguém mais ou menos do seu nível.',
         ],
       },
@@ -197,8 +197,8 @@ export const pt: SiteContent = {
           a: 'Não. Os pontos dependem de quem você enfrenta e do resultado, não de quantas partidas você jogou. Por isso o ELO funciona bem em grupos em que uns jogam mais do que outros. Mas o ELO de quem jogou poucas partidas é menos confiável.',
         },
         {
-          q: 'O ELO é igual a uma tabela de classificação comum?',
-          a: 'Não. Uma tabela comum conta vitórias. O ELO leva em conta de quem você ganhou, então uma vitória contra o melhor vale muito mais do que uma vitória contra o último do ranking.',
+          q: 'O ELO é igual à tabela de um campeonato?',
+          a: 'Não. Na tabela de um campeonato, todas as vitórias valem o mesmo. O ELO leva em conta de quem você ganhou, então uma vitória contra o melhor vale muito mais do que uma vitória contra o último do ranking.',
         },
       ],
     },
@@ -211,7 +211,7 @@ export const pt: SiteContent = {
         'Você escolhe o K-Factor de cada placar: Lento, Normal ou Rápido.',
         'A variação é arredondada para pontos inteiros.',
         'Você decide se empates são permitidos.',
-        'Duplas são calculadas com a média de cada time.',
+        'Duplas são calculadas com a média do ELO de cada time.',
         'A calculadora desta página calcula do mesmo jeito.',
       ],
     },
@@ -226,7 +226,7 @@ export const pt: SiteContent = {
         kLabel: 'K-Factor 32',
         asExpected: 'Como esperado. Poucos pontos mudam de mãos.',
         upset: 'Deu zebra. Muitos pontos mudam de mãos.',
-        even: 'Era uma partida equilibrada. Cerca de metade do K-Factor muda de mãos.',
+        even: 'Partida equilibrada no papel. O vencedor ganha cerca de metade do K-Factor.',
         reset: 'Recomeçar',
       },
       curve: {
@@ -246,7 +246,7 @@ export const pt: SiteContent = {
       },
       doubles: {
         title: 'Uma partida de duplas na ponta do lápis',
-        caption: 'As médias se enfrentam como se fossem dois jogadores. Os dois do time recebem a mesma variação no próprio ELO.',
+        caption: 'A partida é calculada como se dois jogadores com essas médias se enfrentassem. Os dois do time ganham ou perdem os mesmos pontos no próprio ELO.',
         teamA: 'Time A',
         teamB: 'Time B',
         average: 'Média',
@@ -260,9 +260,9 @@ export const pt: SiteContent = {
         },
         {
           year: '1970',
-          text: 'A Federação Internacional de Xadrez segue o mesmo caminho. Durante muitos anos, é o próprio Elo quem calcula os números.',
+          text: 'A Federação Internacional de Xadrez segue o mesmo caminho. Durante muitos anos, é o próprio Elo quem calcula os ratings.',
         },
-        { year: 'Hoje', text: 'O número é usado em esportes e jogos no mundo inteiro, do xadrez e do futebol aos e-sports.' },
+        { year: 'Hoje', text: 'O sistema é usado em esportes e jogos no mundo inteiro, do xadrez e do futebol aos e-sports.' },
       ],
       ladder: {
         title: 'A régua do xadrez',
@@ -272,7 +272,7 @@ export const pt: SiteContent = {
         im: 'Mestre Internacional',
         fm: 'Mestre FIDE',
         cm: 'Candidato a Mestre',
-        note: 'Os títulos de Grande Mestre e Mestre Internacional também exigem resultados fortes em torneios.',
+        note: 'Os títulos de Grande Mestre e Mestre Internacional também exigem bons resultados em torneios.',
       },
     },
   },
@@ -294,7 +294,7 @@ export const pt: SiteContent = {
     ui: {
       loading: 'Carregando a lista…',
       unnamed: 'Sem nome',
-      emptyTitle: 'Comece uma lista',
+      emptyTitle: 'Crie uma lista',
       emptyBody: 'Adicione pelo menos dois jogadores para registrar a primeira partida. Todos começam com 1000.',
       editHeading: 'Editar a lista',
       settings: 'Ajustes',
@@ -316,7 +316,7 @@ export const pt: SiteContent = {
       errEmpty: 'Digite um nome.',
       errTooLong: 'O nome pode ter no máximo 30 caracteres.',
       errDuplicate: 'Já existe um jogador com esse nome.',
-      errFull: 'A lista comporta até 100 jogadores.',
+      errFull: 'A lista está cheia. Ela comporta até 100 jogadores.',
       newMatch: 'Partida',
       registerMatch: 'Registrar partida',
       playerA: 'Jogador A',
@@ -328,7 +328,7 @@ export const pt: SiteContent = {
       confirmMatch: 'Registrar partida',
       needTwoPlayers: 'Adicione pelo menos dois jogadores para registrar uma partida.',
       pickTwo: 'Escolha dois jogadores e quem venceu para ver a variação antes de confirmar.',
-      matchesFull: 'A lista comporta até 2000 partidas.',
+      matchesFull: 'A lista está cheia. Ela comporta até 2000 partidas.',
       doublesNote: 'Aqui você registra partidas de simples. Para duplas, use o app.',
       standings: 'Classificação',
       colRank: 'Pos.',
@@ -336,7 +336,7 @@ export const pt: SiteContent = {
       colRating: 'ELO',
       colRecord: 'V-D',
       colRecordDraw: 'V-E-D',
-      colLast: 'Última',
+      colLast: 'Variação',
       history: 'Histórico de partidas',
       historyShowing: 'Mostrando as últimas {shown} de {total} partidas.',
       beat: '{winner} venceu {loser}',
@@ -344,7 +344,7 @@ export const pt: SiteContent = {
       undo: 'Desfazer última partida',
       noMatches: 'Ainda não há partidas.',
       data: 'Mover ou limpar a lista',
-      dataHint: 'A exportação gera um arquivo de dados. Importe o arquivo aqui, no mesmo navegador ou em outro, para ter a lista de volta.',
+      dataHint: 'Exporte a lista para um arquivo para guardá-la. Importe o arquivo aqui, no mesmo navegador ou em outro, para ter a lista de volta.',
       exportFile: 'Exportar',
       importFile: 'Importar',
       clear: 'Limpar a lista',
@@ -354,16 +354,16 @@ export const pt: SiteContent = {
       yesReplace: 'Sim, substituir',
       importErrors: {
         notJson: 'Não foi possível ler o arquivo. Escolha um arquivo exportado desta página.',
-        tooLarge: 'O arquivo é grande demais para ser uma lista desta página.',
+        tooLarge: 'O arquivo é grande demais para ser importado.',
         wrongFormat: 'Este arquivo não é uma lista exportada desta página.',
         wrongVersion: 'O arquivo foi criado em outra versão e não pode ser lido aqui.',
         tooMany: 'O arquivo tem mais jogadores ou partidas do que cabem na lista.',
-        invalid: 'O arquivo contém dados que não batem e não foi importado.',
+        invalid: 'O arquivo contém dados inválidos e não foi importado.',
       },
     },
     local: {
       h2: 'A lista fica só no seu navegador',
-      body: 'Tudo fica salvo neste dispositivo. Nada é enviado para lugar nenhum, e ninguém mais vê a lista. Se você apagar os dados do navegador, ela some. Exporte a lista se quiser guardar uma cópia ou levá-la para outro lugar.',
+      body: 'Tudo fica salvo neste dispositivo. A lista não é enviada para lugar nenhum, e ninguém mais a vê. Se você apagar os dados do navegador, ela some. Exporte a lista se quiser guardar uma cópia ou levá-la para outro lugar.',
     },
     app: {
       h2: 'No app, a lista fica na nuvem',
@@ -385,7 +385,7 @@ export const pt: SiteContent = {
         },
         {
           q: 'Posso compartilhar a lista com outras pessoas?',
-          a: 'Você pode exportar a lista como arquivo e enviar. Quem recebe importa o arquivo aqui e fica com uma cópia. Depois disso, as cópias ficam independentes. Se várias pessoas vão registrar partidas na mesma lista, o app é a melhor opção.',
+          a: 'Você pode exportar a lista como arquivo e enviar. Quem recebe importa o arquivo aqui e fica com uma cópia. As cópias não atualizam umas às outras. Se várias pessoas vão registrar partidas na mesma lista, o app é a melhor opção.',
         },
         {
           q: 'O cálculo é igual ao do app?',
@@ -401,7 +401,7 @@ export const pt: SiteContent = {
 
   sports: {
     labels: {
-      stepsEyebrow: 'Primeiros passos',
+      stepsEyebrow: 'Três passos',
       faqHeading: 'Perguntas frequentes',
       eloLinkTitle: 'Como funciona o rating ELO',
       eloLinkBody: 'Explicação, gráficos e calculadora.',
@@ -425,7 +425,7 @@ export const pt: SiteContent = {
               body: 'No tênis de mesa, uma noite rende muitos resultados. O ELO aproveita cada um deles, e o ranking logo toma forma.',
             },
             {
-              title: 'Presença irregular não é problema',
+              title: 'Cada um joga no seu ritmo',
               body: 'Uns jogam toda semana, outros uma vez por mês. Os pontos dependem de quem você enfrenta, não de quantas vezes você aparece.',
             },
             {
@@ -443,11 +443,11 @@ export const pt: SiteContent = {
             },
             {
               title: 'Convide os jogadores',
-              body: 'Compartilhe um link ou um QR Code. Você também pode imprimir um pôster QR e pendurar perto da mesa.',
+              body: 'Compartilhe um link ou um QR Code. Você também pode imprimir um pôster com o QR Code e pendurar perto da mesa.',
             },
             {
               title: 'Registre as partidas',
-              body: 'Escolha os dois jogadores e toque no vencedor. O ranking é atualizado na hora, e todo mundo vê no próprio celular.',
+              body: 'Escolha os dois jogadores e indique o vencedor. O ranking é atualizado na hora, e todo mundo vê no próprio celular.',
             },
           ],
         },
@@ -455,21 +455,21 @@ export const pt: SiteContent = {
           {
             h2: 'No clube',
             body: [
-              'Com um ranking interno, cada jogador acompanha a própria evolução ao longo da temporada. Eles veem quem devem desafiar, e os novos membros encontram o seu nível.',
+              'Com um ranking interno, os jogadores acompanham a própria evolução ao longo da temporada. Eles veem quem devem desafiar, e os novos membros descobrem o seu nível.',
               'Você decide quem pode registrar partidas: todos os membros ou só quem administra o placar. Quando a temporada termina, você anuncia o top 3 no chat e começa de novo.',
             ],
           },
           {
             h2: 'No trabalho',
             body: [
-              'Pendure o pôster QR perto da mesa, e os colegas entram sem que ninguém precise cuidar de uma lista. Uma partida no almoço leva cinco minutos, e registrar leva cinco segundos.',
+              'Pendure o pôster com o QR Code perto da mesa, e os colegas entram sem que ninguém precise cuidar de uma lista. Uma partida no almoço leva cinco minutos, e registrar leva cinco segundos.',
               'Cada placar tem seu próprio chat, e você pode receber uma notificação quando alguém te ultrapassar no ranking.',
             ],
           },
           {
             h2: 'Simples e duplas',
             body: [
-              'O app aceita simples e duplas no mesmo placar. Em duplas, as médias de ELO dos dois times se enfrentam, e os dois jogadores de cada time recebem a mesma variação.',
+              'O app aceita simples e duplas no mesmo placar. Em duplas, o cálculo usa a média do ELO de cada time, e os dois jogadores de um time ganham ou perdem os mesmos pontos.',
               'Cada jogador tem seu próprio ELO, então vocês podem trocar de parceiro à vontade.',
             ],
           },
@@ -507,7 +507,7 @@ export const pt: SiteContent = {
           items: [
             {
               title: 'Duplas com ELO individual',
-              body: 'As médias de ELO dos dois times se enfrentam, e os dois jogadores de cada time recebem a mesma variação. Troquem de parceiro quantas vezes quiserem.',
+              body: 'O cálculo usa a média do ELO de cada time, e os dois jogadores de um time ganham ou perdem os mesmos pontos. Troquem de parceiro quantas vezes quiserem.',
             },
             {
               title: 'Justo para todos os níveis',
@@ -515,7 +515,7 @@ export const pt: SiteContent = {
             },
             {
               title: 'Rápido o bastante para o intervalo',
-              body: 'Escolha os jogadores e toque no time vencedor. Leva poucos segundos, então ninguém deixa de registrar.',
+              body: 'Escolha os jogadores e indique o time vencedor. Leva poucos segundos.',
             },
           ],
         },
@@ -523,8 +523,8 @@ export const pt: SiteContent = {
           h2: 'Como começar',
           items: [
             { title: 'Crie um placar', body: 'Escolha Pebolim como esporte e ative as duplas. Adicione os jogadores como convidados ou envie convites.' },
-            { title: 'Pendure o QR Code', body: 'Imprima o pôster QR e pendure perto da mesa, assim os novos jogadores entram direto.' },
-            { title: 'Registre as partidas', body: 'Escolha os quatro jogadores e toque no time que venceu. O ranking é atualizado na hora, e todo mundo vê no próprio celular.' },
+            { title: 'Pendure o QR Code', body: 'Imprima o pôster com o QR Code e pendure perto da mesa, assim os novos jogadores entram direto.' },
+            { title: 'Registre as partidas', body: 'Escolha os quatro jogadores e indique o time que venceu. O ranking é atualizado na hora, e todo mundo vê no próprio celular.' },
           ],
         },
         sections: [
@@ -555,7 +555,7 @@ export const pt: SiteContent = {
         meta: {
           title: 'Ranking de dardos: app para o clube e a galera',
           description:
-            'Crie um ranking ELO de dardos no clube, no bar ou em casa. Registre quem venceu em segundos e acompanhe o ranking ao longo da temporada.',
+            'Crie um ranking ELO de dardos no clube, no bar ou em casa. Registre em segundos quem venceu e acompanhe o ranking ao longo da temporada.',
         },
         headline: { pre: 'Ranking de', big: 'dardos', post: '' },
         lead: 'O ELO Rankings dá à galera dos dardos um ranking compartilhado na nuvem. Vocês jogam como sempre e registram quem venceu, e o ranking é atualizado em tempo real para todos os participantes.',
@@ -567,12 +567,12 @@ export const pt: SiteContent = {
               body: 'Uma vitória contra o melhor do clube vale mais do que uma vitória contra um iniciante. O ranking mostra o nível de jogo, não só o número de vitórias.',
             },
             {
-              title: 'Presença irregular não atrapalha',
+              title: 'Cada um joga no seu ritmo',
               body: 'Nem todo mundo aparece toda noite. O ELO funciona mesmo quando os jogadores têm números diferentes de partidas.',
             },
             {
               title: 'Funciona junto com o contador de pontos',
-              body: 'O app não é um contador de pontos de dardos. Usem o que preferirem para a partida em si e registrem só o vencedor no ELO Rankings.',
+              body: 'O ELO Rankings não conta os pontos durante a partida. Continuem usando o contador de costume ou a máquina de dardos e registrem só o vencedor no ELO Rankings.',
             },
           ],
         },
@@ -580,8 +580,8 @@ export const pt: SiteContent = {
           h2: 'Como começar',
           items: [
             { title: 'Crie um placar', body: 'Escolha Dardos e dê um nome ao placar. Adicione os jogadores como convidados ou envie convites.' },
-            { title: 'Convide os jogadores', body: 'Compartilhe um link ou um QR Code, ou pendure o pôster QR perto do alvo.' },
-            { title: 'Registre as partidas', body: 'Escolha os dois jogadores e toque no vencedor. O ranking é atualizado na hora, e todo mundo vê no próprio celular.' },
+            { title: 'Convide os jogadores', body: 'Compartilhe um link ou um QR Code, ou pendure o pôster com o QR Code perto do alvo.' },
+            { title: 'Registre as partidas', body: 'Escolha os dois jogadores e indique o vencedor. O ranking é atualizado na hora, e todo mundo vê no próprio celular.' },
           ],
         },
         sections: [
@@ -612,7 +612,7 @@ export const pt: SiteContent = {
         meta: {
           title: 'Ranking de sinuca e bilhar: app para bar e clube',
           description:
-            'Crie um ranking ELO de sinuca no clube, no bar ou no trabalho, para bola 8, bola 9 ou snooker. Registre quem venceu em segundos e veja quem manda na mesa.',
+            'Crie um ranking ELO de sinuca no clube, no bar ou no trabalho, para bola 8, bola 9 ou snooker. Registre em segundos quem venceu e veja quem manda na mesa.',
         },
         headline: { pre: 'Ranking de', big: 'sinuca', post: '' },
         lead: 'O ELO Rankings dá à galera da sinuca um ranking compartilhado na nuvem, seja qual for a modalidade: bola 8, bola 9 ou snooker. Quando alguém registra uma partida, o ranking é atualizado em tempo real para todos os participantes.',
@@ -628,7 +628,7 @@ export const pt: SiteContent = {
               body: 'O ELO só precisa de um vencedor. Vocês podem ter um placar para cada modalidade ou um só para tudo.',
             },
             {
-              title: 'Presença irregular não atrapalha',
+              title: 'Cada um joga no seu ritmo',
               body: 'Uns jogam toda semana, outros quase nunca. Os pontos dependem do adversário, não do número de partidas.',
             },
           ],
@@ -637,8 +637,8 @@ export const pt: SiteContent = {
           h2: 'Como começar',
           items: [
             { title: 'Crie um placar', body: 'Escolha Sinuca ou Bilhar como esporte e dê um nome ao placar. Adicione os jogadores como convidados ou envie convites.' },
-            { title: 'Convide os jogadores', body: 'Compartilhe um link ou um QR Code, ou pendure o pôster QR perto da mesa.' },
-            { title: 'Registre as partidas', body: 'Escolha os dois jogadores e toque no vencedor. O ranking é atualizado na hora, e todo mundo vê no próprio celular.' },
+            { title: 'Convide os jogadores', body: 'Compartilhe um link ou um QR Code, ou pendure o pôster com o QR Code perto da mesa.' },
+            { title: 'Registre as partidas', body: 'Escolha os dois jogadores e indique o vencedor. O ranking é atualizado na hora, e todo mundo vê no próprio celular.' },
           ],
         },
         sections: [

@@ -1,7 +1,7 @@
 // Tyrkisk speiling av nb.ts (master). Terminologi som i appen (lib/l10n/app_tr.arb) og
 // butikkteksten: sıralama (både scoreboard og rangering), maç, «maç kaydet», ELO puanı
 // (rating), K faktörü Yavaş/Normal/Hızlı, tekler og çiftler, beraberlik, misafir oyuncu,
-// davet, sohbet, bildirim, bulutta, çevrimiçi. Sen-form hele veien, også der norsk har «dere».
+// davet, sohbet, bildirim, bulutta, çevrim içi. Sen-form hele veien, også der norsk har «dere».
 // Verktøyet i nettleseren heter «sıralama tablosu» og innholdet «liste», så det skilles
 // fra appens «sıralama».
 // Søkeordene i titlene: «ELO puanı nedir», «nasıl hesaplanır», «sıralama tablosu oluştur»
@@ -27,12 +27,12 @@ export const tr: SiteContent = {
     download: {
       heading: "ELO Rankings'i indir",
       body: 'Kullanımı ücretsiz, reklam yok. iPhone ve Android için.',
-      scan: 'İndirmek için tara',
+      scan: 'İndirmek için okut',
     },
     learn: {
       heading: 'Daha fazlasını öğren',
       eloTitle: 'ELO sistemi nasıl çalışır?',
-      eloBody: 'ELO nasıl hesaplanır, kendin deneyebileceğin grafikler ve maçların için bir hesaplama aracı.',
+      eloBody: 'ELO puanının nasıl hesaplandığını öğren, grafikleri kendin dene ve maçların için hesaplama aracını kullan.',
       sportsHeading: 'Senin sporun için ELO Rankings',
     },
     footer: {
@@ -46,7 +46,7 @@ export const tr: SiteContent = {
     title: 'ELO Rankings: masa tenisi, dart ve satranç sıralama uygulaması',
     description:
       "Kulübün, ofisin ya da arkadaşların için ELO sıralaması oluştur. Masa tenisi, satranç, dart, langırt ve bilardo maçlarını kaydet. iPhone ve Android'de ücretsiz.",
-    online: 'Sıralama bulutta. Biri maç kaydettiğinde, gruptaki herkesin telefonunda canlı olarak güncellenir.',
+    online: 'Sıralama bulutta. Biri maç kaydettiğinde, gruptaki herkesin telefonunda anında güncellenir.',
   },
 
   elo: {
@@ -72,20 +72,20 @@ export const tr: SiteContent = {
         },
         {
           title: 'Kimin favori olduğunu',
-          body: 'İki puan arasındaki fark bir tahmindir. Rakibinden 100 puan öndeysen, her üç maçtan yaklaşık ikisini kazanman beklenir.',
+          body: 'İki puan arasındaki fark, kimin kazanacağını tahmin etmeye yarar. Rakibinden 100 puan öndeysen, her üç maçtan yaklaşık ikisini kazanman beklenir.',
         },
         {
           title: 'Kimin kiminle oynaması gerektiğini',
-          body: 'Puanları birbirine yakın iki oyuncu, dengeli bir maç demektir. ELO bu yüzden eşleştirmede (matchmaking) de kullanılır: iki tarafın da kazanabileceği maçlar ayarlamak için.',
+          body: 'Puanları birbirine yakın iki oyuncunun kazanma şansı da birbirine yakındır. ELO bu yüzden eşleştirmede (matchmaking) de kullanılır: benzer seviyedeki oyuncuları karşı karşıya getirmek için.',
         },
       ],
       note: 'Bu sayı sadece hesaplandığı grubun içinde bir anlam taşır. İş yerindeki masa tenisinde 1200 ile satrançta 1200 birbiriyle karşılaştırılamaz.',
     },
     how: {
-      h2: 'Puanlar nasıl el değiştirir?',
+      h2: 'ELO puanı nasıl değişir?',
       body: [
-        'Her maçtan sonra sonuç, tahminle karşılaştırılır. Kazanan puan alır, kaybeden de aynı miktarda puan kaybeder. Favori bekleneni yaptıysa az puan el değiştirir. Düşük puanlı olan kazandıysa çok puan el değiştirir.',
-        'Sayı böylece kendi kendini düzeltir. ELO puanın olması gerekenden düşükse beklenenden sık kazanır ve yükselirsin. Fazla yüksekse puan kaybedersin. Ne kadar çok maç oynarsanız, herkes ait olduğu yere o kadar yaklaşır.',
+        'Her maçtan sonra sonuç, tahminle karşılaştırılır. Kazanan puan alır, kaybeden de aynı miktarda puan kaybeder. Favori beklendiği gibi kazanırsa puanlar az değişir. Düşük puanlı olan kazanırsa puanlar çok değişir.',
+        'ELO puanı böylece kendi kendini düzeltir. ELO puanın olması gerekenden düşükse beklenenden sık kazanır ve yükselirsin. Fazla yüksekse puan kaybedersin. Ne kadar çok maç oynanırsa, sıralama herkesin seviyesini o kadar iyi yansıtır.',
       ],
     },
     formula: {
@@ -97,7 +97,7 @@ export const tr: SiteContent = {
       updated: 'yeni puan = eski puan + K × (sonuç − E)',
       legend: [
         'Sonuç, galibiyet için 1, beraberlik için 0,5 ve mağlubiyet için 0 olur.',
-        "E, 0 ile 1 arasında bir sayıdır. E 0,64 ise puanların yüzde 64'ünü alman beklenir.",
+        "E, 0 ile 1 arasında bir sayıdır. E 0,64 ise maç başına ortalama 0,64 puan alman beklenir.",
         'K, K faktörüdür. Tek bir maçın puanı ne kadar değiştirebileceğini belirler.',
         '400 sabit bir ölçektir: rakibinden 400 puan öndeysen, her on bir maçtan yaklaşık onunu kazanman beklenir.',
       ],
@@ -105,14 +105,14 @@ export const tr: SiteContent = {
     kFactor: {
       h2: 'K faktörü nedir?',
       body: [
-        'K faktörü, tek bir maçın ELO puanını ne kadar değiştirebileceğini belirler. K yüksekse puanlar hızla yükselir ve düşer. K düşükse sıralama daha sakindir ve değişmesi için daha çok maç gerekir.',
+        'K faktörü, tek bir maçın ELO puanını ne kadar değiştirebileceğini belirler. K yüksekse puanlar hızla yükselir ve düşer. K düşükse sıralama daha istikrarlıdır ve değişmesi için daha çok maç gerekir.',
         "Hangi K değerinin uygun olduğu, grubun ne sıklıkta oynadığına bağlıdır. Üst düzey satrançta K faktörü 10'dur, bu yüzden en iyilerin puanı yavaş değişir.",
       ],
-      equalLabel: 'Eşit güçte bir oyuncuyu yenince',
+      equalLabel: 'Aynı ELO puanına sahip bir oyuncuyu yenince',
       rows: [
         { name: 'Yavaş', k: 16, fits: 'Çok maç yapan ve istikrarlı bir sıralama isteyen gruplar için.' },
         { name: 'Normal', k: 32, fits: 'En yaygın seçim. Çoğu gruba uyar.' },
-        { name: 'Hızlı', k: 64, fits: 'Seyrek oynayan ya da her maçın hissedilmesini isteyen gruplar için.' },
+        { name: 'Hızlı', k: 64, fits: 'Seyrek oynayan ya da her maçın puana daha çok yansımasını isteyen gruplar için.' },
       ],
     },
     calculator: {
@@ -141,19 +141,19 @@ export const tr: SiteContent = {
         },
         {
           h3: 'Beraberlik',
-          body: 'Beraberlik, iki oyuncu için de yarım galibiyet sayılır. Oyuncular eşit güçteyse hiç puan el değiştirmez. Birinin puanı daha yüksekse birkaç puan diğerine geçer.',
+          body: 'Beraberlik, iki oyuncu için de yarım galibiyet sayılır. ELO puanları eşitse puanlar değişmez. Birinin puanı daha yüksekse birkaç puan diğerine geçer.',
         },
         {
           h3: 'Çiftler',
-          body: 'Çiftleri (ikiye iki maçları) hesaplamanın yaygın bir yolu şudur: her takımdaki puanların ortalaması alınır ve iki ortalama, iki oyuncuymuş gibi karşılaşır. Takımdaki iki oyuncu da aynı değişimi alır, ama herkesin ELO puanı yine kendine aittir. Bu yüzden her maçta başka biriyle takım olabilirsin.',
+          body: 'Çiftleri (ikiye iki maçları) hesaplamanın yaygın bir yolu şudur: her takımdaki puanların ortalaması alınır ve maç, bu ortalamalara sahip iki oyuncu karşılaşıyormuş gibi hesaplanır. Takımdaki iki oyuncu da aynı miktarda puan kazanır ya da kaybeder, ama herkesin ELO puanı yine kendine aittir. Bu yüzden her maçta başka biriyle takım olabilirsin.',
         },
       ],
     },
     history: {
       h2: 'ELO nereden geliyor?',
       intro: [
-        "ELO bir kısaltma değil, bir soyadıdır. Arpad Elo 1903'te Macaristan'da doğdu ve çocukken anne babasıyla ABD'ye göç etti. 1926'dan 1969'a kadar Milwaukee'deki Marquette Üniversitesi'nde fizik dersi verdi. Aynı zamanda eyaletin en güçlü satranç oyuncularından biriydi: Wisconsin şampiyonluğunu sekiz kez kazandı.",
-        "ABD Satranç Federasyonu'nun zaten bir puan sistemi vardı, ama bu sistem bazen birçok kişinin yanıltıcı bulduğu sayılar veriyordu. Elo, temeli istatistiğe dayanan yeni bir sistem kurdu. Bu sistemde iki sayı arasındaki fark, bir oyuncunun diğerini ne sıklıkta yenmesinin beklendiğini söyler.",
+        "ELO bir kısaltma değil, bir soyadıdır. Arpad Elo 1903'te Macaristan'da doğdu ve çocukken anne babasıyla ABD'ye göç etti. 1926'dan 1969'a kadar Milwaukee'deki Marquette Üniversitesinde fizik dersi verdi. Aynı zamanda eyaletin en güçlü satranç oyuncularından biriydi: Wisconsin şampiyonluğunu sekiz kez kazandı.",
+        "ABD Satranç Federasyonunun zaten bir puan sistemi vardı, ama bu sistem bazen birçok kişinin yanıltıcı bulduğu sayılar veriyordu. Elo, temeli istatistiğe dayanan yeni bir sistem kurdu. Bu sistemde iki sayı arasındaki fark, bir oyuncunun diğerini ne sıklıkta yenmesinin beklendiğini söyler.",
       ],
       duelPhoto: {
         alt: 'Bir satranç tahtasının başında, önlerinde isimlikler olan iki oyuncu ve arkalarında seyirciler. 1960 tarihli siyah beyaz fotoğraf.',
@@ -163,14 +163,14 @@ export const tr: SiteContent = {
       recognized: {
         h3: 'Neden bu kadar kabul görüyor?',
         body: [
-          'Satrançta bu sayı ölçünün ta kendisi oldu. Unvanlar ona bağlıdır: büyükusta unvanı için, başka koşulların yanında, 2500 ELO puanı gerekir.',
+          'ELO puanı satrançta oyun gücünün temel ölçüsü hâline geldi. Unvanlar ona bağlıdır: büyükusta unvanı için, başka koşulların yanında, 2500 ELO puanı gerekir.',
         ],
       },
       today: {
         h3: 'Satranç tahtasının çok ötesinde',
         body: [
           "Bugün aynı ilke futbolda, basketbolda, bilardoda, kutu oyunlarında ve e-sporda kullanılıyor. Futbolda erkekler dünya sıralaması 2018'den beri ELO'ya dayanıyor, kadınlar sıralaması da öyle. Almanya'da masa tenisinde her aktif oyuncunun 2011'den beri benzer bir puanı var.",
-          'Satranç siteleri ve birçok çevrimiçi oyun, eşleştirme için sistemin farklı türevlerini kullanır: seninle aşağı yukarı aynı seviyedeki biriyle eşleşirsin.',
+          'Satranç siteleri ve birçok çevrim içi oyun, eşleştirme için sistemin farklı türevlerini kullanır: seninle aşağı yukarı aynı seviyedeki biriyle eşleşirsin.',
         ],
       },
       hallPhoto: {
@@ -196,21 +196,21 @@ export const tr: SiteContent = {
           a: 'Hayır. Puanlar kaç maç yaptığına değil, kiminle oynadığına ve sonucun ne olduğuna bağlıdır. Bu yüzden ELO, bazılarının diğerlerinden daha sık oynadığı gruplarda iyi çalışır. Yine de az maç oynamış birinin puanı daha az güvenilirdir.',
         },
         {
-          q: 'ELO, klasik puan tablosuyla aynı şey mi?',
-          a: 'Hayır. Puan tablosu galibiyetleri sayar. ELO ise kimi yendiğine bakar: en iyiye karşı bir galibiyet, son sıradakine karşı bir galibiyetten çok daha değerlidir.',
+          q: 'ELO, klasik lig tablosuyla aynı şey mi?',
+          a: 'Hayır. Lig tablosunda her galibiyet aynı değerdedir. ELO ise kimi yendiğine bakar: en iyiye karşı bir galibiyet, son sıradakine karşı bir galibiyetten çok daha değerlidir.',
         },
       ],
     },
     app: {
       h2: 'Kendi grubunla dene',
-      body: 'ELO Rankings uygulaması bütün bunları senin yerine hesaplar. Bir sıralama oluştur, oyuncuları QR koduyla davet et, maçları birkaç dokunuşla kaydet. Sıralama bulutta: biri maç kaydettiğinde, gruptaki herkesin telefonunda canlı olarak güncellenir.',
+      body: 'ELO Rankings uygulaması bütün bunları senin yerine hesaplar. Bir sıralama oluştur, oyuncuları QR koduyla davet et, maçları birkaç dokunuşla kaydet. Sıralama bulutta: biri maç kaydettiğinde, gruptaki herkesin telefonunda anında güncellenir.',
       pointsHeading: 'Uygulama böyle hesaplar',
       points: [
         'Herkes 1000 ile başlar. Premium ile başka bir sayı seçebilirsin.',
         'K faktörünü her sıralama için ayrı seçersin: Yavaş, Normal veya Hızlı.',
         'Değişim tam sayıya yuvarlanır.',
         'Beraberliğe izin verilip verilmeyeceğine sen karar verirsin.',
-        'Çiftler, her takımın ortalamasıyla hesaplanır.',
+        'Çiftler, her takımın ELO puanı ortalamasıyla hesaplanır.',
         'Bu sayfadaki hesaplama aracı da aynı şekilde hesaplar.',
       ],
     },
@@ -223,14 +223,14 @@ export const tr: SiteContent = {
         prompt: 'Kim kazansın? Birini seç.',
         again: 'Birkaç kez daha dene, şansların nasıl değiştiğini gör.',
         kLabel: 'K faktörü: 32',
-        asExpected: 'Beklendiği gibi. Az puan el değiştirir.',
-        upset: 'Sürpriz bir sonuç. Çok puan el değiştirir.',
-        even: 'Maçtan önce denktiler. K faktörünün yaklaşık yarısı kadar puan el değiştirir.',
+        asExpected: 'Beklendiği gibi. Puanlar az değişir.',
+        upset: 'Sürpriz bir sonuç. Puanlar çok değişir.',
+        even: 'Maçtan önce denktiler. Kazanan, K faktörünün yaklaşık yarısı kadar puan alır.',
         reset: 'Baştan başla',
       },
       curve: {
         title: 'Puan farkından kazanma şansına',
-        caption: 'Kaydırıcıyı sürükle ve puan farkının kazanma şansını nasıl değiştirdiğini gör. Puanlar, K faktörü 32 alınarak hesaplandı.',
+        caption: 'Kaydırıcıyı sürükle ve puan farkının kazanma şansını nasıl değiştirdiğini gör. Puanlar, K faktörü 32 alınarak hesaplanır.',
         slider: 'Puan farkı',
         above: 'Rakibinden {n} puan öndesin',
         below: 'Rakibinden {n} puan geridesin',
@@ -244,8 +244,8 @@ export const tr: SiteContent = {
         start: 'Başlangıç',
       },
       doubles: {
-        title: 'Bir çiftler maçının hesabı',
-        caption: 'Ortalamalar iki oyuncu gibi karşılaşır. Takımdaki iki oyuncunun da kendi ELO puanı aynı miktarda değişir.',
+        title: 'Bir çiftler maçı böyle hesaplanır',
+        caption: 'Maç, bu ortalamalara sahip iki oyuncu karşılaşıyormuş gibi hesaplanır. Takımdaki iki oyuncunun da kendi ELO puanı aynı miktarda değişir.',
         teamA: 'Takım A',
         teamB: 'Takım B',
         average: 'Ortalama',
@@ -271,14 +271,14 @@ export const tr: SiteContent = {
         im: 'Uluslararası Usta',
         fm: 'FIDE Ustası',
         cm: 'Usta Adayı',
-        note: 'Büyükusta ve uluslararası usta unvanları için turnuvalarda güçlü sonuçlar da gerekir.',
+        note: 'Büyükusta ve uluslararası usta unvanları için turnuvalarda norm da almak gerekir.',
       },
     },
   },
 
   leaderboard: {
     meta: {
-      title: 'Ücretsiz ELO sıralama tablosu, tarayıcıda oluştur',
+      title: 'Tarayıcıda ücretsiz ELO sıralama tablosu oluştur',
       description:
         'Doğrudan tarayıcıda sıralama tablosu oluştur. Oyuncuları ekle, maçları kaydet, sıralamayı ELO hesaplasın. Hesap gerekmez, liste sadece sende kalır.',
     },
@@ -315,7 +315,7 @@ export const tr: SiteContent = {
       errEmpty: 'Bir ad yaz.',
       errTooLong: 'Ad en fazla 30 karakter olabilir.',
       errDuplicate: 'Bu adla bir oyuncu zaten var.',
-      errFull: 'Listeye en fazla 100 oyuncu eklenebilir.',
+      errFull: 'Liste dolu. En fazla 100 oyuncu eklenebilir.',
       newMatch: 'Yeni maç',
       registerMatch: 'Maç kaydet',
       playerA: 'Oyuncu A',
@@ -327,7 +327,7 @@ export const tr: SiteContent = {
       confirmMatch: 'Maçı kaydet',
       needTwoPlayers: 'Maç kaydetmek için en az iki oyuncu ekle.',
       pickTwo: 'İki oyuncuyu ve kazananı seç. Onaylamadan önce puan değişimini görürsün.',
-      matchesFull: 'Listeye en fazla 2000 maç kaydedilebilir.',
+      matchesFull: 'Liste dolu. En fazla 2000 maç kaydedilebilir.',
       doublesNote: 'Burada tekler maçı kaydedersin. Çiftler uygulamada var.',
       standings: 'Sıralama',
       colRank: 'Sıra',
@@ -335,7 +335,7 @@ export const tr: SiteContent = {
       colRating: 'ELO',
       colRecord: 'G-M',
       colRecordDraw: 'G-B-M',
-      colLast: 'Son',
+      colLast: 'Değişim',
       history: 'Maç geçmişi',
       historyShowing: '{total} maçtan son {shown} tanesi gösteriliyor.',
       beat: '{winner}, {loser} karşısında kazandı',
@@ -343,7 +343,7 @@ export const tr: SiteContent = {
       undo: 'Son maçı geri al',
       noMatches: 'Henüz maç yok.',
       data: 'Listeyi taşı veya temizle',
-      dataHint: 'Dışa aktarınca bir veri dosyası oluşur. Listeyi geri getirmek için bu dosyayı burada, aynı tarayıcıda ya da başka bir tarayıcıda içe aktar.',
+      dataHint: 'Listeyi saklamak için bir dosyaya dışa aktar. Listeyi geri getirmek için bu dosyayı burada, aynı tarayıcıda ya da başka bir tarayıcıda içe aktar.',
       exportFile: 'Dışa aktar',
       importFile: 'İçe aktar',
       clear: 'Listeyi temizle',
@@ -353,7 +353,7 @@ export const tr: SiteContent = {
       yesReplace: 'Evet, değiştir',
       importErrors: {
         notJson: 'Dosya okunamadı. Buradan dışa aktarılmış bir dosya seç.',
-        tooLarge: 'Dosya, buradan alınmış bir liste olamayacak kadar büyük.',
+        tooLarge: 'Dosya içe aktarmak için çok büyük.',
         wrongFormat: 'Bu, buradan dışa aktarılmış bir liste değil.',
         wrongVersion: 'Dosya başka bir sürümle oluşturulmuş ve burada okunamıyor.',
         tooMany: 'Dosyada, listenin alabileceğinden fazla oyuncu ya da maç var.',
@@ -362,11 +362,11 @@ export const tr: SiteContent = {
     },
     local: {
       h2: 'Liste sadece senin tarayıcında',
-      body: 'Her şey bu cihazda saklanır. Hiçbir yere bir şey gönderilmez, listeyi senden başka kimse görmez. Tarayıcı verilerini silersen liste de silinir. Saklamak ya da başka bir yere taşımak istiyorsan listeyi dışa aktar.',
+      body: 'Her şey bu cihazda saklanır. Liste hiçbir yere gönderilmez ve onu senden başka kimse görmez. Tarayıcı verilerini silersen liste de silinir. Saklamak ya da başka bir yere taşımak istiyorsan listeyi dışa aktar.',
     },
     app: {
-      h2: 'Uygulamada liste bulutta',
-      body: "Burada liste tek bir tarayıcıya bağlıdır ve maçları sadece sen kaydedersin. ELO Rankings'te ise sıralama bulutta. Herkes kendi telefonunda görür, biri maç kaydettiğinde de herkeste canlı olarak güncellenir.",
+      h2: 'Uygulamada sıralama bulutta',
+      body: "Burada liste tek bir tarayıcıya bağlıdır ve maçları sadece sen kaydedersin. ELO Rankings'te ise sıralama bulutta. Herkes kendi telefonunda görür, biri maç kaydettiğinde de herkeste anında güncellenir.",
       points: [
         'Herkes kendi maçını kaydeder',
         'Oyuncuları QR koduyla ya da bağlantıyla davet et',
@@ -384,7 +384,7 @@ export const tr: SiteContent = {
         },
         {
           q: 'Listeyi başkalarıyla paylaşabilir miyim?',
-          a: 'Listeyi dosya olarak dışa aktarıp gönderebilirsin. Alan kişi dosyayı burada içe aktarır ve bir kopyasına sahip olur. Kopyalar sonradan birbirine bağlı kalmaz. Aynı listeyi birkaç kişi tutacaksa bunun için uygulama daha uygun.',
+          a: 'Listeyi dosya olarak dışa aktarıp gönderebilirsin. Alan kişi dosyayı burada içe aktarır ve bir kopyasına sahip olur. Bir kopyada yapılan değişiklikler diğerine yansımaz. Aynı listeyi birkaç kişi tutacaksa bunun için uygulama daha uygun.',
         },
         {
           q: 'Uygulamayla aynı şekilde mi hesaplıyor?',
@@ -392,7 +392,7 @@ export const tr: SiteContent = {
         },
         {
           q: 'Uygulamadan farkı ne?',
-          a: 'Burada tek bir liste ve sadece tekler var, maçları da yalnız sen kaydediyorsun. Uygulamada ise liste bulutta: herkes kendi telefonunda görür ve biri maç kaydettiğinde canlı olarak güncellenir. Uygulamada ayrıca davetler, sohbet ve çiftler de var.',
+          a: 'Burada tek bir liste ve sadece tekler var, maçları da yalnız sen kaydediyorsun. Uygulamada ise liste bulutta: herkes kendi telefonunda görür ve biri maç kaydettiğinde anında güncellenir. Uygulamada ayrıca davetler, sohbet ve çiftler de var.',
         },
       ],
     },
@@ -400,7 +400,7 @@ export const tr: SiteContent = {
 
   sports: {
     labels: {
-      stepsEyebrow: 'İlk adımlar',
+      stepsEyebrow: 'Üç adım',
       faqHeading: 'Sık sorulan sorular',
       eloLinkTitle: 'ELO sistemi nasıl çalışır?',
       eloLinkBody: 'Anlatım, grafikler ve hesaplama aracı.',
@@ -410,12 +410,12 @@ export const tr: SiteContent = {
     pages: {
       'table-tennis': {
         meta: {
-          title: 'Masa tenisi sıralaması: kulüp ve ofis uygulaması',
+          title: 'Masa tenisi sıralama uygulaması: kulüp ve ofis',
           description:
             'Kulüpte, ofiste ya da arkadaşlarınla masa tenisi için ELO sıralaması oluştur. Tekler ve çiftler maçlarını saniyeler içinde kaydet, en iyinin kim olduğunu gör.',
         },
         headline: { pre: '', big: 'Masa tenisi', post: 'için ELO sıralaması' },
-        lead: 'ELO Rankings, masada kimin en iyi olduğunu takip eder. Her zamanki gibi oynarsın, sadece kazananı kaydedersin. Sıralama bulutta olduğu için gruptaki herkesin telefonunda canlı olarak güncellenir.',
+        lead: 'ELO Rankings, masada kimin en iyi olduğunu takip eder. Her zamanki gibi oynarsın, sadece kazananı kaydedersin. Sıralama bulutta olduğu için gruptaki herkesin telefonunda anında güncellenir.',
         why: {
           h2: 'ELO masa tenisine neden uygun?',
           items: [
@@ -424,7 +424,7 @@ export const tr: SiteContent = {
               body: 'Masa tenisinde bir akşamda pek çok sonuç çıkar. ELO her birini kullanır, bu yüzden sıralama kısa sürede şekillenir.',
             },
             {
-              title: 'Düzensiz katılım sorun değil',
+              title: 'Herkesin aynı sıklıkta oynaması gerekmez',
               body: 'Kimi her hafta oynar, kimi ayda bir. Puanlar ne sıklıkta geldiğine değil, kiminle oynadığına bağlıdır.',
             },
             {
@@ -442,11 +442,11 @@ export const tr: SiteContent = {
             },
             {
               title: 'Oyuncuları davet et',
-              body: 'Bir bağlantı ya da QR kodu paylaş. İstersen QR posterini yazdırıp masanın yanına da asabilirsin.',
+              body: 'Bir bağlantı ya da QR kodu paylaş. İstersen QR kodlu posteri yazdırıp masanın yanına da asabilirsin.',
             },
             {
               title: 'Maçları kaydet',
-              body: 'İki oyuncuyu seç ve kazanana dokun. Sıralama anında güncellenir ve herkes kendi telefonunda görür.',
+              body: 'İki oyuncuyu seç ve kazananı belirt. Sıralama anında güncellenir ve herkes kendi telefonunda görür.',
             },
           ],
         },
@@ -454,21 +454,21 @@ export const tr: SiteContent = {
           {
             h2: 'Kulüpte',
             body: [
-              'Kulüp içi bir sıralamayla oyuncular sezon boyunca kendi gelişimlerini takip eder. Kime meydan okuyacaklarını görürler, yeni üyeler de seviyesini bulur.',
+              'Kulüp içi bir sıralamayla oyuncular sezon boyunca kendi gelişimlerini takip eder. Kime meydan okuyacaklarını görürler, yeni üyeler de kendi seviyelerini görür.',
               'Maçları kimin kaydedebileceğine sen karar verirsin: tüm üyeler ya da sadece sıralamayı yönetenler. Sezon bitince ilk üçü sohbette duyurur ve sıfırdan başlarsın.',
             ],
           },
           {
             h2: 'Ofiste',
             body: [
-              'QR posterini masanın yanına as. İş arkadaşların, kimsenin liste tutmasına gerek kalmadan sıralamaya katılır. Öğle arasında bir maç beş dakika sürer, kaydetmesi ise beş saniye.',
+              'QR kodlu posteri masanın yanına as. İş arkadaşların, kimsenin liste tutmasına gerek kalmadan sıralamaya katılır. Öğle arasında bir maç beş dakika sürer, kaydetmesi ise beş saniye.',
               'Her sıralamanın kendi sohbeti var, biri seni sıralamada geçtiğinde de bildirim alabilirsin.',
             ],
           },
           {
             h2: 'Tekler ve çiftler',
             body: [
-              'Uygulama, aynı sıralamada hem tekleri hem çiftleri destekler. Çiftlerde iki takımın puan ortalamaları karşılaşır ve takımdaki iki oyuncu da aynı değişimi alır.',
+              'Uygulama, aynı sıralamada hem tekleri hem çiftleri destekler. Çiftlerde her takımın puan ortalaması kullanılır ve takımdaki iki oyuncu da aynı miktarda puan kazanır ya da kaybeder.',
               'Her oyuncunun kendi ELO puanı vardır, bu yüzden takım arkadaşını dilediğin gibi değiştirebilirsin.',
             ],
           },
@@ -476,7 +476,7 @@ export const tr: SiteContent = {
         faq: [
           {
             q: 'Uygulama ücretli mi?',
-            a: 'Uygulamanın kullanımı ücretsiz, reklam yok. İstediğin kadar maç kaydedebilir, kendine ait bir çevrimiçi sıralama oluşturabilir ve dilediğin kadar başka sıralamaya katılabilirsin. Premium isteğe bağlıdır ve ELO gelişim grafiği, her rakibe karşı istatistik gibi ek özellikler sunar.',
+            a: 'Uygulamanın kullanımı ücretsiz, reklam yok. İstediğin kadar maç kaydedebilir, kendine ait bir çevrim içi sıralama oluşturabilir ve dilediğin kadar başka sıralamaya katılabilirsin. Premium isteğe bağlıdır ve ELO gelişim grafiği, her rakibe karşı istatistik gibi ek özellikler sunar.',
           },
           {
             q: 'Herkesin uygulamayı indirmesi gerekiyor mu?',
@@ -495,26 +495,26 @@ export const tr: SiteContent = {
 
       foosball: {
         meta: {
-          title: 'Langırt sıralaması: ofis ve kulüp uygulaması',
+          title: 'Langırt sıralama uygulaması: ofis ve kulüp',
           description:
             'Langırt için ELO sıralaması oluştur. Tekler ve çiftler maçlarını saniyeler içinde kaydet, takım arkadaşını dilediğin gibi değiştir, masanın en iyisini gör.',
         },
         headline: { pre: '', big: 'Langırt', post: 'için ELO sıralaması' },
-        lead: 'Langırt (masa futbolu) çoğu zaman ikiye iki oynanır ve takım arkadaşları sık sık değişir. ELO Rankings yine de her oyuncuya kendi ELO puanını verir. Sıralama bulutta olduğu için gruptaki herkesin telefonunda canlı olarak güncellenir.',
+        lead: 'Langırt (masa futbolu) çoğu zaman ikiye iki oynanır ve takım arkadaşları sık sık değişir. ELO Rankings yine de her oyuncuya kendi ELO puanını verir. Sıralama bulutta olduğu için gruptaki herkesin telefonunda anında güncellenir.',
         why: {
           h2: 'ELO langırta neden uygun?',
           items: [
             {
               title: 'Çiftlerde herkese ayrı puan',
-              body: 'İki takımın puan ortalamaları karşılaşır ve takımdaki iki oyuncu da aynı değişimi alır. Takım arkadaşını istediğin kadar değiştir.',
+              body: 'Hesapta her takımın puan ortalaması kullanılır ve takımdaki iki oyuncu da aynı miktarda puan kazanır ya da kaybeder. Takım arkadaşını istediğin kadar değiştir.',
             },
             {
-              title: 'Her seviyeye adil',
+              title: 'Her seviye için adil',
               body: 'Daha güçlü bir takımı yenersen çok puan alırsın. Daha zayıf bir takımı yenersen az puan alırsın. Kolay maç seçmek kazandırmaz.',
             },
             {
               title: 'Molaya sığacak kadar hızlı',
-              body: 'Oyuncuları seç ve kazanan takıma dokun. Birkaç saniye sürer, o yüzden kimse üşenmez.',
+              body: 'Oyuncuları seç ve kazanan takımı belirt. Birkaç saniye sürer.',
             },
           ],
         },
@@ -522,8 +522,8 @@ export const tr: SiteContent = {
           h2: 'Nasıl başlanır?',
           items: [
             { title: 'Sıralama oluştur', body: 'Spor olarak Langırt seç ve çiftleri aç. Oyuncuları misafir olarak ekle ya da davet et.' },
-            { title: 'QR kodunu as', body: 'QR posterini yazdırıp masanın yanına as. Yeni oyuncular doğrudan sıralamaya girer.' },
-            { title: 'Maçları kaydet', body: 'Dört oyuncuyu seç ve kazanan takıma dokun. Sıralama anında güncellenir ve herkes kendi telefonunda görür.' },
+            { title: 'QR kodunu as', body: 'QR kodlu posteri yazdırıp masanın yanına as. Yeni oyuncular hemen sıralamaya katılabilir.' },
+            { title: 'Maçları kaydet', body: 'Dört oyuncuyu seç ve kazanan takımı belirt. Sıralama anında güncellenir ve herkes kendi telefonunda görür.' },
           ],
         },
         sections: [
@@ -552,12 +552,12 @@ export const tr: SiteContent = {
 
       darts: {
         meta: {
-          title: 'Dart sıralaması: kulüp ve arkadaşlar için uygulama',
+          title: 'Dart sıralama uygulaması: kulüp ve arkadaşlar',
           description:
             'Kulüpte, barda ya da evde dart için ELO sıralaması oluştur. Kimin kazandığını saniyeler içinde kaydet, sıralamayı sezon boyunca takip et.',
         },
         headline: { pre: '', big: 'Dart', post: 'için ELO sıralaması' },
-        lead: 'ELO Rankings ile dart grubunun bulutta ortak bir sıralaması olur. Her zamanki gibi oynar, kimin kazandığını kaydedersin. Sıralama, gruptaki herkesin telefonunda canlı olarak güncellenir.',
+        lead: 'ELO Rankings ile dart grubunun bulutta ortak bir sıralaması olur. Her zamanki gibi oynar, kimin kazandığını kaydedersin. Sıralama, gruptaki herkesin telefonunda anında güncellenir.',
         why: {
           h2: 'ELO darta neden uygun?',
           items: [
@@ -566,12 +566,12 @@ export const tr: SiteContent = {
               body: 'Kulübün en iyisini yenmek, yeni başlayan birini yenmekten daha çok puan getirir. Sıralama sadece galibiyet sayısını değil, gücü gösterir.',
             },
             {
-              title: 'Herkes her seferinde gelmese de olur',
+              title: 'Herkesin aynı sıklıkta oynaması gerekmez',
               body: 'Herkes her akşam orada olmaz. ELO, oyuncular farklı sayıda maç yapmış olsa da çalışır.',
             },
             {
               title: 'Skor uygulamasıyla yan yana',
-              body: "Uygulama dart skoru tutmaz. Maçın kendisi için sevdiğin skor uygulamasını kullan, ELO Rankings'e sadece kazananı kaydet.",
+              body: "Uygulama dart skoru tutmaz. Skor için alıştığın uygulamayı ya da dart makinesini kullan, ELO Rankings'e sadece kazananı kaydet.",
             },
           ],
         },
@@ -579,8 +579,8 @@ export const tr: SiteContent = {
           h2: 'Nasıl başlanır?',
           items: [
             { title: 'Sıralama oluştur', body: 'Spor olarak Dart seç ve sıralamaya bir ad ver. Oyuncuları misafir olarak ekle ya da davet et.' },
-            { title: 'Oyuncuları davet et', body: 'Bir bağlantı ya da QR kodu paylaş veya QR posterini dart tahtasının yanına as.' },
-            { title: 'Maçları kaydet', body: 'İki oyuncuyu seç ve kazanana dokun. Sıralama anında güncellenir ve herkes kendi telefonunda görür.' },
+            { title: 'Oyuncuları davet et', body: 'Bir bağlantı ya da QR kodu paylaş veya QR kodlu posteri dart tahtasının yanına as.' },
+            { title: 'Maçları kaydet', body: 'İki oyuncuyu seç ve kazananı belirt. Sıralama anında güncellenir ve herkes kendi telefonunda görür.' },
           ],
         },
         sections: [
@@ -614,7 +614,7 @@ export const tr: SiteContent = {
             'Kulüpte, barda ya da ofiste bilardo için ELO sıralaması oluştur. Kimin kazandığını saniyeler içinde kaydet, masada en iyinin kim olduğunu gör.',
         },
         headline: { pre: '', big: 'Bilardo', post: 'için ELO sıralaması' },
-        lead: 'ELO Rankings ile bilardo grubunun bulutta ortak bir sıralaması olur. 8 top, 9 top ya da snooker oynaman fark etmez. Biri maç kaydettiğinde sıralama, gruptaki herkesin telefonunda canlı olarak güncellenir.',
+        lead: 'ELO Rankings ile bilardo grubunun bulutta ortak bir sıralaması olur. 3 bant, 8 top, 9 top ya da snooker oynaman fark etmez. Biri maç kaydettiğinde sıralama, gruptaki herkesin telefonunda anında güncellenir.',
         why: {
           h2: 'ELO bilardoya neden uygun?',
           items: [
@@ -627,7 +627,7 @@ export const tr: SiteContent = {
               body: 'ELO için bir kazananın olması yeterli. Her oyun türüne ayrı bir sıralama açabilir ya da hepsi için tek bir ortak sıralama kullanabilirsin.',
             },
             {
-              title: 'Herkes her seferinde gelmese de olur',
+              title: 'Herkesin aynı sıklıkta oynaması gerekmez',
               body: 'Kimi her hafta oynar, kimi seyrek. Puanlar maç sayısına değil, rakibe bağlıdır.',
             },
           ],
@@ -636,8 +636,8 @@ export const tr: SiteContent = {
           h2: 'Nasıl başlanır?',
           items: [
             { title: 'Sıralama oluştur', body: 'Spor olarak Bilardo veya Pool bilardo seç ve sıralamaya bir ad ver. Oyuncuları misafir olarak ekle ya da davet et.' },
-            { title: 'Oyuncuları davet et', body: 'Bir bağlantı ya da QR kodu paylaş veya QR posterini masanın yanına as.' },
-            { title: 'Maçları kaydet', body: 'İki oyuncuyu seç ve kazanana dokun. Sıralama anında güncellenir ve herkes kendi telefonunda görür.' },
+            { title: 'Oyuncuları davet et', body: 'Bir bağlantı ya da QR kodu paylaş veya QR kodlu posteri masanın yanına as.' },
+            { title: 'Maçları kaydet', body: 'İki oyuncuyu seç ve kazananı belirt. Sıralama anında güncellenir ve herkes kendi telefonunda görür.' },
           ],
         },
         sections: [
