@@ -12,6 +12,11 @@ export const metadata: Metadata = {
   title: SITE_NAME,
   description:
     'Create custom leaderboards for any game or competition with a fair ELO-based ranking system.',
+  // Eierskap i Google Search Console (område https://elorankings.com/, HTML-tagg).
+  // Må bli stående så lenge området skal være bekreftet.
+  verification: {
+    google: 'UEruBhKNI3q4Km037_w40Xq9S_F4Ba8nsGzGZDRYaMg',
+  },
 }
 
 export default function RootLayout({
