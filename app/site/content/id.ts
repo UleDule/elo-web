@@ -30,7 +30,7 @@ export const id: SiteContent = {
     learn: {
       heading: 'Pelajari lebih lanjut',
       eloTitle: 'Cara kerja rating ELO',
-      eloBody: 'Cara menghitung ELO, ilustrasi yang bisa kamu coba sendiri, dan kalkulator untuk pertandinganmu.',
+      eloBody: 'Pelajari cara menghitung ELO, coba ilustrasinya sendiri, dan pakai kalkulator untuk pertandinganmu.',
       sportsHeading: 'ELO Rankings untuk olahragamu',
     },
     footer: {
@@ -43,15 +43,15 @@ export const id: SiteContent = {
   home: {
     title: 'ELO Rankings: aplikasi ranking tenis meja dan bulu tangkis',
     description:
-      'Buat ranking ELO untuk klub, kantor, atau gengmu. Catat pertandingan tenis meja, bulu tangkis, catur, dart, foosball, dan biliar. Gratis di iPhone dan Android.',
-    online: 'Semuanya tersimpan di cloud. Begitu ada yang mencatat pertandingan, peringkat langsung diperbarui di ponsel semua anggota.',
+      'Buat ranking ELO untuk klub, kantor, atau temanmu. Catat pertandingan tenis meja, bulu tangkis, catur, dart, foosball, dan biliar. Gratis di iPhone dan Android.',
+    online: 'Papan skor tersimpan di cloud. Begitu ada yang mencatat pertandingan, peringkat langsung diperbarui di ponsel semua anggota.',
   },
 
   elo: {
     meta: {
       title: 'Apa itu rating ELO? Penjelasan dan kalkulator',
       description:
-        'Rating ELO menunjukkan seberapa kuat seorang pemain dibanding yang lain. Lihat cara poin berpindah, fungsi faktor K, dan asal-usulnya, lalu coba kalkulatornya.',
+        'Rating ELO menunjukkan seberapa kuat seorang pemain dibanding yang lain. Lihat cara poin berubah, fungsi faktor K, dan asal-usulnya, lalu coba kalkulatornya.',
     },
     headline: { pre: 'Mengenal', big: 'rating ELO', post: '' },
     lead: 'Rating ELO adalah angka yang menunjukkan seberapa kuat seorang pemain dibanding pemain lain. Angka ini dihitung dari siapa yang kamu kalahkan dan siapa yang mengalahkanmu, bukan hanya dari seberapa sering kamu menang.',
@@ -70,47 +70,47 @@ export const id: SiteContent = {
         },
         {
           title: 'Siapa yang diunggulkan',
-          body: 'Selisih dua rating adalah sebuah prediksi. Kalau ratingmu 100 poin di atas lawan, kamu diperkirakan menang sekitar dua dari tiga pertandingan.',
+          body: 'Selisih dua rating bisa dipakai untuk memprediksi hasil. Kalau ratingmu 100 poin di atas lawan, kamu diperkirakan menang sekitar dua dari tiga pertandingan.',
         },
         {
           title: 'Siapa lawan yang sepadan',
           body: 'Dua pemain dengan rating hampir sama akan menghasilkan pertandingan yang seimbang. Karena itu ELO juga dipakai untuk matchmaking: mengatur pertandingan yang hasilnya sulit ditebak.',
         },
       ],
-      note: 'Angka ini hanya berlaku di dalam grup tempat angka itu dihitung. Rating 1200 di tenis meja kantor tidak bisa dibandingkan dengan 1200 di catur.',
+      note: 'Rating hanya bermakna di dalam grup tempat rating itu dihitung. Rating 1200 di tenis meja kantor tidak bisa dibandingkan dengan 1200 di catur.',
     },
     how: {
-      h2: 'Begini cara poin berpindah',
+      h2: 'Cara poin bertambah dan berkurang',
       body: [
-        'Setelah setiap pertandingan, hasilnya dibandingkan dengan prediksi. Pemenang mendapat poin, dan yang kalah kehilangan poin dalam jumlah yang sama. Kalau pemain yang diunggulkan menang sesuai perkiraan, hanya sedikit poin yang berpindah. Kalau yang menang justru pemain dengan rating lebih rendah, poin yang berpindah banyak.',
-        'Dengan begitu, angkanya mengoreksi dirinya sendiri. Kalau ratingmu terlalu rendah, kamu akan menang lebih sering dari perkiraan, dan ratingmu naik. Kalau terlalu tinggi, kamu kehilangan poin. Makin banyak pertandingan yang kalian mainkan, makin dekat setiap pemain ke tempat yang semestinya.',
+        'Setelah setiap pertandingan, hasilnya dibandingkan dengan prediksi. Pemenang mendapat poin, dan yang kalah kehilangan poin dalam jumlah yang sama. Kalau pemain yang diunggulkan menang sesuai perkiraan, perubahannya kecil. Kalau yang menang justru pemain dengan rating lebih rendah, perubahannya besar.',
+        'Dengan begitu, rating mengoreksi dirinya sendiri. Kalau ratingmu terlalu rendah, kamu akan menang lebih sering dari perkiraan, dan ratingmu naik. Kalau terlalu tinggi, kamu kehilangan poin. Makin banyak pertandingan yang kalian mainkan, makin tepat rating mencerminkan kemampuan setiap pemain.',
       ],
     },
     formula: {
       h2: 'Rumus ELO',
-      intro: 'Perhitungannya terdiri dari dua langkah. Pertama, perkiraan hasil dihitung dari selisih rating. Setelah itu, rating disesuaikan dengan apa yang benar-benar terjadi.',
+      intro: 'Perhitungannya terdiri dari dua langkah. Pertama, perkiraan hasil dihitung dari selisih rating. Setelah itu, rating disesuaikan dengan hasil pertandingan.',
       expectedLabel: 'Perkiraan hasil',
       expected: 'E = 1 / (1 + 10^((rating lawan − ratingmu) / 400))',
       newLabel: 'Rating baru',
       updated: 'rating baru = rating lama + K × (hasil − E)',
       legend: [
         'Hasil bernilai 1 untuk menang, 0,5 untuk seri, dan 0 untuk kalah.',
-        'E adalah angka antara 0 dan 1. Kalau E bernilai 0,64, kamu diperkirakan meraih 64 persen poin.',
+        'E adalah angka antara 0 dan 1. Kalau E bernilai 0,64, rata-rata kamu diperkirakan meraih 0,64 poin per pertandingan.',
         'K adalah faktor K. Nilainya menentukan seberapa besar rating bisa berubah dalam satu pertandingan.',
-        '400 adalah skala tetap: kalau ratingmu 400 poin di atas lawan, kamu diperkirakan menang sekitar sepuluh dari sebelas pertandingan.',
+        '400 adalah konstanta dalam rumus: kalau ratingmu 400 poin di atas lawan, kamu diperkirakan menang sekitar sepuluh dari sebelas pertandingan.',
       ],
     },
     kFactor: {
       h2: 'Apa itu faktor K?',
       body: [
-        'Faktor K menentukan seberapa besar satu pertandingan bisa mengubah rating. Dengan K tinggi, rating cepat naik dan turun. Dengan K rendah, peringkat lebih stabil dan butuh lebih banyak pertandingan untuk berubah.',
-        'K mana yang cocok tergantung seberapa sering kalian bermain. Di catur tingkat atas, faktor K-nya 10, sehingga rating para pemain terbaik bergerak pelan.',
+        'Faktor K menentukan seberapa besar satu pertandingan bisa mengubah rating. Dengan K tinggi, rating cepat naik dan turun. Dengan K rendah, rating lebih stabil dan butuh lebih banyak pertandingan untuk berubah.',
+        'K mana yang cocok tergantung seberapa sering kalian bermain. Di catur tingkat atas, faktor K-nya 10, sehingga rating para pemain terbaik berubah pelan.',
       ],
-      equalLabel: 'Menang melawan pemain yang sama kuat memberi',
+      equalLabel: 'Menang melawan pemain dengan rating yang sama memberi',
       rows: [
         { name: 'Lambat', k: 16, fits: 'Untuk grup yang sering bermain dan ingin peringkat yang stabil.' },
         { name: 'Normal', k: 32, fits: 'Pilihan yang umum. Cocok untuk kebanyakan grup.' },
-        { name: 'Cepat', k: 64, fits: 'Untuk grup yang jarang bermain, atau yang ingin setiap pertandingan terasa pengaruhnya.' },
+        { name: 'Cepat', k: 64, fits: 'Untuk grup yang jarang bermain, atau yang ingin setiap pertandingan lebih berpengaruh.' },
       ],
     },
     calculator: {
@@ -135,15 +135,15 @@ export const id: SiteContent = {
       items: [
         {
           h3: 'Rating awal',
-          body: 'Semua pemain mulai dari angka yang sama, misalnya 1000. Angkanya sendiri tidak berarti apa-apa. Yang penting adalah selisih rating di antara para pemain. Pemain baru yang jago akan cepat naik, karena menang melawan pemain dengan rating lebih tinggi memberi banyak poin.',
+          body: 'Semua pemain mulai dari angka yang sama, misalnya 1000. Angkanya sendiri tidak berarti apa-apa. Yang penting adalah selisih rating di antara para pemain. Rating pemain baru yang jago akan cepat naik, karena menang melawan pemain dengan rating lebih tinggi memberi banyak poin.',
         },
         {
           h3: 'Seri',
-          body: 'Seri dihitung sebagai setengah kemenangan bagi kedua pemain. Kalau rating keduanya sama, tidak ada poin yang berpindah. Kalau salah satunya punya rating lebih tinggi, beberapa poin berpindah ke lawannya.',
+          body: 'Seri dihitung sebagai setengah kemenangan bagi kedua pemain. Kalau rating keduanya sama, rating tidak berubah. Kalau salah satunya punya rating lebih tinggi, lawannya mendapat beberapa poin.',
         },
         {
           h3: 'Ganda',
-          body: 'Cara yang umum untuk menghitung ganda adalah mengambil rata-rata rating tiap tim, lalu kedua rata-rata itu dipertemukan seperti dua pemain biasa. Kedua pemain dalam satu tim mendapat perubahan yang sama, tetapi masing-masing tetap punya rating sendiri. Jadi kalian bisa berganti pasangan dari satu pertandingan ke pertandingan berikutnya.',
+          body: 'Cara yang umum untuk menghitung ganda adalah mengambil rata-rata rating tiap tim, lalu pertandingan dihitung seolah-olah dua pemain dengan rating rata-rata itu bertanding. Kedua pemain dalam satu tim mendapat atau kehilangan poin yang sama, tetapi masing-masing tetap punya rating sendiri. Jadi kalian bisa berganti pasangan dari satu pertandingan ke pertandingan berikutnya.',
         },
       ],
     },
@@ -161,13 +161,13 @@ export const id: SiteContent = {
       recognized: {
         h3: 'Kenapa sistem ini begitu diakui?',
         body: [
-          'Di catur, angka ini sudah menjadi tolok ukurnya. Gelar pun bergantung padanya: gelar Grandmaster antara lain mensyaratkan rating 2500.',
+          'Di catur, rating ELO sudah menjadi tolok ukur. Gelar pun bergantung padanya: gelar Grandmaster antara lain mensyaratkan rating 2500.',
         ],
       },
       today: {
         h3: 'Jauh melampaui papan catur',
         body: [
-          'Sekarang prinsip yang sama dipakai di sepak bola, basket, biliar, board game, dan esports. Peringkat dunia sepak bola putra didasarkan pada ELO sejak 2018, begitu juga peringkat putri. Di tenis meja Jerman, semua pemain aktif punya angka rating serupa sejak 2011.',
+          'Sekarang prinsip yang sama dipakai di sepak bola, basket, biliar, board game, dan esports. Peringkat dunia sepak bola putra didasarkan pada ELO sejak 2018, begitu juga peringkat putri. Di tenis meja Jerman, semua pemain aktif punya rating yang dihitung dengan cara serupa sejak 2011.',
           'Situs catur dan banyak game online memakai variasi sistem ini untuk matchmaking: kamu dipertemukan dengan lawan yang kemampuannya kurang lebih setara denganmu.',
         ],
       },
@@ -183,30 +183,30 @@ export const id: SiteContent = {
       items: [
         {
           q: 'Berapa rating ELO yang bagus?',
-          a: 'Tergantung grupnya. Angka itu hanya bermakna kalau dibandingkan dengan pemain lain di grup yang sama. Kalau ratingmu di atas rating awal, berarti poin yang kamu ambil lebih banyak daripada yang kamu lepas.',
+          a: 'Tergantung grupnya. Angka itu hanya bermakna kalau dibandingkan dengan pemain lain di grup yang sama. Kalau ratingmu di atas rating awal, berarti kamu sudah mendapat lebih banyak poin daripada yang hilang.',
         },
         {
           q: 'Apakah poin bisa berkurang saat menang?',
-          a: 'Tidak. Kemenangan tidak pernah mengurangi poin. Melawan pemain yang ratingnya jauh lebih rendah, kemenangan bisa hanya memberi satu poin, atau nol setelah perubahannya dibulatkan ke angka bulat.',
+          a: 'Tidak. Kemenangan tidak pernah mengurangi poin. Melawan pemain yang ratingnya jauh lebih rendah, kemenangan bisa hanya memberi satu poin, atau nol setelah perubahannya dibulatkan ke bilangan bulat.',
         },
         {
           q: 'Apakah jumlah pertandingan tiap pemain harus sama?',
           a: 'Tidak. Poin bergantung pada siapa lawanmu dan bagaimana hasilnya, bukan pada berapa banyak pertandingan yang sudah kamu mainkan. Karena itu ELO cocok untuk grup yang sebagian anggotanya lebih sering main daripada yang lain. Tapi rating pemain yang baru main sedikit pertandingan masih kurang pasti.',
         },
         {
-          q: 'Apakah ELO sama dengan klasemen biasa?',
-          a: 'Tidak. Klasemen biasa menghitung jumlah kemenangan. ELO memperhitungkan siapa yang kamu kalahkan, jadi menang melawan pemain terbaik nilainya jauh lebih besar daripada menang melawan pemain di posisi terbawah.',
+          q: 'Apakah ELO sama dengan klasemen liga?',
+          a: 'Tidak. Di klasemen liga, setiap kemenangan bernilai sama. ELO memperhitungkan siapa yang kamu kalahkan, jadi menang melawan pemain terbaik nilainya jauh lebih besar daripada menang melawan pemain di posisi terbawah.',
         },
       ],
     },
     app: {
-      h2: 'Coba bareng gengmu sendiri',
+      h2: 'Coba bersama grupmu sendiri',
       body: 'Aplikasi ELO Rankings menghitung semua ini untukmu. Buat papan skor, undang pemain dengan kode QR, dan catat pertandingan dengan beberapa ketukan. Papan skor tersimpan di cloud: begitu ada yang mencatat pertandingan, peringkat langsung diperbarui untuk semua anggota.',
       pointsHeading: 'Cara aplikasi menghitung',
       points: [
         'Semua pemain mulai dari 1000. Dengan Premium, kamu bisa memilih angka lain.',
         'Kamu memilih faktor K untuk tiap papan skor: Lambat, Normal, atau Cepat.',
-        'Perubahan dibulatkan ke angka bulat.',
+        'Perubahan dibulatkan ke bilangan bulat.',
         'Kamu sendiri yang menentukan apakah seri diizinkan.',
         'Ganda dihitung dengan rata-rata rating tiap tim.',
         'Kalkulator di halaman ini menghitung dengan cara yang sama.',
@@ -219,16 +219,16 @@ export const id: SiteContent = {
       duel: {
         eyebrow: 'Coba sendiri',
         prompt: 'Siapa yang menang? Tekan salah satunya.',
-        again: 'Tekan beberapa kali lagi dan lihat peluangnya bergeser.',
+        again: 'Tekan beberapa kali lagi dan lihat peluangnya berubah.',
         kLabel: 'Faktor K 32',
         asExpected: 'Sesuai perkiraan. Hanya sedikit poin yang berpindah.',
         upset: 'Kejutan. Banyak poin yang berpindah.',
-        even: 'Dari awal sudah seimbang. Yang berpindah sekitar setengah faktor K.',
+        even: 'Dari awal sudah seimbang. Pemenang mendapat sekitar setengah faktor K.',
         reset: 'Mulai lagi',
       },
       curve: {
         title: 'Dari selisih rating ke peluang menang',
-        caption: 'Geser tombolnya dan lihat bagaimana selisih rating mengubah peluang menang. Poin dihitung dengan faktor K 32.',
+        caption: 'Geser slider dan lihat bagaimana selisih rating mengubah peluang menang. Poin dihitung dengan faktor K 32.',
         slider: 'Selisih rating',
         above: 'Ratingmu {n} poin di atas lawan',
         below: 'Ratingmu {n} poin di bawah lawan',
@@ -243,7 +243,7 @@ export const id: SiteContent = {
       },
       doubles: {
         title: 'Contoh hitungan pertandingan ganda',
-        caption: 'Kedua rata-rata dipertemukan seperti dua pemain. Kedua pemain dalam satu tim mendapat perubahan yang sama pada ratingnya masing-masing.',
+        caption: 'Pertandingan dihitung seolah-olah dua pemain dengan rating rata-rata itu bertanding. Kedua pemain dalam satu tim mendapat atau kehilangan poin yang sama, masing-masing pada ratingnya sendiri.',
         teamA: 'Tim A',
         teamB: 'Tim B',
         average: 'Rata-rata',
@@ -257,7 +257,7 @@ export const id: SiteContent = {
         },
         {
           year: '1970',
-          text: 'Federasi catur internasional menyusul. Selama bertahun-tahun, Elo sendiri yang menghitung angka-angkanya.',
+          text: 'Federasi catur internasional juga mengadopsinya. Selama bertahun-tahun, Elo sendiri yang menghitung ratingnya.',
         },
         { year: 'Sekarang', text: 'Angka ini dipakai di berbagai olahraga dan permainan di seluruh dunia, dari catur dan sepak bola sampai esports.' },
       ],
@@ -269,7 +269,7 @@ export const id: SiteContent = {
         im: 'Master Internasional',
         fm: 'Master FIDE',
         cm: 'Kandidat Master',
-        note: 'Gelar Grandmaster dan Master Internasional juga mensyaratkan hasil yang kuat di turnamen.',
+        note: 'Gelar Grandmaster dan Master Internasional juga mensyaratkan prestasi yang baik di turnamen.',
       },
     },
   },
@@ -291,7 +291,7 @@ export const id: SiteContent = {
     ui: {
       loading: 'Memuat klasemen…',
       unnamed: 'Tanpa nama',
-      emptyTitle: 'Mulai klasemen baru',
+      emptyTitle: 'Buat klasemen',
       emptyBody: 'Tambahkan minimal dua pemain, lalu catat pertandingan pertama. Semua pemain mulai dari 1000.',
       editHeading: 'Edit klasemen',
       settings: 'Pengaturan',
@@ -313,7 +313,7 @@ export const id: SiteContent = {
       errEmpty: 'Tulis nama dulu.',
       errTooLong: 'Nama maksimal 30 karakter.',
       errDuplicate: 'Sudah ada pemain dengan nama itu.',
-      errFull: 'Klasemen ini hanya muat 100 pemain.',
+      errFull: 'Klasemen sudah penuh. Batasnya 100 pemain.',
       newMatch: 'Pertandingan',
       registerMatch: 'Catat pertandingan',
       playerA: 'Pemain A',
@@ -325,15 +325,15 @@ export const id: SiteContent = {
       confirmMatch: 'Catat pertandingan',
       needTwoPlayers: 'Tambahkan minimal dua pemain untuk mencatat pertandingan.',
       pickTwo: 'Pilih dua pemain dan siapa yang menang. Perubahan ratingnya terlihat sebelum kamu mengonfirmasi.',
-      matchesFull: 'Klasemen ini hanya muat 2000 pertandingan.',
-      doublesNote: 'Di sini kamu mencatat tunggal. Ganda ada di aplikasi.',
+      matchesFull: 'Klasemen sudah penuh. Batasnya 2000 pertandingan.',
+      doublesNote: 'Di sini hanya bisa mencatat tunggal. Ganda bisa dicatat di aplikasi.',
       standings: 'Klasemen',
       colRank: 'No.',
       colPlayer: 'Pemain',
       colRating: 'Rating',
       colRecord: 'M-K',
       colRecordDraw: 'M-S-K',
-      colLast: 'Terakhir',
+      colLast: 'Perubahan',
       history: 'Riwayat pertandingan',
       historyShowing: 'Menampilkan {shown} pertandingan terakhir dari total {total}.',
       beat: '{winner} mengalahkan {loser}',
@@ -341,7 +341,7 @@ export const id: SiteContent = {
       undo: 'Batalkan pertandingan terakhir',
       noMatches: 'Belum ada pertandingan.',
       data: 'Pindahkan atau kosongkan klasemen',
-      dataHint: 'Hasil ekspor berupa file data. Impor file itu di sini, di browser yang sama atau browser lain, untuk memunculkan kembali klasemenmu.',
+      dataHint: 'Ekspor klasemen ke file untuk menyimpannya. Impor file itu di sini, di browser yang sama atau browser lain, untuk memulihkan klasemenmu.',
       exportFile: 'Ekspor',
       importFile: 'Impor',
       clear: 'Kosongkan klasemen',
@@ -351,7 +351,7 @@ export const id: SiteContent = {
       yesReplace: 'Ya, ganti',
       importErrors: {
         notJson: 'File tidak bisa dibaca. Pilih file hasil ekspor dari halaman ini.',
-        tooLarge: 'File terlalu besar untuk sebuah klasemen dari halaman ini.',
+        tooLarge: 'File terlalu besar untuk diimpor.',
         wrongFormat: 'Ini bukan klasemen hasil ekspor dari halaman ini.',
         wrongVersion: 'File ini dibuat dengan versi lain dan tidak bisa dibaca di sini.',
         tooMany: 'Jumlah pemain atau pertandingan di file ini melebihi batas klasemen.',
@@ -360,7 +360,7 @@ export const id: SiteContent = {
     },
     local: {
       h2: 'Klasemen ini hanya tersimpan di browsermu',
-      body: 'Semuanya disimpan di perangkat ini. Tidak ada yang dikirim ke mana pun, dan orang lain tidak bisa melihat klasemenmu. Kalau data browser dihapus, klasemen ini ikut hilang. Ekspor dulu kalau kamu ingin menyimpannya atau memindahkannya.',
+      body: 'Semuanya disimpan di perangkat ini. Klasemen ini tidak dikirim ke mana pun, dan orang lain tidak bisa melihatnya. Kalau data browser dihapus, klasemen ini ikut hilang. Ekspor dulu kalau kamu ingin menyimpannya atau memindahkannya.',
     },
     app: {
       h2: 'Di aplikasi, klasemennya ada di cloud',
@@ -382,7 +382,7 @@ export const id: SiteContent = {
         },
         {
           q: 'Bisakah klasemen ini dibagikan ke orang lain?',
-          a: 'Kamu bisa mengekspor klasemen sebagai file lalu mengirimkannya. Penerima mengimpor file itu di sini dan mendapat salinannya. Setelah itu, kedua salinan tidak saling terhubung. Kalau beberapa orang ingin mencatat di klasemen yang sama, aplikasinya lebih cocok.',
+          a: 'Kamu bisa mengekspor klasemen sebagai file lalu mengirimkannya. Penerima mengimpor file itu di sini dan mendapat salinannya. Kedua salinan tidak saling memperbarui. Kalau beberapa orang ingin mencatat di klasemen yang sama, aplikasinya lebih cocok.',
         },
         {
           q: 'Apakah hitungannya sama dengan aplikasi?',
@@ -398,7 +398,7 @@ export const id: SiteContent = {
 
   sports: {
     labels: {
-      stepsEyebrow: 'Langkah awal',
+      stepsEyebrow: 'Tiga langkah',
       faqHeading: 'Pertanyaan umum',
       eloLinkTitle: 'Cara kerja rating ELO',
       eloLinkBody: 'Penjelasan, ilustrasi, dan kalkulator.',
@@ -413,13 +413,13 @@ export const id: SiteContent = {
             'Buat ranking ELO tenis meja untuk klub, kantor, atau teman main. Catat pertandingan tunggal dan ganda dalam hitungan detik, dan lihat siapa yang paling jago.',
         },
         headline: { pre: 'Ranking ELO untuk', big: 'tenis meja', post: '' },
-        lead: 'ELO Rankings selalu tahu siapa yang paling jago di meja pingpong. Kalian main seperti biasa dan cukup mencatat pemenangnya. Papan skor tersimpan di cloud, jadi peringkat langsung diperbarui untuk semua anggota.',
+        lead: 'ELO Rankings menunjukkan siapa yang paling jago di meja pingpong. Kalian main seperti biasa dan cukup mencatat pemenangnya. Papan skor tersimpan di cloud, jadi peringkat langsung diperbarui untuk semua anggota.',
         why: {
           h2: 'Kenapa ELO cocok untuk tenis meja',
           items: [
             {
               title: 'Banyak pertandingan singkat',
-              body: 'Di tenis meja, sekali main saja sudah menghasilkan banyak pertandingan. ELO memakai semua hasilnya, jadi peringkatnya cepat terbentuk.',
+              body: 'Di tenis meja, satu sesi main saja sudah berisi banyak pertandingan. ELO memakai semua hasilnya, jadi peringkatnya cepat terbentuk.',
             },
             {
               title: 'Tidak harus rutin datang',
@@ -440,11 +440,11 @@ export const id: SiteContent = {
             },
             {
               title: 'Undang pemain',
-              body: 'Bagikan tautan atau kode QR. Kamu juga bisa mencetak poster QR dan menempelnya di dekat meja.',
+              body: 'Bagikan tautan atau kode QR. Kamu juga bisa mencetak poster dengan kode QR dan menempelnya di dekat meja.',
             },
             {
               title: 'Catat pertandingan',
-              body: 'Pilih kedua pemain dan ketuk pemenangnya. Peringkat langsung diperbarui, dan semua orang bisa melihatnya di ponsel masing-masing.',
+              body: 'Pilih kedua pemain dan tandai pemenangnya. Peringkat langsung diperbarui, dan semua orang bisa melihatnya di ponsel masing-masing.',
             },
           ],
         },
@@ -459,14 +459,14 @@ export const id: SiteContent = {
           {
             h2: 'Di kantor',
             body: [
-              'Tempel poster QR di dekat meja, dan rekan kerja bisa langsung bergabung tanpa ada yang perlu repot mengurus daftar pemain. Satu pertandingan pingpong di jam makan siang butuh lima menit, dan mencatatnya cukup lima detik.',
+              'Tempel poster dengan kode QR di dekat meja, dan rekan kerja bisa langsung bergabung tanpa ada yang perlu repot mengurus daftar pemain. Satu pertandingan pingpong di jam makan siang butuh lima menit, dan mencatatnya cukup lima detik.',
               'Setiap papan skor punya obrolan sendiri, dan kamu bisa dapat notifikasi saat ada yang menyalipmu di peringkat.',
             ],
           },
           {
             h2: 'Tunggal dan ganda',
             body: [
-              'Aplikasi ini mendukung tunggal dan ganda di papan skor yang sama. Di ganda, rata-rata rating kedua tim dipertemukan, dan kedua pemain dalam satu tim mendapat perubahan yang sama.',
+              'Aplikasi ini mendukung tunggal dan ganda di papan skor yang sama. Di ganda, perhitungannya memakai rata-rata rating tiap tim, dan kedua pemain dalam satu tim mendapat atau kehilangan poin yang sama.',
               'Setiap pemain punya rating sendiri, jadi kalian bebas berganti pasangan.',
             ],
           },
@@ -498,13 +498,13 @@ export const id: SiteContent = {
             'Buat ranking ELO foosball (sepak bola meja). Catat pertandingan tunggal dan ganda dalam hitungan detik, bebas ganti pasangan, dan lihat siapa yang paling jago.',
         },
         headline: { pre: 'Ranking ELO untuk', big: 'foosball', post: '' },
-        lead: 'Foosball (sepak bola meja) sering dimainkan dua lawan dua, dan pasangannya sering berganti dari satu pertandingan ke pertandingan berikutnya. ELO Rankings tetap memberi setiap pemain rating sendiri. Papan skor tersimpan di cloud, jadi peringkat langsung diperbarui untuk semua anggota.',
+        lead: 'Foosball (sepak bola meja) sering dimainkan dua lawan dua, dan pasangannya bisa berganti dari satu pertandingan ke pertandingan berikutnya. ELO Rankings tetap memberi setiap pemain rating sendiri. Papan skor tersimpan di cloud, jadi peringkat langsung diperbarui untuk semua anggota.',
         why: {
           h2: 'Kenapa ELO cocok untuk foosball',
           items: [
             {
               title: 'Ganda dengan rating masing-masing',
-              body: 'Rata-rata rating kedua tim dipertemukan, dan kedua pemain dalam satu tim mendapat perubahan yang sama. Ganti pasangan sesering yang kalian mau.',
+              body: 'Perhitungannya memakai rata-rata rating tiap tim, dan kedua pemain dalam satu tim mendapat atau kehilangan poin yang sama. Ganti pasangan sesering yang kalian mau.',
             },
             {
               title: 'Adil untuk semua level',
@@ -512,7 +512,7 @@ export const id: SiteContent = {
             },
             {
               title: 'Cukup cepat untuk jam istirahat',
-              body: 'Pilih pemainnya dan ketuk tim yang menang. Hanya butuh beberapa detik, jadi pertandingannya benar-benar tercatat.',
+              body: 'Pilih pemainnya dan tandai tim yang menang. Hanya butuh beberapa detik.',
             },
           ],
         },
@@ -520,8 +520,8 @@ export const id: SiteContent = {
           h2: 'Begini cara memulainya',
           items: [
             { title: 'Buat papan skor', body: 'Pilih Foosball sebagai olahraganya dan aktifkan ganda. Tambahkan pemain sebagai tamu, atau undang mereka.' },
-            { title: 'Tempel kode QR-nya', body: 'Cetak poster QR dan tempel di dekat meja, supaya pemain baru bisa langsung bergabung.' },
-            { title: 'Catat pertandingan', body: 'Pilih keempat pemain dan ketuk tim yang menang. Peringkat langsung diperbarui, dan semua orang bisa melihatnya di ponsel masing-masing.' },
+            { title: 'Tempel kode QR-nya', body: 'Cetak poster dengan kode QR dan tempel di dekat meja, supaya pemain baru bisa langsung bergabung.' },
+            { title: 'Catat pertandingan', body: 'Pilih keempat pemain dan tandai tim yang menang. Peringkat langsung diperbarui, dan semua orang bisa melihatnya di ponsel masing-masing.' },
           ],
         },
         sections: [
@@ -539,7 +539,7 @@ export const id: SiteContent = {
           },
           {
             q: 'Apakah aplikasinya mencatat jumlah gol?',
-            a: 'Tidak. Kalian hanya mencatat tim mana yang menang. ELO hanya butuh hasilnya.',
+            a: 'Tidak. Kalian hanya mencatat siapa yang menang. ELO hanya butuh hasilnya.',
           },
           {
             q: 'Apakah aplikasinya gratis?',
@@ -550,12 +550,12 @@ export const id: SiteContent = {
 
       darts: {
         meta: {
-          title: 'Aplikasi ranking dart untuk klub dan gengmu',
+          title: 'Aplikasi ranking dart untuk klub dan komunitas',
           description:
             'Buat ranking ELO untuk dart di klub, di kafe, atau di rumah. Catat siapa yang menang dalam hitungan detik, dan ikuti peringkatnya sepanjang musim.',
         },
         headline: { pre: 'Ranking ELO untuk', big: 'dart', post: '' },
-        lead: 'ELO Rankings memberi geng dartmu satu peringkat bersama di cloud. Kalian main seperti biasa dan mencatat siapa yang menang, lalu peringkat langsung diperbarui untuk semua anggota.',
+        lead: 'ELO Rankings memberi komunitas dartmu satu peringkat bersama di cloud. Kalian main seperti biasa dan mencatat siapa yang menang, lalu peringkat langsung diperbarui untuk semua anggota.',
         why: {
           h2: 'Kenapa ELO cocok untuk dart',
           items: [
@@ -577,8 +577,8 @@ export const id: SiteContent = {
           h2: 'Begini cara memulainya',
           items: [
             { title: 'Buat papan skor', body: 'Pilih Darts, lalu beri nama papan skornya. Tambahkan pemain sebagai tamu, atau undang mereka.' },
-            { title: 'Undang pemain', body: 'Bagikan tautan atau kode QR, atau tempel poster QR di dekat papan dart.' },
-            { title: 'Catat pertandingan', body: 'Pilih kedua pemain dan ketuk pemenangnya. Peringkat langsung diperbarui, dan semua orang bisa melihatnya di ponsel masing-masing.' },
+            { title: 'Undang pemain', body: 'Bagikan tautan atau kode QR, atau tempel poster dengan kode QR di dekat papan dart.' },
+            { title: 'Catat pertandingan', body: 'Pilih kedua pemain dan tandai pemenangnya. Peringkat langsung diperbarui, dan semua orang bisa melihatnya di ponsel masing-masing.' },
           ],
         },
         sections: [
@@ -592,7 +592,7 @@ export const id: SiteContent = {
         faq: [
           {
             q: 'Apakah aplikasinya menghitung skor 501 atau cricket?',
-            a: 'Tidak. ELO Rankings mencatat siapa yang menang, bukan lemparannya.',
+            a: 'Tidak. ELO Rankings mencatat siapa yang menang, bukan skor tiap lemparan.',
           },
           {
             q: 'Apakah bisa main ganda?',
@@ -612,13 +612,13 @@ export const id: SiteContent = {
             'Buat ranking ELO untuk biliar di klub, di tempat biliar, atau di kantor. Catat siapa yang menang dalam hitungan detik, dan lihat siapa yang paling jago di meja.',
         },
         headline: { pre: 'Ranking ELO untuk', big: 'biliar', post: '' },
-        lead: 'ELO Rankings memberi geng biliarmu satu peringkat bersama di cloud, apa pun permainannya: 8-ball, 9-ball, atau snooker. Begitu ada yang mencatat pertandingan, peringkat langsung diperbarui untuk semua anggota.',
+        lead: 'ELO Rankings memberi komunitas biliarmu satu peringkat bersama di cloud, apa pun permainannya: 8-ball, 9-ball, atau snooker. Begitu ada yang mencatat pertandingan, peringkat langsung diperbarui untuk semua anggota.',
         why: {
           h2: 'Kenapa ELO cocok untuk biliar',
           items: [
             {
               title: 'Siapa yang kamu kalahkan ikut dihitung',
-              body: 'Menang melawan pemain berperingkat tinggi memberi banyak poin. Menang melawan pemain berperingkat rendah hanya memberi sedikit.',
+              body: 'Menang melawan pemain dengan rating tinggi memberi banyak poin. Menang melawan pemain dengan rating rendah hanya memberi sedikit.',
             },
             {
               title: 'Cocok untuk semua jenis permainan',
@@ -634,8 +634,8 @@ export const id: SiteContent = {
           h2: 'Begini cara memulainya',
           items: [
             { title: 'Buat papan skor', body: 'Pilih Biliar atau Pool sebagai olahraganya, lalu beri nama papan skornya. Tambahkan pemain sebagai tamu, atau undang mereka.' },
-            { title: 'Undang pemain', body: 'Bagikan tautan atau kode QR, atau tempel poster QR di dekat meja.' },
-            { title: 'Catat pertandingan', body: 'Pilih kedua pemain dan ketuk pemenangnya. Peringkat langsung diperbarui, dan semua orang bisa melihatnya di ponsel masing-masing.' },
+            { title: 'Undang pemain', body: 'Bagikan tautan atau kode QR, atau tempel poster dengan kode QR di dekat meja.' },
+            { title: 'Catat pertandingan', body: 'Pilih kedua pemain dan tandai pemenangnya. Peringkat langsung diperbarui, dan semua orang bisa melihatnya di ponsel masing-masing.' },
           ],
         },
         sections: [
