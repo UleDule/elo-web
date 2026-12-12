@@ -126,10 +126,11 @@ export const es: SiteContent = {
       bWins: 'Gana B',
       kFactor: 'K-factor',
       kNames: { 16: 'Lento', 32: 'Normal', 64: 'Rápido' },
+      customK: 'Otro',
       winChance: 'Probabilidad de ganar',
       newRating: 'Nuevo ELO',
       change: 'Variación',
-      note: 'La probabilidad de ganar es el resultado esperado de la fórmula de arriba, donde un empate cuenta como media victoria. En dobles, usa el promedio del ELO de cada equipo.',
+      note: 'La probabilidad de ganar es el resultado esperado de la fórmula de más abajo, donde un empate cuenta como media victoria. En dobles, usa el promedio del ELO de cada equipo.',
     },
     good: {
       h2: 'ELO inicial, empates y dobles',

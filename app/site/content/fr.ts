@@ -147,10 +147,11 @@ const text: SiteContent = {
       bWins: 'B gagne',
       kFactor: 'Facteur K',
       kNames: { 16: 'Lent', 32: 'Normal', 64: 'Rapide' },
+      customK: 'Autre',
       winChance: 'Chances de victoire',
       newRating: 'Nouvel ELO',
       change: 'Variation',
-      note: 'Les chances de victoire correspondent au résultat attendu de la formule ci-dessus, un match nul comptant pour une demi-victoire. En double, utilise la moyenne des ELO de chaque équipe.',
+      note: 'Les chances de victoire correspondent au résultat attendu de la formule ci-dessous, un match nul comptant pour une demi-victoire. En double, utilise la moyenne des ELO de chaque équipe.',
     },
     good: {
       h2: 'ELO de départ, match nul et double',

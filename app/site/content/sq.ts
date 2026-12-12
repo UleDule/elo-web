@@ -126,10 +126,11 @@ export const sq: SiteContent = {
       bWins: 'Fiton B',
       kFactor: 'K-faktor',
       kNames: { 16: 'I ngadaltë', 32: 'Normal', 64: 'I shpejtë' },
+      customK: 'Tjetër',
       winChance: 'Shanset për fitore',
       newRating: 'Vlerësimi i ri',
       change: 'Ndryshimi',
-      note: 'Shanset për fitore janë rezultati i pritur nga formula më sipër, ku barazimi llogaritet si gjysmë fitoreje. Në Doubles, përdor mesataren e vlerësimeve të secilit ekip.',
+      note: 'Shanset për fitore janë rezultati i pritur nga formula më poshtë, ku barazimi llogaritet si gjysmë fitoreje. Në Doubles, përdor mesataren e vlerësimeve të secilit ekip.',
     },
     good: {
       h2: 'ELO fillestar, barazimi dhe Doubles',

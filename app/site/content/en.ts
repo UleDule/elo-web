@@ -121,10 +121,11 @@ export const en: SiteContent = {
       bWins: 'B wins',
       kFactor: 'K-factor',
       kNames: { 16: 'Slow', 32: 'Normal', 64: 'Fast' },
+      customK: 'Custom',
       winChance: 'Win chance',
       newRating: 'New rating',
       change: 'Change',
-      note: 'The win chance is the expected result from the formula above, with a draw counting as half a win. For doubles, use the average rating of each team.',
+      note: 'The win chance is the expected result from the formula below, with a draw counting as half a win. For doubles, use the average rating of each team.',
     },
     good: {
       h2: 'Starting rating, draws and doubles',

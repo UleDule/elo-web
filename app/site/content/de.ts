@@ -122,10 +122,11 @@ export const de: SiteContent = {
       bWins: 'B gewinnt',
       kFactor: 'K-Faktor',
       kNames: { 16: 'Langsam', 32: 'Normal', 64: 'Schnell' },
+      customK: 'Eigener',
       winChance: 'Siegchance',
       newRating: 'Neue Wertung',
       change: 'Änderung',
-      note: 'Die Siegchance ist das erwartete Ergebnis aus der Formel oben, wobei ein Unentschieden als halber Sieg zählt. Im Doppel verwendest du den Durchschnitt der Wertungen jedes Teams.',
+      note: 'Die Siegchance ist das erwartete Ergebnis aus der Formel weiter unten, wobei ein Unentschieden als halber Sieg zählt. Im Doppel verwendest du den Durchschnitt der Wertungen jedes Teams.',
     },
     good: {
       h2: 'Startwertung, Unentschieden und Doppel',

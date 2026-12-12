@@ -130,10 +130,11 @@ export const pl: SiteContent = {
       bWins: 'Wygrywa B',
       kFactor: 'Współczynnik K',
       kNames: { 16: 'Wolny', 32: 'Normalny', 64: 'Szybki' },
+      customK: 'Inny',
       winChance: 'Szansa na wygraną',
       newRating: 'Nowe ELO',
       change: 'Zmiana',
-      note: 'Szansa na wygraną to oczekiwany wynik ze wzoru powyżej, przy czym remis liczy się jak pół wygranej. W deblu wpisz średnie ELO każdej drużyny.',
+      note: 'Szansa na wygraną to oczekiwany wynik ze wzoru poniżej, przy czym remis liczy się jak pół wygranej. W deblu wpisz średnie ELO każdej drużyny.',
     },
     good: {
       h2: 'Startowe ELO, remisy i debel',

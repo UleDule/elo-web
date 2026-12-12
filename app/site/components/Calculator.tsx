@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, type ReactNode } from 'react'
 import { colon, percentFormat } from '@/app/site/config'
 import type { EloContent } from '@/app/site/content/types'
 import {
@@ -19,10 +19,16 @@ type Labels = EloContent['calculator']
 const MIN = 0
 const MAX = 5000
 
-function parse(value: string): number | null {
+// Egen K-faktor: et heltall fra 1 til 100. Sjakk bruker for eksempel 10, 20 og 40,
+// og 20 er det vanligste der, så det står ferdig utfylt.
+const K_MIN = 1
+const K_MAX = 100
+const DEFAULT_CUSTOM_K = '20'
+
+function parse(value: string, min = MIN, max = MAX): number | null {
   if (!/^\d{1,4}$/.test(value.trim())) return null
   const n = Number(value)
-  return n >= MIN && n <= MAX ? n : null
+  return n >= min && n <= max ? n : null
 }
 
 /**
@@ -32,12 +38,15 @@ function parse(value: string): number | null {
 export function Calculator({ labels, numberLocale }: { labels: Labels; numberLocale: string }) {
   const [a, setA] = useState('1100')
   const [b, setB] = useState('1000')
-  const [k, setK] = useState<KFactor>(DEFAULT_K)
+  const [k, setK] = useState<KFactor | 'custom'>(DEFAULT_K)
+  const [customK, setCustomK] = useState(DEFAULT_CUSTOM_K)
   const [outcome, setOutcome] = useState<Outcome>('a')
 
   const ratingA = parse(a)
   const ratingB = parse(b)
-  const result = ratingA !== null && ratingB !== null ? singles(ratingA, ratingB, k, outcome) : null
+  const kValue = k === 'custom' ? parse(customK, K_MIN, K_MAX) : k
+  const result =
+    ratingA !== null && ratingB !== null && kValue !== null ? singles(ratingA, ratingB, kValue, outcome) : null
   const percent = percentFormat(numberLocale)
 
   const outcomes: { value: Outcome; label: string }[] = [
@@ -53,19 +62,46 @@ export function Calculator({ labels, numberLocale }: { labels: Labels; numberLoc
         <RatingField id="calc-b" label={`${labels.playerB}${colon(numberLocale)} ${labels.rating}`} value={b} onChange={setB} valid={ratingB !== null} />
       </div>
 
-      <div className="mt-6 grid gap-6 md:grid-cols-2">
+      {/* Resultat og K-faktor under hverandre: K-raden har fire valg og trenger hele bredden */}
+      <div className="mt-6 flex flex-col gap-6">
         <Choice
           legend={labels.result}
           options={outcomes}
           value={outcome}
           onChange={setOutcome}
         />
-        <Choice
+        <Choice<KFactor | 'custom'>
           legend={labels.kFactor}
-          options={K_FACTORS.map((value) => ({ value, label: `${labels.kNames[value]} (${value})` }))}
+          options={[
+            ...K_FACTORS.map((value) => ({ value, label: `${labels.kNames[value]} (${value})` })),
+            { value: 'custom', label: labels.customK },
+          ]}
           value={k}
           onChange={setK}
-        />
+          segClassName="seg seg-grid4"
+        >
+          {k === 'custom' && (
+            <div className="mt-3 flex items-center gap-3">
+              <label htmlFor="calc-k" className="text-base font-semibold text-white" dir="ltr">
+                K =
+              </label>
+              <input
+                id="calc-k"
+                type="number"
+                inputMode="numeric"
+                min={K_MIN}
+                max={K_MAX}
+                step={1}
+                value={customK}
+                onChange={(e) => setCustomK(e.target.value)}
+                aria-invalid={kValue === null}
+                aria-label={labels.kFactor}
+                className="calc-input site-input tabular-nums"
+                style={{ width: '6.5rem', fontSize: '1.125rem', fontWeight: 700 }}
+              />
+            </div>
+          )}
+        </Choice>
       </div>
 
       <div className="mt-7 grid gap-4 sm:grid-cols-2" aria-live="polite">
@@ -132,16 +168,20 @@ function Choice<T extends string | number>({
   options,
   value,
   onChange,
+  children,
+  segClassName = 'seg seg-fit',
 }: {
   legend: string
   options: { value: T; label: string }[]
   value: T
   onChange: (value: T) => void
+  children?: ReactNode
+  segClassName?: string
 }) {
   return (
     <fieldset>
       <legend className="site-label">{legend}</legend>
-      <div className="seg seg-fit">
+      <div className={segClassName}>
         {options.map((option) => (
           <button
             key={String(option.value)}
@@ -153,6 +193,7 @@ function Choice<T extends string | number>({
           </button>
         ))}
       </div>
+      {children}
     </fieldset>
   )
 }

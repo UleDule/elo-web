@@ -82,6 +82,8 @@ export type EloContent = {
     bWins: string
     kFactor: string
     kNames: Record<16 | 32 | 64, string>
+    /** Valget for å skrive inn en egen K-faktor (sjakk bruker for eksempel 10, 20 og 40) */
+    customK: string
     winChance: string
     newRating: string
     change: string

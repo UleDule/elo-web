@@ -127,10 +127,11 @@ export const tr: SiteContent = {
       bWins: 'B kazanır',
       kFactor: 'K faktörü',
       kNames: { 16: 'Yavaş', 32: 'Normal', 64: 'Hızlı' },
+      customK: 'Özel',
       winChance: 'Kazanma şansı',
       newRating: 'Yeni puan',
       change: 'Değişim',
-      note: 'Kazanma şansı, yukarıdaki formüldeki beklenen sonuçtur. Beraberlik yarım galibiyet sayılır. Çiftlerde her takımın puan ortalamasını kullan.',
+      note: 'Kazanma şansı, aşağıdaki formüldeki beklenen sonuçtur. Beraberlik yarım galibiyet sayılır. Çiftlerde her takımın puan ortalamasını kullan.',
     },
     good: {
       h2: 'Başlangıç puanı, beraberlik ve çiftler',

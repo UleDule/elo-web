@@ -125,10 +125,11 @@ export const ko: SiteContent = {
       bWins: 'B 승리',
       kFactor: 'K 계수',
       kNames: { 16: '느림', 32: '보통', 64: '빠름' },
+      customK: '직접 입력',
       winChance: '승리 확률',
       newRating: '새 ELO',
       change: '변화',
-      note: '승리 확률은 위 공식의 예상 결과예요. 무승부는 0.5승으로 계산해요. 2대2에서는 각 팀의 평균 ELO를 넣으면 돼요.',
+      note: '승리 확률은 아래 공식의 예상 결과예요. 무승부는 0.5승으로 계산해요. 2대2에서는 각 팀의 평균 ELO를 넣으면 돼요.',
     },
     good: {
       h2: '시작 ELO, 무승부, 2대2',

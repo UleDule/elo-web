@@ -128,10 +128,11 @@ export const vi: SiteContent = {
       bWins: 'B thắng',
       kFactor: 'Hệ số K',
       kNames: { 16: 'Chậm', 32: 'Bình thường', 64: 'Nhanh' },
+      customK: 'Tùy chỉnh',
       winChance: 'Cơ hội thắng',
       newRating: 'ELO mới',
       change: 'Thay đổi',
-      note: 'Cơ hội thắng chính là kết quả dự đoán trong công thức ở trên, trong đó trận hòa được tính là nửa trận thắng. Với trận 2v2, hãy dùng ELO trung bình của mỗi đội.',
+      note: 'Cơ hội thắng chính là kết quả dự đoán trong công thức ở dưới, trong đó trận hòa được tính là nửa trận thắng. Với trận 2v2, hãy dùng ELO trung bình của mỗi đội.',
     },
     good: {
       h2: 'ELO khởi đầu, trận hòa và trận 2v2',

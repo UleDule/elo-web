@@ -121,10 +121,11 @@ export const nb: SiteContent = {
       bWins: 'B vinner',
       kFactor: 'K-faktor',
       kNames: { 16: 'Treg', 32: 'Normal', 64: 'Rask' },
+      customK: 'Egen',
       winChance: 'Vinnersjanse',
       newRating: 'Ny rating',
       change: 'Endring',
-      note: 'Vinnersjansen er forventet resultat fra formelen over, der uavgjort teller som en halv seier. I doubles bruker du snittet av ratingene på hvert lag.',
+      note: 'Vinnersjansen er forventet resultat fra formelen lenger ned, der uavgjort teller som en halv seier. I doubles bruker du snittet av ratingene på hvert lag.',
     },
     good: {
       h2: 'Startrating, uavgjort og doubles',

@@ -125,10 +125,11 @@ export const id: SiteContent = {
       bWins: 'B menang',
       kFactor: 'Faktor K',
       kNames: { 16: 'Lambat', 32: 'Normal', 64: 'Cepat' },
+      customK: 'Lainnya',
       winChance: 'Peluang menang',
       newRating: 'Rating baru',
       change: 'Perubahan',
-      note: 'Peluang menang adalah perkiraan hasil dari rumus di atas, dengan hasil seri dihitung setengah kemenangan. Untuk ganda, pakai rata-rata rating tiap tim.',
+      note: 'Peluang menang adalah perkiraan hasil dari rumus di bawah, dengan hasil seri dihitung setengah kemenangan. Untuk ganda, pakai rata-rata rating tiap tim.',
     },
     good: {
       h2: 'Rating awal, seri, dan ganda',

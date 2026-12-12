@@ -1805,6 +1805,17 @@ a:hover .link-arrow {
 .seg-fit button {
   flex: 1 1 auto;
 }
+/* Fire valg (K-faktoren i kalkulatoren): to og to på smal skjerm, alle fire på én
+   linje fra 640 px. Like brede, så ingen av dem presses sammen. */
+.seg-grid4 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+@media (min-width: 640px) {
+  .seg-grid4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
 @media (max-width: 420px) {
   .seg button {
     padding-inline: 0.35rem;

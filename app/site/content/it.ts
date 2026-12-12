@@ -125,10 +125,11 @@ export const it: SiteContent = {
       bWins: 'Vince B',
       kFactor: 'Fattore K',
       kNames: { 16: 'Lento', 32: 'Normale', 64: 'Rapido' },
+      customK: 'Altro',
       winChance: 'Probabilità di vittoria',
       newRating: 'Nuovo punteggio',
       change: 'Variazione',
-      note: 'La probabilità di vittoria è il risultato atteso della formula qui sopra, con il pareggio che conta come mezza vittoria. Nel doppio, usa la media dei punteggi di ogni squadra.',
+      note: 'La probabilità di vittoria è il risultato atteso della formula più sotto, con il pareggio che conta come mezza vittoria. Nel doppio, usa la media dei punteggi di ogni squadra.',
     },
     good: {
       h2: 'ELO iniziale, pareggio e doppio',

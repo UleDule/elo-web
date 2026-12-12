@@ -128,10 +128,11 @@ export const pt: SiteContent = {
       bWins: 'B vence',
       kFactor: 'K-Factor',
       kNames: { 16: 'Lento', 32: 'Normal', 64: 'Rápido' },
+      customK: 'Outro',
       winChance: 'Chance de vitória',
       newRating: 'Novo ELO',
       change: 'Variação',
-      note: 'A chance de vitória é o resultado esperado da fórmula acima, com o empate contando como meia vitória. Em duplas, use a média do ELO de cada time.',
+      note: 'A chance de vitória é o resultado esperado da fórmula abaixo, com o empate contando como meia vitória. Em duplas, use a média do ELO de cada time.',
     },
     good: {
       h2: 'ELO inicial, empate e duplas',

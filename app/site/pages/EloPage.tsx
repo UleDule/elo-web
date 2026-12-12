@@ -27,8 +27,9 @@ import { CheckIcon } from '@/app/site/mock/icons'
 import { contentJsonLd, withBrand } from '@/app/site/seo'
 
 // ELO-siden. Hovedpoenget står øverst: tallet er en målestokk for hvor god en spiller
-// er i forhold til de andre. Så kommer hver ting én gang: hvordan poengene flyttes,
-// formelen, K-faktoren, kalkulatoren (#calculator), det som er greit å vite og
+// er i forhold til de andre. Rett under kommer kalkulatoren (#calculator), siden mange
+// som søker vil regne med en gang. Så kommer hver ting én gang: hva tallet forteller,
+// hvordan poengene flyttes, formelen, K-faktoren, det som er greit å vite og
 // historien. Appen nevnes først helt til slutt, som referanse.
 // Alle tall i figurene regnes ut med elo.ts, samme funksjon som kalkulatoren bruker.
 
@@ -121,6 +122,21 @@ export function EloPage({ locale }: { locale: Locale }) {
           />
         </header>
 
+        {/* Kalkulatoren rett under toppen: mange som søker på ELO, vil regne med en gang */}
+        <section id="calculator" className="max-w-3xl mx-auto mt-16 sm:mt-24 scroll-mt-24">
+          <PlainHeadline className="mb-4">{t.calculator.h2}</PlainHeadline>
+          <p className="mb-6 text-lg leading-relaxed text-text/90">{t.calculator.intro}</p>
+          <Calculator labels={t.calculator} numberLocale={locale.htmlLang} />
+          <Link
+            href={href(locale, 'leaderboard')}
+            className="mt-5 inline-flex items-center gap-2 text-base font-semibold hover:text-white transition-colors"
+            style={{ color: 'var(--tone-2)' }}
+          >
+            {content.leaderboard.fromCalculator}
+            <Arrow />
+          </Link>
+        </section>
+
         {/* Det tallet forteller: styrke, favoritt og jevne kamper */}
         <section className="max-w-6xl mx-auto mt-16 sm:mt-24">
           <PlainHeadline className="mb-6">{t.tells.h2}</PlainHeadline>
@@ -160,20 +176,6 @@ export function EloPage({ locale }: { locale: Locale }) {
               <KChart t={f} names={kNames} />
             </Reveal>
           </TextSection>
-
-          <section id="calculator">
-            <PlainHeadline className="mb-4">{t.calculator.h2}</PlainHeadline>
-            <p className="mb-6 text-lg leading-relaxed text-text/90">{t.calculator.intro}</p>
-            <Calculator labels={t.calculator} numberLocale={locale.htmlLang} />
-            <Link
-              href={href(locale, 'leaderboard')}
-              className="mt-5 inline-flex items-center gap-2 text-base font-semibold hover:text-white transition-colors"
-              style={{ color: 'var(--tone-2)' }}
-            >
-              {content.leaderboard.fromCalculator}
-              <Arrow />
-            </Link>
-          </section>
 
           {/* Startrating, uavgjort og doubles: ett avsnitt hver */}
           <section>
