@@ -2,11 +2,11 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import QRCode from 'qrcode'
 import { getClaim, formatGameType } from './lib'
-import ClaimButton from './ClaimButton'
 import { getDictionary } from '@/app/i18n'
 import { InviteShell } from '@/app/invite/InviteShell'
 import { InviteTitle } from '@/app/invite/InviteTitle'
 import { StoreLinks } from '@/app/invite/StoreLinks'
+import { AppLinkButton } from '@/app/invite/AppLinkButton'
 
 // --- metadata ---
 
@@ -116,8 +116,14 @@ export default async function ClaimPage({ params, searchParams }: Props) {
 
           {/* Telefon og nettbrett: knappen som åpner appen */}
           <div className="lg:hidden">
-            <ClaimButton code={code} label={t.claim.claimButton} />
-            <p className="inv-note text-center mt-3">{t.dontHaveApp}</p>
+            <AppLinkButton
+              kind="claim"
+              code={code}
+              label={t.claim.claimButton}
+              storeNote={t.dontHaveApp}
+              browserHint={t.openInBrowserHint}
+              noteClassName="text-center"
+            />
           </div>
 
           {/* Brede skjermer: QR-koden og butikkene side om side */}

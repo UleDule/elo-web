@@ -23,6 +23,8 @@ export const pl: Dictionary = {
   googlePlay: 'Google Play',
   dontHaveApp: 'Nie masz aplikacji? Zabierzemy cię do sklepu.',
   goToStore: 'Otwórz sklep',
+  openInBrowserHint:
+    'Nic się nie dzieje? Otwórz tę stronę w przeglądarce przez menu u góry i dotknij tam przycisku.',
 
   join: {
     youAreInvited: 'Masz zaproszenie',

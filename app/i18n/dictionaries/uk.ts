@@ -22,6 +22,8 @@ export const uk: Dictionary = {
   googlePlay: 'Google Play',
   dontHaveApp: 'Немає застосунку? Ми відкриємо магазин.',
   goToStore: 'Відкрити магазин',
+  openInBrowserHint:
+    'Нічого не відбувається? Відкрий сторінку в браузері через меню вгорі й натисни там кнопку.',
 
   join: {
     youAreInvited: 'Тебе запросили',

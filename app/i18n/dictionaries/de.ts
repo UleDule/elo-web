@@ -10,6 +10,8 @@ export const de: Dictionary = {
   dontHaveApp:
     'Du hast die App noch nicht? Wir bringen dich in den Store.',
   goToStore: 'Zum Store',
+  openInBrowserHint:
+    'Passiert nichts? Öffne die Seite im Browser (über das Menü oben) und tippe dort auf den Button.',
 
   join: {
     youAreInvited: 'Du bist eingeladen',

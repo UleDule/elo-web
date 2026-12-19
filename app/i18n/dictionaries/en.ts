@@ -9,6 +9,8 @@ export const en: Dictionary = {
   googlePlay: 'Google Play',
   dontHaveApp: "Don't have the app? We'll take you to the store.",
   goToStore: 'Go to store',
+  openInBrowserHint:
+    'Nothing happening? Open this page in your browser from the menu at the top, then tap the button there.',
 
   join: {
     youAreInvited: "You're invited",

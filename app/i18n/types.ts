@@ -15,6 +15,10 @@ export type Dictionary = {
   googlePlay: string
   dontHaveApp: string
   goToStore: string
+  // Under the join/claim button in Messenger, Facebook and Instagram, whose
+  // in-app browsers don't pass the app link on. Also shown if the app didn't
+  // open after the tap.
+  openInBrowserHint: string
 
   // Join page
   join: {

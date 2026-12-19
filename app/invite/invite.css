@@ -115,6 +115,10 @@
   line-height: 1.45;
   color: var(--inv-ink-2);
 }
+/* Knappen ble trykket, men appen åpnet seg ikke: hjelpen skal synes */
+.inv-note.is-stuck {
+  color: #fff;
+}
 
 /* Kortene, som på innholdssidene */
 .inv-card {

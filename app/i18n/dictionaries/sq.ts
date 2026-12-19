@@ -9,6 +9,8 @@ export const sq: Dictionary = {
   googlePlay: 'Google Play',
   dontHaveApp: 'S\'e ke aplikacionin? Ne të çojmë te dyqani.',
   goToStore: 'Shko te dyqani',
+  openInBrowserHint:
+    'Nuk ndodh asgjë? Hape faqen në shfletues nga menyja lart dhe prek butonin atje.',
 
   join: {
     youAreInvited: 'Je i ftuar',

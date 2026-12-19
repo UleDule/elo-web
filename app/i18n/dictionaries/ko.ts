@@ -9,6 +9,8 @@ export const ko: Dictionary = {
   googlePlay: 'Google Play',
   dontHaveApp: '앱이 설치되어 있지 않나요? 스토어로 이동해요.',
   goToStore: '스토어 열기',
+  openInBrowserHint:
+    '아무 반응이 없나요? 상단 메뉴에서 이 페이지를 브라우저로 열고, 거기서 버튼을 눌러 보세요.',
 
   join: {
     youAreInvited: '초대되었습니다',

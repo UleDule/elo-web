@@ -34,6 +34,8 @@ export const ar: Dictionary = {
   googlePlay: 'Google Play',
   dontHaveApp: 'ليس لديك التطبيق؟ سننقلك إلى المتجر.',
   goToStore: 'فتح المتجر',
+  openInBrowserHint:
+    'لا يحدث شيء؟ افتح الصفحة في المتصفح من القائمة في الأعلى، ثم اضغط على الزر هناك.',
 
   join: {
     youAreInvited: 'لديك دعوة',

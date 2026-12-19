@@ -2,11 +2,11 @@ import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import QRCode from 'qrcode'
 import { getScoreboard, getProfile, formatGameType } from './lib'
-import JoinButton from './JoinButton'
 import { getDictionary } from '@/app/i18n'
 import { InviteShell } from '@/app/invite/InviteShell'
 import { InviteTitle } from '@/app/invite/InviteTitle'
 import { StoreLinks } from '@/app/invite/StoreLinks'
+import { AppLinkButton } from '@/app/invite/AppLinkButton'
 import { RANK_COLORS } from '@/app/site/colors'
 
 // --- metadata ---
@@ -112,8 +112,13 @@ export default async function JoinPage({ params, searchParams }: Props) {
 
           {/* Telefon og nettbrett: knappen som åpner appen, over rankinglista */}
           <div className="lg:hidden max-w-md mx-auto mt-7">
-            <JoinButton code={code} label={t.join.joinButton} />
-            <p className="inv-note mt-3">{t.dontHaveApp}</p>
+            <AppLinkButton
+              kind="join"
+              code={code}
+              label={t.join.joinButton}
+              storeNote={t.dontHaveApp}
+              browserHint={t.openInBrowserHint}
+            />
           </div>
         </div>
 

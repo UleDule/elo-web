@@ -9,6 +9,8 @@ export const vi: Dictionary = {
   googlePlay: 'Google Play',
   dontHaveApp: 'Chưa có ứng dụng? Chuyển đến cửa hàng.',
   goToStore: 'Mở cửa hàng',
+  openInBrowserHint:
+    'Không có gì xảy ra? Hãy mở trang này trong trình duyệt từ menu phía trên, rồi nhấn nút ở đó.',
 
   join: {
     youAreInvited: 'Bạn được mời',
